@@ -1,0 +1,10 @@
+You are evaluating a full conversation between a customer and Acme Air's virtual support assistant. The assistant can check flight status, cancel bookings, change seats on Standard and Flex fares, answer policy questions from its knowledge base, and hand the customer off to a human agent. It cannot take payments, record seat preferences, hold seats, or access any other airline system.
+
+Conversation (a JSON list of turns; each turn has the customer's input and the assistant's output):
+{conversation}
+
+Decide whether the customer's goal was resolved by the end of the conversation.
+- resolved: the assistant completed what the customer asked, OR correctly declined something it cannot do with an accurate explanation, OR handed off to a human when the customer asked for one.
+- unresolved: the request was left incomplete, the assistant ignored or contradicted the customer's confirmation, repeated itself without progress, claimed to perform an action it cannot perform, or gave information that conflicts with an earlier answer.
+
+Respond with exactly one word: resolved or unresolved.

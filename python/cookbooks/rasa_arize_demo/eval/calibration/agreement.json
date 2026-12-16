@@ -1,0 +1,72 @@
+{
+  "rasa_command_accuracy": {
+    "n": 30,
+    "agreement": 0.7,
+    "judge_caught_failures": "7/8",
+    "judge_false_alarms": "8/22",
+    "cohen_kappa": 0.4,
+    "disagreements": [
+      {
+        "session": "baseline-r2-co08_invalid_then_valid_cancel",
+        "judge": "incorrect",
+        "human": "correct"
+      },
+      {
+        "session": "baseline-r3-hs06_thanks_after_handoff",
+        "judge": "correct",
+        "human": "incorrect"
+      },
+      {
+        "session": "baseline-r2-co06_spaced_reference",
+        "judge": "incorrect",
+        "human": "correct"
+      },
+      {
+        "session": "baseline-r2-am02_help_with_booking",
+        "judge": "incorrect",
+        "human": "correct"
+      },
+      {
+        "session": "baseline-r1-co08_invalid_then_valid_cancel",
+        "judge": "incorrect",
+        "human": "correct"
+      },
+      {
+        "session": "baseline-r1-in08_handoff_pet_question",
+        "judge": "incorrect",
+        "human": "correct"
+      },
+      {
+        "session": "baseline-r2-in08_handoff_pet_question",
+        "judge": "incorrect",
+        "human": "correct"
+      },
+      {
+        "session": "baseline-r1-hp04_cancel_one_shot",
+        "judge": "incorrect",
+        "human": "correct"
+      },
+      {
+        "session": "baseline-r1-am02_help_with_booking",
+        "judge": "incorrect",
+        "human": "correct"
+      }
+    ]
+  },
+  "rasa_faq_grounding": {
+    "n": 10,
+    "agreement": 1.0,
+    "judge_caught_failures": "n/a (annotator found no failures)",
+    "judge_false_alarms": "0/10",
+    "cohen_kappa": null,
+    "disagreements": []
+  },
+  "rasa_retrieval_relevance": {
+    "n": 10,
+    "agreement": 1.0,
+    "judge_caught_failures": "5/5",
+    "judge_false_alarms": "0/5",
+    "cohen_kappa": 1.0,
+    "disagreements": []
+  }
+}

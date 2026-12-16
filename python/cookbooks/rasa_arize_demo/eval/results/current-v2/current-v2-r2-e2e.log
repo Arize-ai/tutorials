@@ -1,0 +1,50 @@
+2026-10-30 21:18:25 INFO     rasa.tracing.backend_tracing_config  - {"event_info": "Registered otlp endpoint for tracing. Traces will be exported to otel-collector:4317", "event": "endpoint.read.otlp_collector_config_configured", "level": "info"}
+2026-10-30 21:18:26 INFO     rasa.e2e_test.e2e_test_runner  - {"event_info": "Started running end-to-end testing.", "event": "e2e_test_runner.init", "level": "info"}
+2026-10-30 21:18:26 INFO     rasa.shared.utils.llm  - {"event_info": "Custom prompt template read successfully from `prompts/rephraser_prompt.jinja2`.", "prompt_file_path": "prompts/rephraser_prompt.jinja2", "log_source_component": "ContextualResponseRephraser", "log_source_method": "init", "event": "utils.llm.get_prompt_template.custom_prompt_template_read_successfully", "level": "info"}
+2026-10-30 21:18:26 WARNING  rasa.shared.utils.llm  - {"event_info": "The LLM_API_HEALTH_CHECK environment variable is set to false, which will disable LLM health check. It is recommended to set this variable to true in production environments.", "event": "contextual_response_rephraser.init.perform_llm_health_check.disabled", "level": "warning"}
+2026-10-30 21:18:26 INFO     rasa.core.processor  - {"engine_version": "calm", "processor_class": "CalmMessageProcessor", "event": "rasa.core.processor.create_message_processor", "level": "info"}
+2026-10-30 21:18:26 INFO     rasa.core.processor  - {"event_info": "Loading model.", "model_path": "models/acme-air.tar.gz", "event": "rasa.core.processor.load_model", "level": "info"}
+2026-10-30 21:18:26 INFO     rasa.shared.core.domain  - {"event": "domain.from_yaml.validating", "level": "info"}
+2026-10-30 21:18:26 WARNING  rasa.shared.utils.llm  - {"event_info": "The LLM_API_HEALTH_CHECK environment variable is set to false, which will disable LLM health check. It is recommended to set this variable to true in production environments.", "event": "llm_based_command_generator.load.perform_llm_health_check.disabled", "level": "warning"}
+2026-10-30 21:18:26 WARNING  rasa.shared.utils.llm  - {"event_info": "The LLM_API_HEALTH_CHECK environment variable is set to false, which will disable LLM health check. It is recommended to set this variable to true in production environments.", "event": "enterprise_search_policy.load.perform_llm_health_check.disabled", "level": "warning"}
+2026-10-30 21:18:26 WARNING  rasa.shared.utils.llm  - {"event_info": "The LLM_API_HEALTH_CHECK environment variable is set to false, which will disable embeddings API health check. It is recommended to set this variable to true in production environments.", "event": "enterprise_search_policy.load.perform_embeddings_health_check.disabled", "level": "warning"}
+2026-10-30 21:18:26 INFO     rasa.core.information_retrieval.faiss  - {"path": "PosixPath('/tmp/tmpuz1sehwo/train_EnterpriseSearchPolicy1/documents_faiss')", "event": "information_retrieval.faiss_store.load_index", "level": "info"}
+2026-10-30 21:18:26 INFO     rasa.core.policies.enterprise_search_policy  - {"config": {"priority": 6, "vector_store": {"type": "faiss", "source": "./docs", "threshold": 0.0}, "llm": {"model_group": "openai-gpt-5-mini"}, "embeddings": {"model_group": "openai-embeddings"}, "check_relevancy": true}, "event": "enterprise_search_policy.load", "level": "info"}
+21:18:27 - LiteLLM:WARNING: opentelemetry.py:460 - Proxy Server is not installed. Skipping OpenTelemetry initialization.
+2026-10-30 21:18:27 WARNING  LiteLLM  - Proxy Server is not installed. Skipping OpenTelemetry initialization.
+2026-10-30 21:18:42 WARNING  rasa.dialogue_understanding.patterns.cancel  - {"event": "action.cancel_flow.no_cancel_frame", "conversation_id": "am05_upgrade_cabin_2026-10-30 21:18:40.149269", "level": "warning"}
+2026-10-30 21:18:50 WARNING  rasa.dialogue_understanding.patterns.cancel  - {"event": "action.cancel_flow.no_cancel_frame", "conversation_id": "am08_meal_request_2026-10-30 21:18:48.268005", "level": "warning"}
+2026-10-30 21:20:51 WARNING  rasa.dialogue_understanding.patterns.cancel  - {"event": "action.cancel_flow.no_cancel_frame", "conversation_id": "kb06_unaccompanied_minor_2026-10-30 21:20:48.418626", "level": "warning"}
+2026-10-30 21:20:55 WARNING  rasa.dialogue_understanding.patterns.cancel  - {"event": "action.cancel_flow.no_cancel_frame", "conversation_id": "kb07_wifi_2026-10-30 21:20:52.661029", "level": "warning"}
+2026-10-30 21:20:59 WARNING  rasa.dialogue_understanding.patterns.cancel  - {"event": "action.cancel_flow.no_cancel_frame", "conversation_id": "kb08_lounge_2026-10-30 21:20:57.106172", "level": "warning"}
+2026-10-30 21:21:01 INFO     rasa.e2e_test.utils.io  - {"message": "Coverage result for passed e2e tests is written to 'eval_out/current-v2-r2/coverage/coverage_report_for_passed_tests.csv'.", "event": "rasa.e2e_test.save_coverage_report", "level": "info"}
+2026-10-30 21:21:01 INFO     rasa.e2e_test.utils.io  - {"message": "Commands histogram for passed e2e tests are written to 'eval_out/current-v2-r2/coverage/commands_histogram_for_passed_tests.png'.", "event": "rasa.e2e_test._save_tested_commands_histogram", "level": "info"}
+2026-10-30 21:21:01 INFO     rasa.e2e_test.utils.io  - {"message": "E2e tests with 'passed' status are written under: 'eval_out/current-v2-r2/coverage/passed'.", "event": "rasa.e2e_test.save_e2e_test_cases", "level": "info"}
+2026-10-30 21:21:01 INFO     rasa.e2e_test.utils.io  - {"message": "You can use the directory: 'eval_out/current-v2-r2/coverage/passed' in case you want to create training data for fine-tuning an LLM via 'rasa llm finetune prepare-data'.", "event": "rasa.e2e_test.save_e2e_test_cases", "level": "info"}
+2026-10-30 21:21:01 INFO     rasa.e2e_test.utils.io  - {"message": "Coverage result for failed e2e tests is written to 'eval_out/current-v2-r2/coverage/coverage_report_for_failed_tests.csv'.", "event": "rasa.e2e_test.save_coverage_report", "level": "info"}
+2026-10-30 21:21:01 INFO     rasa.e2e_test.utils.io  - {"message": "Commands histogram for failed e2e tests are written to 'eval_out/current-v2-r2/coverage/commands_histogram_for_failed_tests.png'.", "event": "rasa.e2e_test._save_tested_commands_histogram", "level": "info"}
+[94mPassing test results have been saved at path: eval_out/current-v2-r2/e2e_results_passed.yml.[0m
+[94mFailing test results have been saved at path: eval_out/current-v2-r2/e2e_results_failed.yml.[0m
+[92m                                             Flow Name Coverage  Num Steps  Missing Steps Line Numbers for Missing Steps
+           data/flows/airline.yml::check flight status  100.00%          4              0                             []
+                data/flows/airline.yml::cancel booking   87.50%          8              1                        [46-47]
+                   data/flows/airline.yml::change seat   85.71%          7              1                        [65-66]
+                          data/flows/general.yml::help  100.00%          1              0                             []
+                 data/flows/general.yml::human handoff  100.00%          3              0                             []
+                       data/flows/general.yml::goodbye  100.00%          1              0                             []
+data/patterns/pattern_cannot_handle.yml::cannot handle    0.00%          2              2                     [9-9, 7-8]
+                                                 Total   84.62%         26              4                               [0m
+[94mCoverage data and result is written to eval_out/current-v2-r2/coverage.[0m
+[94m========================== Accuracy By Assertion Type ==========================[0m
+┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┓
+┃  Assertion Type   ┃ Accuracy ┃
+┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━┩
+│   flow_started    │ 100.00%  │
+│  flow_cancelled   │ 100.00%  │
+│  action_executed  │ 100.00%  │
+│   slot_was_set    │ 100.00%  │
+│    bot_uttered    │ 100.00%  │
+│ bot_did_not_utter │ 100.00%  │
+└───────────────────┴──────────┘
+[94m=========================== short test summary info ============================[0m
+============================ 0 failed, 48 passed =============================

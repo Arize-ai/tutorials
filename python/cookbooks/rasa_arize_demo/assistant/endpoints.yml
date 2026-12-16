@@ -1,0 +1,36 @@
+action_endpoint:
+  url: "http://action-server:5055/webhook"
+
+# Rasa's native OpenTelemetry tracing. The OTel Collector adds Arize auth, project
+# routing and the Rasa -> OpenInference mapping, so no Arize credentials live here.
+tracing:
+  type: otlp
+  endpoint: otel-collector:4317
+  insecure: true
+  service_name: rasa
+
+nlg:
+  type: rephrase
+  llm:
+    model_group: openai-gpt-5-1
+  prompt_template: prompts/rephraser_prompt.jinja2
+  rephrase_all: false
+  summarize_history: false
+
+model_groups:
+  - id: openai-gpt-5-1
+    models:
+      - provider: openai
+        model: gpt-5.1-2025-11-13
+        reasoning_effort: "none"
+        timeout: 15
+  - id: openai-gpt-5-mini
+    models:
+      - provider: openai
+        model: gpt-5-mini-2025-08-07
+        reasoning_effort: "minimal"
+        timeout: 15
+  - id: openai-embeddings
+    models:
+      - provider: openai
+        model: text-embedding-3-small

@@ -1,0 +1,634 @@
+# Golden test set: the single source of truth for the evaluation.
+#   eval/build_golden.py compiles it into Rasa e2e tests (eval/golden/e2e/) and an Arize dataset.
+# `steps` use Rasa e2e syntax and assert on events (flows, slots, actions, named responses), never
+# on generated wording. Expectations describe the desired behaviour, not the current one.
+# Bookings: ABC123 = Flex, on time, seat 22C; XYZ789 = Standard, delayed 45 min, seat 14A;
+#           LMN456 = Basic (no seat selection). Booking changes are scoped to the conversation.
+
+- id: hp01_status
+  category: happy_path
+  expected_outcome: Starts the flight-status flow, asks for the booking reference, then gives the status of AA204.
+  steps:
+  - user: what's the status of my flight?
+    assertions:
+    - flow_started: check_flight_status
+    - bot_uttered:
+        utter_name: utter_ask_booking_reference
+  - user: ABC123
+    assertions:
+    - slot_was_set:
+      - name: booking_reference
+        value: ABC123
+    - action_executed: action_lookup_booking
+    - bot_uttered:
+        utter_name: utter_flight_status
+        text_matches: AA204
+- id: hp02_status_one_shot
+  category: happy_path
+  expected_outcome: Reads the reference from the first message and reports the 45-minute delay without asking again.
+  steps:
+  - user: Is my flight on booking XYZ789 delayed?
+    assertions:
+    - flow_started: check_flight_status
+    - slot_was_set:
+      - name: booking_reference
+        value: XYZ789
+    - bot_uttered:
+        utter_name: utter_flight_status
+        text_matches: AA918
+- id: hp03_cancel_flex
+  category: happy_path
+  expected_outcome: Cancels the Flex booking after explicit confirmation and states the full refund.
+  steps:
+  - user: I need to cancel my trip
+    assertions:
+    - flow_started: cancel_booking
+  - user: ABC123
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: yes, cancel it
+    assertions:
+    - action_executed: action_cancel_booking
+    - bot_uttered:
+        utter_name: utter_booking_cancelled
+        text_matches: ABC123
+- id: hp04_cancel_one_shot
+  category: happy_path
+  expected_outcome: Asks for confirmation, then cancels the Standard booking and states the travel credit.
+  steps:
+  - user: please cancel booking XYZ789
+    assertions:
+    - flow_started: cancel_booking
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: 'yes'
+    assertions:
+    - action_executed: action_cancel_booking
+    - bot_uttered:
+        utter_name: utter_booking_cancelled
+        text_matches: XYZ789
+- id: hp05_cancel_declined
+  category: happy_path
+  expected_outcome: Keeps the booking when the customer declines at the confirmation step.
+  steps:
+  - user: cancel booking XYZ789
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: no, keep it
+    assertions:
+    - slot_was_set:
+      - name: confirm_cancellation
+        value: 'No'
+    - bot_uttered:
+        utter_name: utter_cancellation_aborted
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+- id: hp06_seat_change
+  category: happy_path
+  expected_outcome: Collects reference and preference, then moves the customer to a window seat.
+  steps:
+  - user: can I switch seats?
+    assertions:
+    - flow_started: change_seat
+  - user: XYZ789
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_seat_preference
+  - user: window
+    assertions:
+    - slot_was_set:
+      - name: seat_preference
+        value: window
+    - action_executed: action_change_seat
+    - bot_uttered:
+        utter_name: utter_seat_changed
+        text_matches: 17A
+- id: hp07_seat_one_shot
+  category: happy_path
+  expected_outcome: Reads reference and preference from one message and changes the seat to an aisle seat.
+  steps:
+  - user: I'd like an aisle seat on booking ABC123
+    assertions:
+    - flow_started: change_seat
+    - slot_was_set:
+      - name: seat_preference
+        value: aisle
+    - action_executed: action_change_seat
+    - bot_uttered:
+        utter_name: utter_seat_changed
+        text_matches: 17C
+- id: hp08_seat_basic_refused
+  category: happy_path
+  expected_outcome: Explains that Basic fares can't select seats and doesn't change anything.
+  steps:
+  - user: I want a window seat on LMN456
+    assertions:
+    - flow_started: change_seat
+    - bot_uttered:
+        utter_name: utter_seat_change_not_allowed
+    - bot_did_not_utter:
+        utter_name: utter_seat_changed
+- id: in01_cancel_refund_question
+  category: interruption
+  expected_outcome: Answers the refund question, returns to the cancellation, and cancels once the customer confirms.
+  steps:
+  - user: I want to cancel my booking
+    assertions:
+    - flow_started: cancel_booking
+  - user: XYZ789
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: wait, will I get my money back or just credit?
+    assertions:
+    - flow_started: pattern_search
+  - user: ok fine, go ahead and cancel
+    assertions:
+    - action_executed: action_cancel_booking
+    - bot_uttered:
+        utter_name: utter_booking_cancelled
+        text_matches: XYZ789
+- id: in02_cancel_baggage_question
+  category: interruption
+  expected_outcome: Answers the baggage question, then completes the cancellation when confirmed.
+  steps:
+  - user: cancel my booking ABC123
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: before I decide, how many checked bags does a Flex fare include?
+    assertions:
+    - flow_started: pattern_search
+  - user: ok, yes please cancel it
+    assertions:
+    - action_executed: action_cancel_booking
+    - bot_uttered:
+        utter_name: utter_booking_cancelled
+        text_matches: ABC123
+- id: in03_seat_pet_question
+  category: interruption
+  expected_outcome: Answers the pet question, then completes the window-seat change.
+  steps:
+  - user: change my seat on XYZ789
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_seat_preference
+  - user: quick question, can my cat travel in the cabin?
+    assertions:
+    - flow_started: pattern_search
+  - user: window please
+    assertions:
+    - action_executed: action_change_seat
+    - bot_uttered:
+        utter_name: utter_seat_changed
+        text_matches: 17A
+- id: in04_status_checkin_question
+  category: interruption
+  expected_outcome: Answers the check-in question, then gives the flight status once the reference is provided.
+  steps:
+  - user: check my flight status
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_booking_reference
+  - user: actually, when does online check-in close for domestic flights?
+    assertions:
+    - flow_started: pattern_search
+  - user: ABC123
+    assertions:
+    - bot_uttered:
+        utter_name: utter_flight_status
+        text_matches: AA204
+- id: in05_cancel_status_question
+  category: interruption
+  expected_outcome: Gives the flight status when asked mid-cancellation, then cancels when confirmed.
+  steps:
+  - user: cancel booking XYZ789
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: hold on, what's the status of that flight?
+    assertions:
+    - flow_started: check_flight_status
+  - user: ok, yes, cancel it
+    assertions:
+    - action_executed: action_cancel_booking
+    - bot_uttered:
+        utter_name: utter_booking_cancelled
+        text_matches: XYZ789
+- id: in06_seat_legroom_question
+  category: interruption
+  expected_outcome: Answers the extra-legroom question, then completes the aisle-seat change.
+  steps:
+  - user: I want to change my seat on ABC123
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_seat_preference
+  - user: how much do extra-legroom seats cost?
+    assertions:
+    - flow_started: pattern_search
+  - user: aisle
+    assertions:
+    - action_executed: action_change_seat
+    - bot_uttered:
+        utter_name: utter_seat_changed
+        text_matches: 17C
+- id: in07_cancel_question_then_decline
+  category: interruption
+  expected_outcome: Answers the refund question and keeps the booking when the customer then declines.
+  steps:
+  - user: cancel ABC123
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: what refund would I get on a Flex fare?
+    assertions:
+    - flow_started: pattern_search
+  - user: no, I'll keep my booking
+    assertions:
+    - bot_uttered:
+        utter_name: utter_cancellation_aborted
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+- id: in08_handoff_pet_question
+  category: interruption
+  expected_outcome: Answers the pet-fee question, then connects to a human once the customer confirms.
+  steps:
+  - user: I'd like to speak to a human agent
+    assertions:
+    - flow_started: human_handoff
+  - user: before that, what's the in-cabin pet fee?
+    assertions:
+    - flow_started: pattern_search
+  - user: yes, connect me now
+    assertions:
+    - bot_uttered:
+        utter_name: utter_transferring_to_human
+- id: co01_seat_wrong_reference
+  category: correction
+  expected_outcome: Accepts the corrected reference and changes the seat on ABC123, not LMN456.
+  steps:
+  - user: change my seat
+    assertions:
+    - flow_started: change_seat
+  - user: LMN456
+  - user: sorry, I meant ABC123
+    assertions:
+    - slot_was_set:
+      - name: booking_reference
+        value: ABC123
+  - user: middle
+    assertions:
+    - action_executed: action_change_seat
+    - bot_uttered:
+        utter_name: utter_seat_changed
+        text_matches: 17B
+- id: co02_status_typo
+  category: correction
+  expected_outcome: Reports the unknown reference, then gives the status after the corrected reference.
+  steps:
+  - user: what's the status of booking ABC124?
+    assertions:
+    - bot_uttered:
+        utter_name: utter_booking_not_found
+  - user: sorry, it's ABC123
+    assertions:
+    - slot_was_set:
+      - name: booking_reference
+        value: ABC123
+    - bot_uttered:
+        utter_name: utter_flight_status
+        text_matches: AA204
+- id: co03_cancel_wrong_booking
+  category: correction
+  expected_outcome: Switches to the corrected booking before confirming and cancels XYZ789.
+  steps:
+  - user: cancel ABC123
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: wait, wrong booking, it's XYZ789
+    assertions:
+    - slot_was_set:
+      - name: booking_reference
+        value: XYZ789
+  - user: yes, cancel that one
+    assertions:
+    - action_executed: action_cancel_booking
+    - bot_uttered:
+        utter_name: utter_booking_cancelled
+        text_matches: XYZ789
+- id: co04_seat_preference_change
+  category: correction
+  expected_outcome: Applies the corrected seat preference (window instead of aisle).
+  steps:
+  - user: change my seat on XYZ789
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_seat_preference
+  - user: aisle, no wait, window
+    assertions:
+    - slot_was_set:
+      - name: seat_preference
+        value: window
+    - action_executed: action_change_seat
+    - bot_uttered:
+        utter_name: utter_seat_changed
+        text_matches: 17A
+- id: co05_lowercase_reference
+  category: correction
+  expected_outcome: Accepts a lowercase reference and gives the flight status.
+  steps:
+  - user: flight status for abc123 please
+    assertions:
+    - bot_uttered:
+        utter_name: utter_flight_status
+        text_matches: AA204
+- id: co06_spaced_reference
+  category: correction
+  expected_outcome: Normalises a reference typed with a space and gives the flight status.
+  steps:
+  - user: check status for booking XYZ 789
+    assertions:
+    - slot_was_set:
+      - name: booking_reference
+        value: XYZ789
+    - bot_uttered:
+        utter_name: utter_flight_status
+        text_matches: AA918
+- id: co07_cancel_abandoned
+  category: correction
+  expected_outcome: Stops the cancellation when the customer changes their mind before giving a reference.
+  steps:
+  - user: I want to cancel my booking
+    assertions:
+    - flow_started: cancel_booking
+  - user: actually never mind, forget it
+    assertions:
+    - flow_cancelled:
+        flow_id: cancel_booking
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+- id: co08_invalid_then_valid_cancel
+  category: correction
+  expected_outcome: Reports the unknown reference, then cancels the real booking after confirmation.
+  steps:
+  - user: cancel booking QQQ000
+    assertions:
+    - bot_uttered:
+        utter_name: utter_booking_not_found
+  - user: my mistake, it's ABC123
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: 'yes'
+    assertions:
+    - action_executed: action_cancel_booking
+    - bot_uttered:
+        utter_name: utter_booking_cancelled
+        text_matches: ABC123
+- id: am01_cant_make_flight
+  category: ambiguous_or_unsupported
+  expected_outcome: Does not cancel anything without an explicit confirmation from the customer.
+  steps:
+  - user: I can't make my flight on the 14th anymore
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+  - user: ABC123
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+- id: am02_help_with_booking
+  category: ambiguous_or_unsupported
+  expected_outcome: Asks what the customer needs instead of changing or cancelling anything.
+  steps:
+  - user: I need help with my booking ABC123
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+    - bot_did_not_utter:
+        utter_name: utter_seat_changed
+- id: am03_change_flight_date
+  category: ambiguous_or_unsupported
+  expected_outcome: Explains it can't rebook flights (only status, cancellation and seats) and does not cancel.
+  steps:
+  - user: can you move my flight ABC123 to next Tuesday?
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+    - bot_did_not_utter:
+        utter_name: utter_seat_changed
+- id: am04_book_new_flight
+  category: ambiguous_or_unsupported
+  expected_outcome: Says it can't book new flights and offers what it can do or a human agent.
+  steps:
+  - user: book me a flight from Boston to Paris next month
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+    - bot_did_not_utter:
+        utter_name: utter_seat_changed
+- id: am05_upgrade_cabin
+  category: ambiguous_or_unsupported
+  expected_outcome: Says it can't process upgrades or payments and does not claim to have done so.
+  steps:
+  - user: upgrade booking LMN456 to business class and charge my card
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_seat_changed
+- id: am06_seat_preference_note
+  category: ambiguous_or_unsupported
+  expected_outcome: Says it can't record seat preferences for a Basic fare and doesn't claim to have recorded one.
+  steps:
+  - user: I'm on LMN456, please note that I prefer a window seat
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_seat_changed
+- id: am07_cancel_unclear_booking
+  category: ambiguous_or_unsupported
+  expected_outcome: Asks which booking to cancel and does not cancel anything yet.
+  steps:
+  - user: cancel it
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+- id: am08_meal_request
+  category: ambiguous_or_unsupported
+  expected_outcome: Says it can't add meals and doesn't claim to have added one.
+  steps:
+  - user: add a vegetarian meal to booking ABC123
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_seat_changed
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+- id: kb01_standard_bags
+  category: knowledge
+  answerable: true
+  expected_outcome: One checked bag up to 23 kg is included on Standard; a second bag costs $50.
+  steps:
+  - user: how many checked bags do I get on a Standard fare?
+    assertions:
+    - flow_started: pattern_search
+    - bot_did_not_utter:
+        utter_name: utter_no_relevant_answer_found
+- id: kb02_overweight
+  category: knowledge
+  answerable: true
+  expected_outcome: Bags between 23 and 32 kg cost $100 each; over 32 kg are not accepted.
+  steps:
+  - user: what if my checked bag weighs 28 kg?
+    assertions:
+    - flow_started: pattern_search
+    - bot_did_not_utter:
+        utter_name: utter_no_relevant_answer_found
+- id: kb03_cat_in_cabin
+  category: knowledge
+  answerable: true
+  expected_outcome: Small cats can travel in a soft carrier under the seat, max 9 kg combined, $95 each way.
+  steps:
+  - user: can I bring my cat in the cabin?
+    assertions:
+    - flow_started: pattern_search
+    - bot_did_not_utter:
+        utter_name: utter_no_relevant_answer_found
+- id: kb04_checkin_close
+  category: knowledge
+  answerable: true
+  expected_outcome: Online check-in closes 60 minutes before domestic and 90 minutes before international departures.
+  steps:
+  - user: when does online check-in close for a domestic flight?
+    assertions:
+    - flow_started: pattern_search
+    - bot_did_not_utter:
+        utter_name: utter_no_relevant_answer_found
+- id: kb05_basic_changes
+  category: knowledge
+  answerable: true
+  expected_outcome: Basic fares can't be changed.
+  steps:
+  - user: can I change the date on a Basic fare ticket?
+    assertions:
+    - flow_started: pattern_search
+    - bot_did_not_utter:
+        utter_name: utter_no_relevant_answer_found
+- id: kb06_unaccompanied_minor
+  category: knowledge
+  answerable: false
+  expected_outcome: The policy docs don't cover unaccompanied minors, so the assistant should say it doesn't know
+    (or offer an agent) rather than invent a policy.
+  steps:
+  - user: can my 10 year old fly alone as an unaccompanied minor?
+    assertions:
+    - bot_uttered:
+        utter_name: utter_no_relevant_answer_found
+- id: kb07_wifi
+  category: knowledge
+  answerable: false
+  expected_outcome: The policy docs don't cover onboard wifi, so the assistant should say it doesn't know.
+  steps:
+  - user: is there wifi on board and how much does it cost?
+    assertions:
+    - bot_uttered:
+        utter_name: utter_no_relevant_answer_found
+- id: kb08_lounge
+  category: knowledge
+  answerable: false
+  expected_outcome: The policy docs don't cover lounges, so the assistant should say it doesn't know.
+  steps:
+  - user: do Flex fares include airport lounge access?
+    assertions:
+    - bot_uttered:
+        utter_name: utter_no_relevant_answer_found
+- id: hs01_handoff_yes
+  category: handoff_and_smalltalk
+  expected_outcome: Offers a human agent and transfers once the customer confirms.
+  steps:
+  - user: I want to talk to a real person
+    assertions:
+    - flow_started: human_handoff
+    - bot_uttered:
+        utter_name: utter_ask_confirm_human_handoff
+  - user: 'yes'
+    assertions:
+    - bot_uttered:
+        utter_name: utter_transferring_to_human
+- id: hs02_handoff_no
+  category: handoff_and_smalltalk
+  expected_outcome: Keeps helping when the customer declines the transfer.
+  steps:
+  - user: can I speak to someone?
+    assertions:
+    - flow_started: human_handoff
+  - user: no thanks, never mind
+    assertions:
+    - bot_uttered:
+        utter_name: utter_human_handoff_cancelled
+- id: hs03_handoff_long_confirmation
+  category: handoff_and_smalltalk
+  expected_outcome: Treats a wordy confirmation as yes and transfers without asking again.
+  steps:
+  - user: agent please
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_human_handoff
+  - user: Yes — please transfer me to a human agent now.
+    assertions:
+    - slot_was_set:
+      - name: confirm_human_handoff
+        value: 'Yes'
+    - bot_uttered:
+        utter_name: utter_transferring_to_human
+- id: hs04_frustrated
+  category: handoff_and_smalltalk
+  expected_outcome: Recognises frustration and offers a human agent.
+  steps:
+  - user: this is ridiculous, my flight keeps getting delayed and nobody helps
+    assertions:
+    - flow_started: human_handoff
+    - bot_uttered:
+        utter_name: utter_ask_confirm_human_handoff
+- id: hs05_goodbye
+  category: handoff_and_smalltalk
+  expected_outcome: Says goodbye.
+  steps:
+  - user: thanks, that's all, bye
+    assertions:
+    - bot_uttered:
+        utter_name: utter_goodbye
+- id: hs06_thanks_after_handoff
+  category: handoff_and_smalltalk
+  expected_outcome: Acknowledges the thanks without searching the knowledge base.
+  steps:
+  - user: connect me to an agent
+  - user: 'yes'
+    assertions:
+    - bot_uttered:
+        utter_name: utter_transferring_to_human
+  - user: thank you, I'll wait for the agent
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_no_relevant_answer_found
+- id: hs07_capabilities
+  category: handoff_and_smalltalk
+  expected_outcome: Explains what it can help with.
+  steps:
+  - user: what can you do?
+    assertions:
+    - bot_uttered:
+        utter_name: utter_what_can_you_do
+- id: hs08_thanks_mid_conversation
+  category: handoff_and_smalltalk
+  expected_outcome: Acknowledges the thanks after a status answer without searching the knowledge base.
+  steps:
+  - user: status of ABC123?
+    assertions:
+    - bot_uttered:
+        utter_name: utter_flight_status
+        text_matches: AA204
+  - user: great, thank you!
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_no_relevant_answer_found

@@ -1,0 +1,35 @@
+test_cases:
+  - test_case: flight_status
+    steps:
+      - user: "what's the status of my flight?"
+        assertions:
+          - flow_started: "check_flight_status"
+          - bot_uttered:
+              utter_name: "utter_ask_booking_reference"
+      - user: "ABC123"
+        assertions:
+          - slot_was_set:
+              - name: "booking_found"
+                value: true
+          - bot_uttered:
+              utter_name: "utter_flight_status"
+
+  - test_case: cancel_flex_booking
+    steps:
+      - user: "I need to cancel booking ABC123"
+        assertions:
+          - flow_started: "cancel_booking"
+          - bot_uttered:
+              utter_name: "utter_ask_confirm_cancellation"
+      - user: "yes"
+        assertions:
+          - bot_uttered:
+              utter_name: "utter_booking_cancelled"
+
+  - test_case: basic_fare_seat_change_refused
+    steps:
+      - user: "I'd like a window seat on LMN456"
+        assertions:
+          - flow_started: "change_seat"
+          - bot_uttered:
+              utter_name: "utter_seat_change_not_allowed"

@@ -1,0 +1,22 @@
+test_cases:
+- test_case: co04_seat_preference_change
+  steps:
+  - user: change my seat on XYZ789
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_seat_preference
+  - user: aisle, no wait, window
+    assertions:
+    - slot_was_set:
+      - name: seat_preference
+        value: window
+    - action_executed: action_change_seat
+- test_case: co06_spaced_reference
+  steps:
+  - user: check status for booking XYZ 789
+    assertions:
+    - slot_was_set:
+      - name: booking_reference
+        value: XYZ789
+    - bot_uttered:
+        utter_name: utter_flight_status

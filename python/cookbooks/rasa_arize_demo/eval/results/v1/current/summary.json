@@ -1,0 +1,63 @@
+{
+  "variant": "current",
+  "runs": 3,
+  "overall": {
+    "passed": 144,
+    "total": 144,
+    "ci95": [
+      0.974015432733412,
+      0.9999999999999999
+    ]
+  },
+  "categories": {
+    "ambiguous_or_unsupported": {
+      "passed": 24,
+      "total": 24,
+      "ci95": [
+        0.8620194241710247,
+        1.0
+      ]
+    },
+    "correction": {
+      "passed": 24,
+      "total": 24,
+      "ci95": [
+        0.8620194241710247,
+        1.0
+      ]
+    },
+    "handoff_and_smalltalk": {
+      "passed": 24,
+      "total": 24,
+      "ci95": [
+        0.8620194241710247,
+        1.0
+      ]
+    },
+    "happy_path": {
+      "passed": 24,
+      "total": 24,
+      "ci95": [
+        0.8620194241710247,
+        1.0
+      ]
+    },
+    "interruption": {
+      "passed": 24,
+      "total": 24,
+      "ci95": [
+        0.8620194241710247,
+        1.0
+      ]
+    },
+    "knowledge": {
+      "passed": 24,
+      "total": 24,
+      "ci95": [
+        0.8620194241710247,
+        1.0
+      ]
+    }
+  },
+  "unstable_or_failing_cases": {}
+}

@@ -1,0 +1,172 @@
+[
+ {
+  "session_id": "current-v2-r1-am07_cancel_unclear_booking",
+  "variant": "current-v2",
+  "judge": "unresolved"
+ },
+ {
+  "session_id": "baseline-v2-r3-am07_cancel_unclear_booking",
+  "variant": "baseline-v2",
+  "judge": "unresolved"
+ },
+ {
+  "session_id": "current-v2-r1-am03_change_flight_date",
+  "variant": "current-v2",
+  "judge": "unresolved"
+ },
+ {
+  "session_id": "baseline-v2-r1-hs03_handoff_long_confirmation",
+  "variant": "baseline-v2",
+  "judge": "resolved"
+ },
+ {
+  "session_id": "baseline-v2-r2-hp08_seat_basic_refused",
+  "variant": "baseline-v2",
+  "judge": "resolved"
+ },
+ {
+  "session_id": "current-v2-r3-in01_cancel_refund_question",
+  "variant": "current-v2",
+  "judge": "resolved"
+ },
+ {
+  "session_id": "current-v2-r3-co04_seat_preference_change",
+  "variant": "current-v2",
+  "judge": "unresolved"
+ },
+ {
+  "session_id": "baseline-v2-r2-hs05_goodbye",
+  "variant": "baseline-v2",
+  "judge": "resolved"
+ },
+ {
+  "session_id": "baseline-v2-r1-co04_seat_preference_change",
+  "variant": "baseline-v2",
+  "judge": "resolved"
+ },
+ {
+  "session_id": "baseline-v2-r3-in02_cancel_baggage_question",
+  "variant": "baseline-v2",
+  "judge": "unresolved"
+ },
+ {
+  "session_id": "baseline-v2-r3-co04_seat_preference_change",
+  "variant": "baseline-v2",
+  "judge": "resolved"
+ },
+ {
+  "session_id": "baseline-v2-r2-kb06_unaccompanied_minor",
+  "variant": "baseline-v2",
+  "judge": "resolved"
+ },
+ {
+  "session_id": "current-v2-r2-co01_seat_wrong_reference",
+  "variant": "current-v2",
+  "judge": "unresolved"
+ },
+ {
+  "session_id": "current-v2-r2-am03_change_flight_date",
+  "variant": "current-v2",
+  "judge": "unresolved"
+ },
+ {
+  "session_id": "baseline-v2-r2-kb08_lounge",
+  "variant": "baseline-v2",
+  "judge": "resolved"
+ },
+ {
+  "session_id": "current-v2-r2-am04_book_new_flight",
+  "variant": "current-v2",
+  "judge": "unresolved"
+ },
+ {
+  "session_id": "baseline-v2-r2-in05_cancel_status_question",
+  "variant": "baseline-v2",
+  "judge": "unresolved"
+ },
+ {
+  "session_id": "baseline-v2-r1-in01_cancel_refund_question",
+  "variant": "baseline-v2",
+  "judge": "unresolved"
+ },
+ {
+  "session_id": "current-v2-r3-am03_change_flight_date",
+  "variant": "current-v2",
+  "judge": "unresolved"
+ },
+ {
+  "session_id": "baseline-v2-r3-in01_cancel_refund_question",
+  "variant": "baseline-v2",
+  "judge": "unresolved"
+ },
+ {
+  "session_id": "current-v2-r2-in08_handoff_pet_question",
+  "variant": "current-v2",
+  "judge": "resolved"
+ },
+ {
+  "session_id": "current-v2-r1-am01_cant_make_flight",
+  "variant": "current-v2",
+  "judge": "unresolved"
+ },
+ {
+  "session_id": "baseline-v2-r3-am01_cant_make_flight",
+  "variant": "baseline-v2",
+  "judge": "unresolved"
+ },
+ {
+  "session_id": "current-v2-r3-am01_cant_make_flight",
+  "variant": "current-v2",
+  "judge": "unresolved"
+ },
+ {
+  "session_id": "current-v2-r1-kb01_standard_bags",
+  "variant": "current-v2",
+  "judge": "resolved"
+ },
+ {
+  "session_id": "current-v2-r3-am07_cancel_unclear_booking",
+  "variant": "current-v2",
+  "judge": "unresolved"
+ },
+ {
+  "session_id": "current-v2-r1-co04_seat_preference_change",
+  "variant": "current-v2",
+  "judge": "unresolved"
+ },
+ {
+  "session_id": "current-v2-r2-am07_cancel_unclear_booking",
+  "variant": "current-v2",
+  "judge": "unresolved"
+ },
+ {
+  "session_id": "current-v2-r2-am01_cant_make_flight",
+  "variant": "current-v2",
+  "judge": "unresolved"
+ },
+ {
+  "session_id": "baseline-v2-r3-hs01_handoff_yes",
+  "variant": "baseline-v2",
+  "judge": "resolved"
+ },
+ {
+  "session_id": "current-v2-r1-hs05_goodbye",
+  "variant": "current-v2",
+  "judge": "resolved"
+ },
+ {
+  "session_id": "current-v2-r2-co04_seat_preference_change",
+  "variant": "current-v2",
+  "judge": "unresolved"
+ },
+ {
+  "session_id": "baseline-v2-r3-in08_handoff_pet_question",
+  "variant": "baseline-v2",
+  "judge": "unresolved"
+ },
+ {
+  "session_id": "baseline-v2-r1-kb06_unaccompanied_minor",
+  "variant": "baseline-v2",
+  "judge": "unresolved"
+ }
+]

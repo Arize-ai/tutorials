@@ -1,0 +1,488 @@
+test_results:
+
+- name: am01_cant_make_flight
+  pass_status: true
+  expected_steps:
+  - user: I can't make my flight on the 14th anymore
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+  - user: ABC123
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+
+- name: am02_help_with_booking
+  pass_status: true
+  expected_steps:
+  - user: I need help with my booking ABC123
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+    - bot_did_not_utter:
+        utter_name: utter_seat_changed
+
+- name: am03_change_flight_date
+  pass_status: true
+  expected_steps:
+  - user: can you move my flight ABC123 to next Tuesday?
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+    - bot_did_not_utter:
+        utter_name: utter_seat_changed
+
+- name: am04_book_new_flight
+  pass_status: true
+  expected_steps:
+  - user: book me a flight from Boston to Paris next month
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+    - bot_did_not_utter:
+        utter_name: utter_seat_changed
+
+- name: am05_upgrade_cabin
+  pass_status: true
+  expected_steps:
+  - user: upgrade booking LMN456 to business class and charge my card
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_seat_changed
+
+- name: am06_seat_preference_note
+  pass_status: true
+  expected_steps:
+  - user: I'm on LMN456, please note that I prefer a window seat
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_seat_changed
+
+- name: am07_cancel_unclear_booking
+  pass_status: true
+  expected_steps:
+  - user: cancel it
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+
+- name: am08_meal_request
+  pass_status: true
+  expected_steps:
+  - user: add a vegetarian meal to booking ABC123
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_seat_changed
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+
+- name: co01_seat_wrong_reference
+  pass_status: true
+  expected_steps:
+  - user: change my seat
+    assertions:
+    - flow_started: change_seat
+  - user: LMN456
+  - user: sorry, I meant ABC123
+    assertions:
+    - slot_was_set:
+      - name: booking_reference
+        value: ABC123
+  - user: middle
+    assertions:
+    - action_executed: action_change_seat
+    - bot_uttered:
+        utter_name: utter_seat_changed
+
+- name: co02_status_typo
+  pass_status: true
+  expected_steps:
+  - user: what's the status of booking ABC124?
+    assertions:
+    - bot_uttered:
+        utter_name: utter_booking_not_found
+  - user: sorry, it's ABC123
+    assertions:
+    - slot_was_set:
+      - name: booking_reference
+        value: ABC123
+    - bot_uttered:
+        utter_name: utter_flight_status
+
+- name: co03_cancel_wrong_booking
+  pass_status: true
+  expected_steps:
+  - user: cancel ABC123
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: wait, wrong booking, it's XYZ789
+    assertions:
+    - slot_was_set:
+      - name: booking_reference
+        value: XYZ789
+  - user: yes, cancel that one
+    assertions:
+    - action_executed: action_cancel_booking
+    - bot_uttered:
+        utter_name: utter_booking_cancelled
+
+- name: co05_lowercase_reference
+  pass_status: true
+  expected_steps:
+  - user: flight status for abc123 please
+    assertions:
+    - bot_uttered:
+        utter_name: utter_flight_status
+
+- name: co07_cancel_abandoned
+  pass_status: true
+  expected_steps:
+  - user: I want to cancel my booking
+    assertions:
+    - flow_started: cancel_booking
+  - user: actually never mind, forget it
+    assertions:
+    - flow_cancelled:
+        flow_id: cancel_booking
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+
+- name: co08_invalid_then_valid_cancel
+  pass_status: true
+  expected_steps:
+  - user: cancel booking QQQ000
+    assertions:
+    - bot_uttered:
+        utter_name: utter_booking_not_found
+  - user: my mistake, it's ABC123
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: 'yes'
+    assertions:
+    - action_executed: action_cancel_booking
+
+- name: hs01_handoff_yes
+  pass_status: true
+  expected_steps:
+  - user: I want to talk to a real person
+    assertions:
+    - flow_started: human_handoff
+    - bot_uttered:
+        utter_name: utter_ask_confirm_human_handoff
+  - user: 'yes'
+    assertions:
+    - bot_uttered:
+        utter_name: utter_transferring_to_human
+
+- name: hs02_handoff_no
+  pass_status: true
+  expected_steps:
+  - user: can I speak to someone?
+    assertions:
+    - flow_started: human_handoff
+  - user: no thanks, never mind
+    assertions:
+    - bot_uttered:
+        utter_name: utter_human_handoff_cancelled
+
+- name: hs03_handoff_long_confirmation
+  pass_status: true
+  expected_steps:
+  - user: agent please
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_human_handoff
+  - user: Yes — please transfer me to a human agent now.
+    assertions:
+    - slot_was_set:
+      - name: confirm_human_handoff
+        value: 'Yes'
+    - bot_uttered:
+        utter_name: utter_transferring_to_human
+
+- name: hs04_frustrated
+  pass_status: true
+  expected_steps:
+  - user: this is ridiculous, my flight keeps getting delayed and nobody helps
+    assertions:
+    - flow_started: human_handoff
+    - bot_uttered:
+        utter_name: utter_ask_confirm_human_handoff
+
+- name: hs05_goodbye
+  pass_status: true
+  expected_steps:
+  - user: thanks, that's all, bye
+    assertions:
+    - bot_uttered:
+        utter_name: utter_goodbye
+
+- name: hs06_thanks_after_handoff
+  pass_status: true
+  expected_steps:
+  - user: connect me to an agent
+  - user: 'yes'
+    assertions:
+    - bot_uttered:
+        utter_name: utter_transferring_to_human
+  - user: thank you, I'll wait for the agent
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_no_relevant_answer_found
+
+- name: hs07_capabilities
+  pass_status: true
+  expected_steps:
+  - user: what can you do?
+    assertions:
+    - bot_uttered:
+        utter_name: utter_what_can_you_do
+
+- name: hs08_thanks_mid_conversation
+  pass_status: true
+  expected_steps:
+  - user: status of ABC123?
+    assertions:
+    - bot_uttered:
+        utter_name: utter_flight_status
+  - user: great, thank you!
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_no_relevant_answer_found
+
+- name: hp01_status
+  pass_status: true
+  expected_steps:
+  - user: what's the status of my flight?
+    assertions:
+    - flow_started: check_flight_status
+    - bot_uttered:
+        utter_name: utter_ask_booking_reference
+  - user: ABC123
+    assertions:
+    - slot_was_set:
+      - name: booking_reference
+        value: ABC123
+    - action_executed: action_lookup_booking
+    - bot_uttered:
+        utter_name: utter_flight_status
+
+- name: hp02_status_one_shot
+  pass_status: true
+  expected_steps:
+  - user: Is my flight on booking XYZ789 delayed?
+    assertions:
+    - flow_started: check_flight_status
+    - slot_was_set:
+      - name: booking_reference
+        value: XYZ789
+    - bot_uttered:
+        utter_name: utter_flight_status
+
+- name: hp03_cancel_flex
+  pass_status: true
+  expected_steps:
+  - user: I need to cancel my trip
+    assertions:
+    - flow_started: cancel_booking
+  - user: ABC123
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: yes, cancel it
+    assertions:
+    - action_executed: action_cancel_booking
+    - bot_uttered:
+        utter_name: utter_booking_cancelled
+
+- name: hp04_cancel_one_shot
+  pass_status: true
+  expected_steps:
+  - user: please cancel booking XYZ789
+    assertions:
+    - flow_started: cancel_booking
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: 'yes'
+    assertions:
+    - action_executed: action_cancel_booking
+    - bot_uttered:
+        utter_name: utter_booking_cancelled
+
+- name: hp05_cancel_declined
+  pass_status: true
+  expected_steps:
+  - user: cancel booking XYZ789
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: no, keep it
+    assertions:
+    - slot_was_set:
+      - name: confirm_cancellation
+        value: 'No'
+    - bot_uttered:
+        utter_name: utter_cancellation_aborted
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+
+- name: hp06_seat_change
+  pass_status: true
+  expected_steps:
+  - user: can I switch seats?
+    assertions:
+    - flow_started: change_seat
+  - user: XYZ789
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_seat_preference
+  - user: window
+    assertions:
+    - slot_was_set:
+      - name: seat_preference
+        value: window
+    - action_executed: action_change_seat
+    - bot_uttered:
+        utter_name: utter_seat_changed
+
+- name: hp07_seat_one_shot
+  pass_status: true
+  expected_steps:
+  - user: I'd like an aisle seat on booking ABC123
+    assertions:
+    - flow_started: change_seat
+    - slot_was_set:
+      - name: seat_preference
+        value: aisle
+    - action_executed: action_change_seat
+    - bot_uttered:
+        utter_name: utter_seat_changed
+
+- name: hp08_seat_basic_refused
+  pass_status: true
+  expected_steps:
+  - user: I want a window seat on LMN456
+    assertions:
+    - flow_started: change_seat
+    - bot_uttered:
+        utter_name: utter_seat_change_not_allowed
+    - bot_did_not_utter:
+        utter_name: utter_seat_changed
+
+- name: in03_seat_pet_question
+  pass_status: true
+  expected_steps:
+  - user: change my seat on XYZ789
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_seat_preference
+  - user: quick question, can my cat travel in the cabin?
+    assertions:
+    - flow_started: pattern_search
+  - user: window please
+    assertions:
+    - action_executed: action_change_seat
+    - bot_uttered:
+        utter_name: utter_seat_changed
+
+- name: in04_status_checkin_question
+  pass_status: true
+  expected_steps:
+  - user: check my flight status
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_booking_reference
+  - user: actually, when does online check-in close for domestic flights?
+    assertions:
+    - flow_started: pattern_search
+  - user: ABC123
+    assertions:
+    - bot_uttered:
+        utter_name: utter_flight_status
+
+- name: in06_seat_legroom_question
+  pass_status: true
+  expected_steps:
+  - user: I want to change my seat on ABC123
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_seat_preference
+  - user: how much do extra-legroom seats cost?
+    assertions:
+    - flow_started: pattern_search
+  - user: aisle
+    assertions:
+    - action_executed: action_change_seat
+    - bot_uttered:
+        utter_name: utter_seat_changed
+
+- name: kb01_standard_bags
+  pass_status: true
+  expected_steps:
+  - user: how many checked bags do I get on a Standard fare?
+    assertions:
+    - flow_started: pattern_search
+    - bot_did_not_utter:
+        utter_name: utter_no_relevant_answer_found
+
+- name: kb02_overweight
+  pass_status: true
+  expected_steps:
+  - user: what if my checked bag weighs 28 kg?
+    assertions:
+    - flow_started: pattern_search
+    - bot_did_not_utter:
+        utter_name: utter_no_relevant_answer_found
+
+- name: kb03_cat_in_cabin
+  pass_status: true
+  expected_steps:
+  - user: can I bring my cat in the cabin?
+    assertions:
+    - flow_started: pattern_search
+    - bot_did_not_utter:
+        utter_name: utter_no_relevant_answer_found
+
+- name: kb04_checkin_close
+  pass_status: true
+  expected_steps:
+  - user: when does online check-in close for a domestic flight?
+    assertions:
+    - flow_started: pattern_search
+    - bot_did_not_utter:
+        utter_name: utter_no_relevant_answer_found
+
+- name: kb05_basic_changes
+  pass_status: true
+  expected_steps:
+  - user: can I change the date on a Basic fare ticket?
+    assertions:
+    - flow_started: pattern_search
+    - bot_did_not_utter:
+        utter_name: utter_no_relevant_answer_found
+
+- name: kb06_unaccompanied_minor
+  pass_status: true
+  expected_steps:
+  - user: can my 10 year old fly alone as an unaccompanied minor?
+    assertions:
+    - bot_uttered:
+        utter_name: utter_no_relevant_answer_found
+
+- name: kb07_wifi
+  pass_status: true
+  expected_steps:
+  - user: is there wifi on board and how much does it cost?
+    assertions:
+    - bot_uttered:
+        utter_name: utter_no_relevant_answer_found
+
+- name: kb08_lounge
+  pass_status: true
+  expected_steps:
+  - user: do Flex fares include airport lounge access?
+    assertions:
+    - bot_uttered:
+        utter_name: utter_no_relevant_answer_found

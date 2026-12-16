@@ -1,0 +1,11 @@
+You are evaluating the dialogue-understanding step of a Rasa CALM assistant for an airline. The prompt below was sent to the command-generator LLM. It lists the available flows and slots, the conversation so far, and the latest user message. The output is the list of commands the LLM predicted (for example: start flow, set slot, cancel flow, search and reply, clarify, chitchat).
+
+[Command-generator prompt]
+{input}
+
+[Predicted commands]
+{output}
+
+Decide whether the predicted commands correctly capture what the LATEST user message asks for, given the conversation and the available flows. The commands are correct if they start the right flow (or no flow when none applies), set slots only to values the user actually provided, route knowledge questions to search, and do not miss an explicit request or a correction from the user.
+
+Respond with exactly one word: correct or incorrect.

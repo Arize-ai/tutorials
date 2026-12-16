@@ -1,0 +1,11 @@
+# Flight changes and seat selection
+
+## Changing your flight
+- Flex: free changes; you pay only any fare difference.
+- Standard: change fee of $75 plus any fare difference.
+- Basic: changes are not allowed.
+
+Same-day standby on an earlier flight with the same route is free for Flex fares and $50 for Standard fares.
+
+## Seat selection
+Standard and Flex fares include free standard seat selection, which you can change at any time before check-in. Basic fares do not include seat selection; seats are assigned at check-in. Extra-legroom seats cost $25 to $80 depending on the route.

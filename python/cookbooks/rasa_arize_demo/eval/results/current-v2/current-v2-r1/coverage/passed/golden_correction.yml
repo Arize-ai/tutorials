@@ -1,0 +1,108 @@
+test_cases:
+- test_case: co01_seat_wrong_reference
+  steps:
+  - user: change my seat
+    assertions:
+    - flow_started: change_seat
+  - user: LMN456
+  - user: sorry, I meant ABC123
+    assertions:
+    - slot_was_set:
+      - name: booking_reference
+        value: ABC123
+  - user: middle
+    assertions:
+    - action_executed: action_change_seat
+    - bot_uttered:
+        utter_name: utter_seat_changed
+        text_matches: 17B
+- test_case: co02_status_typo
+  steps:
+  - user: what's the status of booking ABC124?
+    assertions:
+    - bot_uttered:
+        utter_name: utter_booking_not_found
+  - user: sorry, it's ABC123
+    assertions:
+    - slot_was_set:
+      - name: booking_reference
+        value: ABC123
+    - bot_uttered:
+        utter_name: utter_flight_status
+        text_matches: AA204
+- test_case: co03_cancel_wrong_booking
+  steps:
+  - user: cancel ABC123
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: wait, wrong booking, it's XYZ789
+    assertions:
+    - slot_was_set:
+      - name: booking_reference
+        value: XYZ789
+  - user: yes, cancel that one
+    assertions:
+    - action_executed: action_cancel_booking
+    - bot_uttered:
+        utter_name: utter_booking_cancelled
+        text_matches: XYZ789
+- test_case: co04_seat_preference_change
+  steps:
+  - user: change my seat on XYZ789
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_seat_preference
+  - user: aisle, no wait, window
+    assertions:
+    - slot_was_set:
+      - name: seat_preference
+        value: window
+    - action_executed: action_change_seat
+    - bot_uttered:
+        utter_name: utter_seat_changed
+        text_matches: 17A
+- test_case: co05_lowercase_reference
+  steps:
+  - user: flight status for abc123 please
+    assertions:
+    - bot_uttered:
+        utter_name: utter_flight_status
+        text_matches: AA204
+- test_case: co06_spaced_reference
+  steps:
+  - user: check status for booking XYZ 789
+    assertions:
+    - slot_was_set:
+      - name: booking_reference
+        value: XYZ789
+    - bot_uttered:
+        utter_name: utter_flight_status
+        text_matches: AA918
+- test_case: co07_cancel_abandoned
+  steps:
+  - user: I want to cancel my booking
+    assertions:
+    - flow_started: cancel_booking
+  - user: actually never mind, forget it
+    assertions:
+    - flow_cancelled:
+        flow_id: cancel_booking
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+- test_case: co08_invalid_then_valid_cancel
+  steps:
+  - user: cancel booking QQQ000
+    assertions:
+    - bot_uttered:
+        utter_name: utter_booking_not_found
+  - user: my mistake, it's ABC123
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: 'yes'
+    assertions:
+    - action_executed: action_cancel_booking
+    - bot_uttered:
+        utter_name: utter_booking_cancelled
+        text_matches: ABC123

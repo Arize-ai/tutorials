@@ -1,0 +1,72 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  # Rasa engine internals that carry no conversational meaning. All are leaf spans, so
+  # dropping them leaves the trace tree intact.
+  filter/rasa_engine_noise:
+    error_mode: ignore
+    traces:
+      span:
+        - IsMatch(name, "^GraphNode\\.(DomainProvider|FlowsProvider|RuleOnlyDataProvider|NLUMessageConverter)$")
+        - IsMatch(name, "^MessageProcessor\\.(get_tracker|save_tracker)$")
+        - name == "ActionExecutor._create_api_response"
+
+  # OTel GenAI semantic conventions are the wire format; Arize AX maps gen_ai.* to its
+  # span model at ingestion. Rasa-specific dialogue state has no GenAI equivalent, so it
+  # is exposed under a rasa.* namespace.
+  transform/rasa_to_genai:
+    error_mode: ignore
+    trace_statements:
+      - set(span.attributes["gen_ai.conversation.id"], span.attributes["sender_id"]) where span.attributes["sender_id"] != nil and span.attributes["gen_ai.conversation.id"] == nil
+
+      - set(span.attributes["rasa.flow.id"], span.attributes["current_flow_id"]) where span.attributes["current_flow_id"] != nil
+      - set(span.attributes["rasa.flow.step.id"], span.attributes["step_custom_id"]) where span.attributes["step_custom_id"] != nil
+      - set(span.attributes["rasa.commands"], span.attributes["commands"]) where span.attributes["commands"] != nil
+      - set(span.attributes["rasa.action.name"], span.attributes["action_name"]) where span.attributes["action_name"] != nil
+
+      - set(span.attributes["gen_ai.operation.name"], "invoke_workflow") where IsMatch(span.name, "flow_executor\\.(run_step|advance_flows|advance_flows_until_next_action)$") and span.attributes["gen_ai.operation.name"] == nil
+      - set(span.attributes["gen_ai.workflow.name"], span.attributes["current_flow_id"]) where span.attributes["gen_ai.operation.name"] == "invoke_workflow" and span.attributes["current_flow_id"] != nil
+
+      # GenAI conventions have no operation for Rasa's remaining engine spans (graph
+      # nodes, policies, tracker handling), so they fall back to an explicit CHAIN kind.
+      - set(span.attributes["openinference.span.kind"], "CHAIN") where span.attributes["gen_ai.operation.name"] == nil and span.attributes["openinference.span.kind"] == nil
+
+  # Arize AX maps gen_ai.input/output.messages only to llm.input/output_messages, so
+  # invoke_agent spans would show an empty input and output in the Sessions view. This
+  # copies the turn text into input.value/output.value; remove once Arize fills them itself.
+  transform/arize_agent_io_bridge:
+    error_mode: ignore
+    trace_statements:
+      - set(span.attributes["input.value"], ParseJSON(span.attributes["gen_ai.input.messages"])[0]["parts"][0]["content"]) where span.attributes["gen_ai.operation.name"] == "invoke_agent" and span.attributes["gen_ai.input.messages"] != nil and span.attributes["input.value"] == nil
+      - set(span.attributes["output.value"], ParseJSON(span.attributes["gen_ai.output.messages"])[0]["parts"][0]["content"]) where span.attributes["gen_ai.operation.name"] == "invoke_agent" and span.attributes["gen_ai.output.messages"] != nil and span.attributes["output.value"] == nil
+
+  resource/arize_project:
+    attributes:
+      - key: openinference.project.name
+        value: ${env:ARIZE_PROJECT_NAME}
+        action: upsert
+
+  batch: {}
+
+exporters:
+  otlp_grpc/arize:
+    endpoint: ${env:ARIZE_OTLP_ENDPOINT}
+    headers:
+      space_id: ${env:ARIZE_SPACE_ID}
+      api_key: ${env:ARIZE_API_KEY}
+
+  debug:
+    verbosity: ${env:COLLECTOR_DEBUG_VERBOSITY}
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [filter/rasa_engine_noise, transform/rasa_to_genai, transform/arize_agent_io_bridge, resource/arize_project, batch]
+      exporters: [otlp_grpc/arize, debug]

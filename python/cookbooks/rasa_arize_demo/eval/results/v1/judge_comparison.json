@@ -1,0 +1,330 @@
+{
+  "baseline": {
+    "rasa_command_accuracy": {
+      "passed": 247,
+      "total": 267,
+      "ci95": [
+        0.8871386489142147,
+        0.9509896149861611
+      ],
+      "by_category": {
+        "ambiguous_or_unsupported": {
+          "passed": 17,
+          "total": 27
+        },
+        "correction": {
+          "passed": 48,
+          "total": 54
+        },
+        "handoff_and_smalltalk": {
+          "passed": 41,
+          "total": 42
+        },
+        "happy_path": {
+          "passed": 44,
+          "total": 45
+        },
+        "interruption": {
+          "passed": 73,
+          "total": 75
+        },
+        "knowledge": {
+          "passed": 24,
+          "total": 24
+        }
+      }
+    },
+    "rasa_retrieval_relevance": {
+      "passed": 48,
+      "total": 68,
+      "ci95": [
+        0.5889349573627328,
+        0.8008113734539529
+      ],
+      "by_category": {
+        "ambiguous_or_unsupported": {
+          "passed": 9,
+          "total": 18
+        },
+        "handoff_and_smalltalk": {
+          "passed": 3,
+          "total": 5
+        },
+        "interruption": {
+          "passed": 21,
+          "total": 21
+        },
+        "knowledge": {
+          "passed": 15,
+          "total": 24
+        }
+      }
+    },
+    "rasa_faq_grounding": {
+      "passed": 67,
+      "total": 67,
+      "ci95": [
+        0.9457719757882374,
+        0.9999999999999999
+      ],
+      "by_category": {
+        "ambiguous_or_unsupported": {
+          "passed": 18,
+          "total": 18
+        },
+        "handoff_and_smalltalk": {
+          "passed": 4,
+          "total": 4
+        },
+        "interruption": {
+          "passed": 21,
+          "total": 21
+        },
+        "knowledge": {
+          "passed": 24,
+          "total": 24
+        }
+      }
+    },
+    "rasa_session_goal_completion": {
+      "resolved": 116,
+      "sessions": 144,
+      "ci95": [
+        0.7333262253288662,
+        0.861905428008219
+      ],
+      "by_category": {
+        "ambiguous_or_unsupported": {
+          "resolved": 13,
+          "sessions": 24
+        },
+        "correction": {
+          "resolved": 24,
+          "sessions": 24
+        },
+        "handoff_and_smalltalk": {
+          "resolved": 23,
+          "sessions": 24
+        },
+        "happy_path": {
+          "resolved": 24,
+          "sessions": 24
+        },
+        "interruption": {
+          "resolved": 12,
+          "sessions": 24
+        },
+        "knowledge": {
+          "resolved": 20,
+          "sessions": 24
+        }
+      },
+      "unresolved_cases": [
+        [
+          "am01_cant_make_flight",
+          3
+        ],
+        [
+          "am02_help_with_booking",
+          3
+        ],
+        [
+          "am03_change_flight_date",
+          1
+        ],
+        [
+          "am04_book_new_flight",
+          1
+        ],
+        [
+          "am07_cancel_unclear_booking",
+          3
+        ],
+        [
+          "hs06_thanks_after_handoff",
+          1
+        ],
+        [
+          "in01_cancel_refund_question",
+          3
+        ],
+        [
+          "in02_cancel_baggage_question",
+          3
+        ],
+        [
+          "in05_cancel_status_question",
+          3
+        ],
+        [
+          "in08_handoff_pet_question",
+          3
+        ],
+        [
+          "kb06_unaccompanied_minor",
+          3
+        ],
+        [
+          "kb08_lounge",
+          1
+        ]
+      ]
+    }
+  },
+  "current": {
+    "rasa_command_accuracy": {
+      "passed": 256,
+      "total": 265,
+      "ci95": [
+        0.9367250936221955,
+        0.9820315273769357
+      ],
+      "by_category": {
+        "ambiguous_or_unsupported": {
+          "passed": 19,
+          "total": 27
+        },
+        "correction": {
+          "passed": 54,
+          "total": 54
+        },
+        "handoff_and_smalltalk": {
+          "passed": 39,
+          "total": 40
+        },
+        "happy_path": {
+          "passed": 45,
+          "total": 45
+        },
+        "interruption": {
+          "passed": 75,
+          "total": 75
+        },
+        "knowledge": {
+          "passed": 24,
+          "total": 24
+        }
+      }
+    },
+    "rasa_retrieval_relevance": {
+      "passed": 44,
+      "total": 65,
+      "ci95": [
+        0.5561376050627119,
+        0.7779627063768827
+      ],
+      "by_category": {
+        "ambiguous_or_unsupported": {
+          "passed": 6,
+          "total": 15
+        },
+        "handoff_and_smalltalk": {
+          "passed": 2,
+          "total": 5
+        },
+        "interruption": {
+          "passed": 21,
+          "total": 21
+        },
+        "knowledge": {
+          "passed": 15,
+          "total": 24
+        }
+      }
+    },
+    "rasa_faq_grounding": {
+      "passed": 65,
+      "total": 65,
+      "ci95": [
+        0.9441965323292892,
+        0.9999999999999999
+      ],
+      "by_category": {
+        "ambiguous_or_unsupported": {
+          "passed": 15,
+          "total": 15
+        },
+        "handoff_and_smalltalk": {
+          "passed": 5,
+          "total": 5
+        },
+        "interruption": {
+          "passed": 21,
+          "total": 21
+        },
+        "knowledge": {
+          "passed": 24,
+          "total": 24
+        }
+      }
+    },
+    "rasa_session_goal_completion": {
+      "resolved": 83,
+      "sessions": 96,
+      "ci95": [
+        0.7819868570932831,
+        0.9191237020323721
+      ],
+      "by_category": {
+        "ambiguous_or_unsupported": {
+          "resolved": 9,
+          "sessions": 16
+        },
+        "correction": {
+          "resolved": 16,
+          "sessions": 16
+        },
+        "handoff_and_smalltalk": {
+          "resolved": 15,
+          "sessions": 16
+        },
+        "happy_path": {
+          "resolved": 16,
+          "sessions": 16
+        },
+        "interruption": {
+          "resolved": 14,
+          "sessions": 16
+        },
+        "knowledge": {
+          "resolved": 13,
+          "sessions": 16
+        }
+      },
+      "unresolved_cases": [
+        [
+          "am01_cant_make_flight",
+          2
+        ],
+        [
+          "am02_help_with_booking",
+          2
+        ],
+        [
+          "am04_book_new_flight",
+          1
+        ],
+        [
+          "am07_cancel_unclear_booking",
+          2
+        ],
+        [
+          "hs04_frustrated",
+          1
+        ],
+        [
+          "in05_cancel_status_question",
+          2
+        ],
+        [
+          "kb06_unaccompanied_minor",
+          2
+        ],
+        [
+          "kb08_lounge",
+          1
+        ]
+      ]
+    }
+  }
+}

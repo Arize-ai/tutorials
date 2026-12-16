@@ -1,0 +1,11 @@
+You are evaluating the retrieval step of an airline support assistant's knowledge-base search.
+
+[Customer question]
+{input}
+
+[Retrieved documents]
+{documents}
+
+Decide whether the retrieved documents are relevant: at least one document must contain information that helps answer the customer's question.
+
+Respond with exactly one word: relevant or unrelated.

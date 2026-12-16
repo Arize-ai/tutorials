@@ -1,0 +1,105 @@
+version: "3.1"
+
+actions:
+  - action_lookup_booking
+  - action_cancel_booking
+  - action_change_seat
+
+slots:
+  booking_reference:
+    type: text
+    mappings:
+      - type: from_llm
+    validation:
+      rejections:
+        - if: not (slots.booking_reference matches "^[A-Za-z0-9]{6}$")
+          utter: utter_invalid_booking_reference
+  booking_found:
+    type: bool
+    mappings:
+      - type: controlled
+  booking_summary:
+    type: text
+    mappings:
+      - type: controlled
+  booking_cancelled:
+    type: bool
+    mappings:
+      - type: controlled
+  refund_summary:
+    type: text
+    mappings:
+      - type: controlled
+  confirm_cancellation:
+    type: categorical
+    values:
+      - "Yes"
+      - "No"
+    mappings:
+      - type: from_llm
+  seat_preference:
+    type: categorical
+    values:
+      - window
+      - aisle
+      - middle
+    mappings:
+      - type: from_llm
+  seat_changed:
+    type: bool
+    mappings:
+      - type: controlled
+  new_seat:
+    type: text
+    mappings:
+      - type: controlled
+
+responses:
+  utter_ask_booking_reference:
+    - text: "Sure, what's your 6-character booking reference? It's on your confirmation email, for example ABC123."
+
+  utter_invalid_booking_reference:
+    - text: "That doesn't look like a booking reference. It's 6 letters and digits, like ABC123."
+
+  utter_booking_not_found:
+    - text: "I couldn't find a booking with reference {booking_reference}. Please double-check it and try again."
+      metadata:
+        rephrase: true
+
+  utter_flight_status:
+    - text: "{booking_summary}"
+
+  utter_ask_confirm_cancellation:
+    - text: "I found your booking: {booking_summary} Do you want me to cancel it?"
+      buttons:
+        - payload: "/SetSlots(confirm_cancellation=Yes)"
+          title: "Yes, cancel it"
+        - payload: "/SetSlots(confirm_cancellation=No)"
+          title: "No, keep it"
+
+  utter_booking_cancelled:
+    - text: "Booking {booking_reference} is cancelled. {refund_summary}"
+
+  utter_cancellation_failed:
+    - text: "I couldn't cancel that booking. Please check the reference, or I can connect you to an agent."
+
+  utter_cancellation_aborted:
+    - text: "No problem, your booking {booking_reference} is unchanged."
+      metadata:
+        rephrase: true
+
+  utter_ask_seat_preference:
+    - text: "Which seat would you prefer?"
+      buttons:
+        - payload: "/SetSlots(seat_preference=window)"
+          title: "Window"
+        - payload: "/SetSlots(seat_preference=aisle)"
+          title: "Aisle"
+        - payload: "/SetSlots(seat_preference=middle)"
+          title: "Middle"
+
+  utter_seat_changed:
+    - text: "Done! You're now in seat {new_seat}."
+
+  utter_seat_change_not_allowed:
+    - text: "Seat selection isn't included in Basic fares, so I can't change the seat on booking {booking_reference}. You'll be assigned a seat at check-in."

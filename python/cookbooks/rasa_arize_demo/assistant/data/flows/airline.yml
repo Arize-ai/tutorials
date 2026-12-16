@@ -1,0 +1,79 @@
+flows:
+  check_flight_status:
+    description: The user wants to know the status, departure time or gate of their flight.
+    persisted_slots: [booking_reference]
+    steps:
+      - collect: booking_reference
+        description: The 6-character booking reference (letters and digits, for example ABC123). Remove any spaces or dashes the user types.
+      - action: action_lookup_booking
+        next:
+          - if: slots.booking_found
+            then:
+              - action: utter_flight_status
+                next: END
+          - else:
+              - action: utter_booking_not_found
+                next: END
+
+  cancel_booking:
+    description: The user wants to cancel their flight booking and find out what refund or credit they will get.
+    persisted_slots: [booking_reference]
+    steps:
+      - collect: booking_reference
+        description: The 6-character booking reference (letters and digits, for example ABC123). Remove any spaces or dashes the user types.
+      - action: action_lookup_booking
+        next:
+          - if: not slots.booking_found
+            then:
+              - action: utter_booking_not_found
+                next: END
+          - else: confirm
+      - id: confirm
+        collect: confirm_cancellation
+        description: Whether the user confirms cancelling this booking. Yes when they agree (for example "go ahead", "cancel it"), No when they want to keep it.
+        ask_before_filling: true
+        next:
+          - if: slots.confirm_cancellation is "Yes"
+            then:
+              - action: action_cancel_booking
+                next:
+                  # Confirm only what actually happened.
+                  - if: slots.booking_cancelled
+                    then:
+                      - action: utter_booking_cancelled
+                        next: END
+                  - else:
+                      - action: utter_cancellation_failed
+                        next: END
+          - if: slots.confirm_cancellation is "No"
+            then:
+              - action: utter_cancellation_aborted
+                next: END
+          # Reached with an empty slot when another flow interrupted the confirmation.
+          - else: confirm
+
+  change_seat:
+    description: The user wants to move to a different seat (window, aisle or middle) on their booked flight.
+    persisted_slots: [booking_reference]
+    steps:
+      - collect: booking_reference
+        description: The 6-character booking reference (letters and digits, for example ABC123). Remove any spaces or dashes the user types.
+      - action: action_lookup_booking
+        next:
+          - if: not slots.booking_found
+            then:
+              - action: utter_booking_not_found
+                next: END
+          - else: pick_seat
+      - id: pick_seat
+        collect: seat_preference
+        description: The seat position the user wants, window, aisle or middle. If the user changes their mind within the message, use the last position they state.
+      - action: action_change_seat
+        next:
+          - if: slots.seat_changed
+            then:
+              - action: utter_seat_changed
+                next: END
+          - else:
+              - action: utter_seat_change_not_allowed
+                next: END

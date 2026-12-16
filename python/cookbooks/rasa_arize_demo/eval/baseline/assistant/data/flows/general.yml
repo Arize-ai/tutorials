@@ -1,0 +1,24 @@
+flows:
+  help:
+    description: Explain what the assistant can help the user with.
+    steps:
+      - action: utter_what_can_you_do
+
+  human_handoff:
+    description: When the assistant cannot handle the request or the user is frustrated, offer to hand the user over to a live human agent.
+    steps:
+      - collect: confirm_human_handoff
+        ask_before_filling: true
+        next:
+          - if: slots.confirm_human_handoff is "Yes"
+            then:
+              - action: utter_transferring_to_human
+                next: END
+          - else:
+              - action: utter_human_handoff_cancelled
+                next: END
+
+  goodbye:
+    description: Say goodbye when the user ends the conversation.
+    steps:
+      - action: utter_goodbye

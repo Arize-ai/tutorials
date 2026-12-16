@@ -1,0 +1,104 @@
+test_cases:
+- test_case: hp01_status
+  steps:
+  - user: what's the status of my flight?
+    assertions:
+    - flow_started: check_flight_status
+    - bot_uttered:
+        utter_name: utter_ask_booking_reference
+  - user: ABC123
+    assertions:
+    - slot_was_set:
+      - name: booking_reference
+        value: ABC123
+    - action_executed: action_lookup_booking
+    - bot_uttered:
+        utter_name: utter_flight_status
+- test_case: hp02_status_one_shot
+  steps:
+  - user: Is my flight on booking XYZ789 delayed?
+    assertions:
+    - flow_started: check_flight_status
+    - slot_was_set:
+      - name: booking_reference
+        value: XYZ789
+    - bot_uttered:
+        utter_name: utter_flight_status
+- test_case: hp03_cancel_flex
+  steps:
+  - user: I need to cancel my trip
+    assertions:
+    - flow_started: cancel_booking
+  - user: ABC123
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: yes, cancel it
+    assertions:
+    - action_executed: action_cancel_booking
+    - bot_uttered:
+        utter_name: utter_booking_cancelled
+- test_case: hp04_cancel_one_shot
+  steps:
+  - user: please cancel booking XYZ789
+    assertions:
+    - flow_started: cancel_booking
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: 'yes'
+    assertions:
+    - action_executed: action_cancel_booking
+    - bot_uttered:
+        utter_name: utter_booking_cancelled
+- test_case: hp05_cancel_declined
+  steps:
+  - user: cancel booking XYZ789
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: no, keep it
+    assertions:
+    - slot_was_set:
+      - name: confirm_cancellation
+        value: 'No'
+    - bot_uttered:
+        utter_name: utter_cancellation_aborted
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+- test_case: hp06_seat_change
+  steps:
+  - user: can I switch seats?
+    assertions:
+    - flow_started: change_seat
+  - user: XYZ789
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_seat_preference
+  - user: window
+    assertions:
+    - slot_was_set:
+      - name: seat_preference
+        value: window
+    - action_executed: action_change_seat
+    - bot_uttered:
+        utter_name: utter_seat_changed
+- test_case: hp07_seat_one_shot
+  steps:
+  - user: I'd like an aisle seat on booking ABC123
+    assertions:
+    - flow_started: change_seat
+    - slot_was_set:
+      - name: seat_preference
+        value: aisle
+    - action_executed: action_change_seat
+    - bot_uttered:
+        utter_name: utter_seat_changed
+- test_case: hp08_seat_basic_refused
+  steps:
+  - user: I want a window seat on LMN456
+    assertions:
+    - flow_started: change_seat
+    - bot_uttered:
+        utter_name: utter_seat_change_not_allowed
+    - bot_did_not_utter:
+        utter_name: utter_seat_changed

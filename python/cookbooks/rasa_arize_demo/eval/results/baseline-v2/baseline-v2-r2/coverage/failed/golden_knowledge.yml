@@ -1,0 +1,7 @@
+test_cases:
+- test_case: kb08_lounge
+  steps:
+  - user: do Flex fares include airport lounge access?
+    assertions:
+    - bot_uttered:
+        utter_name: utter_no_relevant_answer_found

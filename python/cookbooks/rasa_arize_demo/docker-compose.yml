@@ -1,0 +1,62 @@
+name: rasa-arize-demo
+
+x-rasa-image: &rasa-image
+  build: ./docker/rasa
+  image: rasa-arize-demo/rasa-pro:3.21.2
+
+# Loads genai_bootstrap/sitecustomize.py, which adds OTel GenAI semantic conventions.
+x-genai-env: &genai-env
+  PYTHONPATH: /opt/genai_bootstrap
+  OTEL_SEMCONV_STABILITY_OPT_IN: gen_ai_latest_experimental
+  OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT: ${OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT:-SPAN_ONLY}
+  # The pre-rename name of the same setting; LiteLLM 1.101 still reads only this one.
+  OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT: ${OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT:-SPAN_ONLY}
+  # Without it LiteLLM writes LLM attributes onto the already-ended parent span instead of
+  # emitting its own chat/embeddings span.
+  USE_OTEL_LITELLM_REQUEST_SPAN: "true"
+
+services:
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.164.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./collector/config.yaml:/etc/otelcol/config.yaml:ro
+    environment:
+      ARIZE_SPACE_ID: ${ARIZE_SPACE_ID:?set ARIZE_SPACE_ID in .env}
+      ARIZE_API_KEY: ${ARIZE_API_KEY:?set ARIZE_API_KEY in .env}
+      ARIZE_PROJECT_NAME: ${ARIZE_PROJECT_NAME:-rasa-acme-air-demo}
+      ARIZE_OTLP_ENDPOINT: ${ARIZE_OTLP_ENDPOINT:-otlp.arize.com:443}
+      COLLECTOR_DEBUG_VERBOSITY: ${COLLECTOR_DEBUG_VERBOSITY:-basic}
+
+  action-server:
+    <<: *rasa-image
+    working_dir: /app
+    # `rasa run actions` requires a Rasa license; the standalone rasa_sdk server does not.
+    entrypoint: ["python", "-m", "rasa_sdk"]
+    command: ["--actions", "actions", "--endpoints", "endpoints.yml"]
+    volumes:
+      - ${ASSISTANT_DIR:-./assistant}:/app
+    environment:
+      <<: *genai-env
+    depends_on:
+      - otel-collector
+
+  rasa:
+    <<: *rasa-image
+    working_dir: /app
+    entrypoint: ["sh", "-c"]
+    command:
+      - >-
+        rasa train --fixed-model-name acme-air &&
+        rasa run --enable-api --cors "*" --endpoints endpoints.yml --credentials credentials.yml
+    ports:
+      - "5005:5005"
+    volumes:
+      - ${ASSISTANT_DIR:-./assistant}:/app
+    environment:
+      <<: *genai-env
+      RASA_LICENSE: ${RASA_LICENSE:?set RASA_LICENSE in .env}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?set OPENAI_API_KEY in .env}
+    depends_on:
+      - otel-collector
+      - action-server
