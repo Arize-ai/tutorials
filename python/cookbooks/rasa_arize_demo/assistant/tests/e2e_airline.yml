@@ -51,3 +51,13 @@ test_cases:
               utter_name: "utter_seat_change_booking_cancelled"
           - bot_did_not_utter:
               utter_name: "utter_seat_changed"
+
+  - test_case: no_answer_offers_human_agent
+    steps:
+      - user: "is there wifi on board and how much does it cost?"
+        assertions:
+          - bot_uttered:
+              utter_name: "utter_no_relevant_answer_found"
+          - flow_started: "human_handoff"
+          - bot_uttered:
+              utter_name: "utter_ask_confirm_human_handoff"
