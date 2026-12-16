@@ -1,0 +1,9 @@
+Flow Name,Coverage,Num Steps,Missing Steps,Line Numbers for Missing Steps
+data/flows/airline.yml::check flight status,100.0,4,0,[]
+data/flows/airline.yml::cancel booking,57.14285714285714,7,3,"[35-35, 26-27, 36-37]"
+data/flows/airline.yml::change seat,71.42857142857143,7,2,"[51-52, 63-64]"
+data/flows/general.yml::help,0.0,1,1,[5-6]
+data/flows/general.yml::human handoff,66.66666666666666,3,1,[15-16]
+data/flows/general.yml::goodbye,0.0,1,1,[24-24]
+data/patterns/pattern_cannot_handle.yml::cannot handle,0.0,1,1,[7-7]
+Total,62.50%,24,9,

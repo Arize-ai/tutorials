@@ -1,0 +1,71 @@
+test_cases:
+- test_case: in01_cancel_refund_question
+  steps:
+  - user: I want to cancel my booking
+    assertions:
+    - flow_started: cancel_booking
+  - user: XYZ789
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: wait, will I get my money back or just credit?
+    assertions:
+    - flow_started: pattern_search
+  - user: ok fine, go ahead and cancel
+    assertions:
+    - action_executed: action_cancel_booking
+    - bot_uttered:
+        utter_name: utter_booking_cancelled
+- test_case: in02_cancel_baggage_question
+  steps:
+  - user: cancel my booking ABC123
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: before I decide, how many checked bags does a Flex fare include?
+    assertions:
+    - flow_started: pattern_search
+  - user: ok, yes please cancel it
+    assertions:
+    - action_executed: action_cancel_booking
+    - bot_uttered:
+        utter_name: utter_booking_cancelled
+- test_case: in05_cancel_status_question
+  steps:
+  - user: cancel booking XYZ789
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: hold on, what's the status of that flight?
+    assertions:
+    - flow_started: check_flight_status
+  - user: ok, yes, cancel it
+    assertions:
+    - action_executed: action_cancel_booking
+- test_case: in07_cancel_question_then_decline
+  steps:
+  - user: cancel ABC123
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: what refund would I get on a Flex fare?
+    assertions:
+    - flow_started: pattern_search
+  - user: no, I'll keep my booking
+    assertions:
+    - bot_uttered:
+        utter_name: utter_cancellation_aborted
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+- test_case: in08_handoff_pet_question
+  steps:
+  - user: I'd like to speak to a human agent
+    assertions:
+    - flow_started: human_handoff
+  - user: before that, what's the in-cabin pet fee?
+    assertions:
+    - flow_started: pattern_search
+  - user: yes, connect me now
+    assertions:
+    - bot_uttered:
+        utter_name: utter_transferring_to_human

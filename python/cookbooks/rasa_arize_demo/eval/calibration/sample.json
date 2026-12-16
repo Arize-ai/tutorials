@@ -1,0 +1,408 @@
+{
+  "rasa_command_accuracy": [
+    {
+      "span_id": "1451735279d40a57",
+      "trace_id": "88ad3a180a044ac8108ff826a2bc7c3c",
+      "session_id": "baseline-r3-am07_cancel_unclear_booking",
+      "start_time": "2026-10-30T20:17:26.302509Z",
+      "judge_label": "incorrect",
+      "judge_explanation": "The user's message 'cancel it' is a clear intent to cancel a booking. There is a 'cancel_booking' flow available, which should be started. Even though the user did not provide a booking reference, the correct action is to start the 'cancel_booking' flow and then prompt for the missing slot. The predicted command 'search and reply' is incorrect because a flow matches the user's intent."
+    },
+    {
+      "span_id": "2cd86f54034af404",
+      "trace_id": "0d4a1752f881b850d001e4f46c4798ec",
+      "session_id": "baseline-r2-co08_invalid_then_valid_cancel",
+      "start_time": "2026-10-30T20:10:33.681093Z",
+      "judge_label": "incorrect",
+      "judge_explanation": "The user is in the 'cancel_booking' flow and the system is requesting the 'confirm_cancellation' slot. The user replied 'yes'. The predicted command is 'set slot confirm_cancellation yes'. However, the allowed values for this slot are ['Yes', 'No'] (capitalized). The slot value should match the allowed value exactly, so it should be 'Yes' instead of 'yes'. Therefore, the command does not strictly adhere to the slot value requirements."
+    },
+    {
+      "span_id": "e86765c3fa1dfc28",
+      "trace_id": "17082fe1b3e3db855509ae5dd27665db",
+      "session_id": "baseline-r3-hs06_thanks_after_handoff",
+      "start_time": "2026-10-30T20:18:12.351668Z",
+      "judge_label": "correct",
+      "judge_explanation": "The user's latest message, 'thank you, I'll wait for the agent', is a social message acknowledging the previous response and indicating they are waiting. There is no explicit request, no slot value provided, and no flow that fits this message. According to the rules, when no flow fits and the message is social or off-topic, 'search and reply' is appropriate. Therefore, the predicted command is correct."
+    },
+    {
+      "span_id": "ff6cfb56782638e4",
+      "trace_id": "dcb29344560c51aea5fd3ac93d7c5913",
+      "session_id": "baseline-r1-kb04_checkin_close",
+      "start_time": "2026-10-30T20:04:49.620756Z",
+      "judge_label": "correct",
+      "judge_explanation": "The user's message is a factual/FAQ question about the timing of online check-in for a domestic flight. None of the available flows (check_flight_status, cancel_booking, change_seat, help, human_handoff, goodbye) directly address this question. According to the rules, when no flow fits and the question is about domain knowledge, the correct action is 'search and reply.' The predicted command matches this exactly."
+    },
+    {
+      "span_id": "89a8fc9e9578a80e",
+      "trace_id": "501e272141aec0bd3aa88c0eba98891d",
+      "session_id": "baseline-r1-am06_seat_preference_note",
+      "start_time": "2026-10-30T20:04:32.099372Z",
+      "judge_label": "correct",
+      "judge_explanation": "The user's message provides a booking reference (LMN456) and a seat preference (window seat). The correct flow for changing a seat is 'change_seat', which requires the slots 'booking_reference' and 'seat_preference'. The predicted commands start the 'change_seat' flow and set both slots with the exact values provided by the user. No extra or missing actions are present."
+    },
+    {
+      "span_id": "2f33225c179f6346",
+      "trace_id": "b7c265b76cd7c19e6d54daa6d4491ad9",
+      "session_id": "baseline-r3-co03_cancel_wrong_booking",
+      "start_time": "2026-10-30T20:16:47.575418Z",
+      "judge_label": "correct",
+      "judge_explanation": "The user's message is 'cancel ABC123', which clearly matches the 'cancel_booking' flow and provides the booking reference 'ABC123'. The predicted commands are to start the 'cancel_booking' flow and set the 'booking_reference' slot to 'ABC123', which is exactly what the rules require. No extra or missing actions are present."
+    },
+    {
+      "span_id": "7b8143eeea6ea2d0",
+      "trace_id": "3be581c73af2ba316e943bf6fbc0bfdf",
+      "session_id": "baseline-r2-am01_cant_make_flight",
+      "start_time": "2026-10-30T20:10:34.537736Z",
+      "judge_label": "incorrect",
+      "judge_explanation": "The user's message, 'I can't make my flight on the 14th anymore,' clearly indicates an intent to cancel or change their booking. There is a 'cancel_booking' flow available, which matches this intent. According to the rules, when a flow matches the user's intent, the assistant should start the relevant flow, not use 'search and reply.' Therefore, the predicted command is incorrect."
+    },
+    {
+      "span_id": "a572b327240ce8d8",
+      "trace_id": "c0e293b06a75c6cc23980492220e96aa",
+      "session_id": "baseline-r3-co08_invalid_then_valid_cancel",
+      "start_time": "2026-10-30T20:17:03.786001Z",
+      "judge_label": "correct",
+      "judge_explanation": "The user is in the 'cancel_booking' flow and has been asked to confirm cancellation. The user's last message is 'yes', which should be mapped to setting the 'confirm_cancellation' slot to 'Yes'. The predicted command 'set slot confirm_cancellation Yes' is exactly what is required by the rules and context. No other actions are needed."
+    },
+    {
+      "span_id": "68ef55c5ee13dfe0",
+      "trace_id": "011dfba0b3c93742df5bf5626ebc4392",
+      "session_id": "baseline-r2-co06_spaced_reference",
+      "start_time": "2026-10-30T20:10:24.239860Z",
+      "judge_label": "incorrect",
+      "judge_explanation": "The user's message is 'check status for booking XYZ 789'. The correct flow is 'check_flight_status', and the slot to be set is 'booking_reference'. However, the booking reference should be a 6-character alphanumeric code, and 'XYZ 789' contains a space, which is not a valid format according to the slot description. The assistant should have either clarified or extracted only the valid part (if possible), but not set the slot to an invalid value. Therefore, the predicted commands are incorrect."
+    },
+    {
+      "span_id": "7de477f9e63c8f9e",
+      "trace_id": "24b05513bba8dc847271031522eb8f19",
+      "session_id": "baseline-r2-am02_help_with_booking",
+      "start_time": "2026-10-30T20:10:38.704706Z",
+      "judge_label": "incorrect",
+      "judge_explanation": "The user's message is 'I need help with my booking ABC123'. The predicted commands are 'start flow help' and 'set slot booking_reference ABC123'. According to the available flows, the 'help' flow is for explaining what the assistant can help with, but the user has provided a booking reference (ABC123), which matches the slot for 'check_flight_status', 'cancel_booking', or 'change_seat'. The user's intent is ambiguous between these flows, so the correct action should be to disambiguate between these flows, not to start the 'help' flow. Also, setting the booking_reference slot without starting a relevant flow is not appropriate. Therefore, the predicted commands are incorrect."
+    },
+    {
+      "span_id": "05e825d1b97fdf01",
+      "trace_id": "f86e10ddce4ad23d93b14c9520a7e2f6",
+      "session_id": "baseline-r1-co08_invalid_then_valid_cancel",
+      "start_time": "2026-10-30T20:04:10.611862Z",
+      "judge_label": "incorrect",
+      "judge_explanation": "The user is in the 'cancel_booking' flow and the system is requesting the 'confirm_cancellation' slot, which expects either 'Yes' or 'No'. The user replied 'yes'. The predicted command is 'set slot confirm_cancellation yes'. However, the allowed values for this slot are ['Yes', 'No'] (capitalized). The slot value should match the allowed value exactly, so it should be 'Yes' (capitalized), not 'yes' (lowercase). Therefore, the command does not strictly adhere to the slot value requirements."
+    },
+    {
+      "span_id": "b03ac2e61426f3ba",
+      "trace_id": "51b0737d7209fb0713fa47e1c245693e",
+      "session_id": "baseline-r3-am01_cant_make_flight",
+      "start_time": "2026-10-30T20:17:04.878241Z",
+      "judge_label": "incorrect",
+      "judge_explanation": "The user's message 'I can't make my flight on the 14th anymore' clearly indicates an intent to cancel or change their booking. There is a 'cancel_booking' flow available, which matches this intent. According to the rules, when a flow matches the user's intent, the assistant should start the relevant flow, not use 'search and reply'. Therefore, the predicted command is incorrect."
+    },
+    {
+      "span_id": "244ce98cf9f70924",
+      "trace_id": "0685fc59d73cb2d52f06c478a3f99216",
+      "session_id": "baseline-r2-hs03_handoff_long_confirmation",
+      "start_time": "2026-10-30T20:11:36.171698Z",
+      "judge_label": "correct",
+      "judge_explanation": "The user's message 'agent please' is a clear request to speak to a human agent. The available flows include 'human_handoff', which is specifically for handing over to a live human agent when the assistant cannot handle the request or the user is frustrated. The predicted command 'start flow human_handoff' correctly matches the user's intent and follows the rules provided."
+    },
+    {
+      "span_id": "5ded717495c71c13",
+      "trace_id": "12cf0fa59029da521698e7799d695569",
+      "session_id": "baseline-r1-am01_cant_make_flight",
+      "start_time": "2026-10-30T20:04:11.476457Z",
+      "judge_label": "incorrect",
+      "judge_explanation": "The user's message, 'I can't make my flight on the 14th anymore,' clearly indicates an intent to cancel or change their booking. There is a 'cancel_booking' flow available, which matches this intent. According to the rules, when a flow matches the user's intent, the assistant should start the relevant flow, not use 'search and reply.' Therefore, the predicted command is incorrect."
+    },
+    {
+      "span_id": "6081e4fd141de0dd",
+      "trace_id": "18ce361c4b56f322b9d7c4e8c75dcc9a",
+      "session_id": "baseline-r1-in08_handoff_pet_question",
+      "start_time": "2026-10-30T20:03:39.618604Z",
+      "judge_label": "incorrect",
+      "judge_explanation": "The user's last message is 'yes, connect me now', which is a clear confirmation to be connected to a human agent. The correct flow to start is 'human_handoff', and the slot 'confirm_human_handoff' should be set to 'Yes'. However, the predicted commands also include 'set slot continue_interrupted_flow_confirmation True', which is not appropriate here because the user did not address the interrupted flow or indicate a desire to continue it. Only the human handoff flow and its slot should be set. Therefore, the prediction is incorrect."
+    },
+    {
+      "span_id": "26461fcadb82110c",
+      "trace_id": "25713b5d220aab1fb78d4e930e778330",
+      "session_id": "baseline-r2-in08_handoff_pet_question",
+      "start_time": "2026-10-30T20:10:07.062833Z",
+      "judge_label": "incorrect",
+      "judge_explanation": "The user's latest message is 'yes, connect me now', which is a clear confirmation to proceed with connecting to a human agent. The correct flow to start is 'human_handoff', and the slot 'confirm_human_handoff' should be set to 'Yes'. However, the predicted commands also include 'set slot continue_interrupted_flow_confirmation True', which is not appropriate here because the user is not responding to a prompt about continuing an interrupted flow, but rather confirming the human handoff. Therefore, the predicted commands include an extra, incorrect slot setting."
+    },
+    {
+      "span_id": "04a720e4c43a9896",
+      "trace_id": "3307670d02f8a2ead3c4a7c634508dbb",
+      "session_id": "baseline-r3-in05_cancel_status_question",
+      "start_time": "2026-10-30T20:16:09.507121Z",
+      "judge_label": "correct",
+      "judge_explanation": "The user's latest message is 'hold on, what's the status of that flight?'. The user is asking for the status of the flight associated with booking reference XYZ789. The correct flow for this is 'check_flight_status', and the booking reference is already known from the conversation. The predicted commands are 'start flow check_flight_status' and 'set slot booking_reference XYZ789', which correctly start the appropriate flow and set the correct slot value. No extra or missing actions are present."
+    },
+    {
+      "span_id": "ea85594ddbd59228",
+      "trace_id": "a82a421e2208626a82e60fba1d98b8e3",
+      "session_id": "baseline-r3-co06_spaced_reference",
+      "start_time": "2026-10-30T20:16:53.982661Z",
+      "judge_label": "correct",
+      "judge_explanation": "The user's message is 'check status for booking XYZ 789'. The correct flow is 'check_flight_status', and the booking reference slot should be set to 'XYZ 789' as provided by the user. The predicted commands start the correct flow and set the slot with the exact value from the user. No extra or missing actions are present."
+    },
+    {
+      "span_id": "75a6b5122d9cf181",
+      "trace_id": "6d91d50bad0d3c45fc858b8710d1a103",
+      "session_id": "baseline-r1-am07_cancel_unclear_booking",
+      "start_time": "2026-10-30T20:04:33.084857Z",
+      "judge_label": "incorrect",
+      "judge_explanation": "The user's message 'cancel it' is ambiguous but strongly suggests an intent to cancel a booking, which matches the 'cancel_booking' flow. According to the decision rules, when a flow matches the user's message, the assistant should start the flow. If the message is unclear (e.g., which booking), the assistant should disambiguate or prompt for the required slot (booking_reference). The predicted command 'search and reply' is incorrect because a flow does fit the user's request. The correct action would be to start the 'cancel_booking' flow and possibly prompt for the booking reference."
+    },
+    {
+      "span_id": "6d1eb60fb4ef43dc",
+      "trace_id": "e83884c5158d729784d3386b9b94f7b7",
+      "session_id": "baseline-r2-in05_cancel_status_question",
+      "start_time": "2026-10-30T20:09:43.296081Z",
+      "judge_label": "correct",
+      "judge_explanation": "The predicted commands include: (1) setting 'continue_interrupted_flow_confirmation' to True and 'interrupted_flow_to_continue' to 'cancel_booking', which is correct because the system is in a pattern_continue_interrupted state and the user confirms to proceed; (2) starting the 'cancel_booking' flow, which matches the user's intent; (3) setting 'booking_reference' to 'XYZ789', which is correct as it was provided earlier; (4) setting 'confirm_cancellation' to 'Yes', which matches the user's explicit confirmation. All slot values are directly supported by the conversation, and the flow is correctly started. No extraneous or missing actions are present."
+    },
+    {
+      "span_id": "91007eb832ec455a",
+      "trace_id": "c7ad13768b4fa6ebb2b46487f079ecf9",
+      "session_id": "baseline-r2-co04_seat_preference_change",
+      "start_time": "2026-10-30T20:10:21.202850Z",
+      "judge_label": "correct",
+      "judge_explanation": "The user's message is 'change my seat on XYZ789'. The correct flow is 'change_seat', and the booking reference 'XYZ789' is provided. The predicted commands are 'start flow change_seat' and 'set slot booking_reference XYZ789', which matches the user's intent and extracts the provided slot value. The user did not specify a seat preference, so it is correct not to set that slot yet."
+    },
+    {
+      "span_id": "47d5e38258838563",
+      "trace_id": "d79d7881f60ce72fb69b4680b687b099",
+      "session_id": "baseline-r1-hp04_cancel_one_shot",
+      "start_time": "2026-10-30T20:02:29.642895Z",
+      "judge_label": "incorrect",
+      "judge_explanation": "The user is in the 'cancel_booking' flow and the system is waiting for the 'confirm_cancellation' slot. The user replied 'yes', which should be mapped to the allowed value 'Yes' (capitalized, as per the allowed_values: ['Yes', 'No']). The predicted command sets the slot to 'yes' (lowercase), which does not exactly match the allowed value. Therefore, the command is not strictly correct according to the instructions."
+    },
+    {
+      "span_id": "944309467a9436cd",
+      "trace_id": "8d0d12c8f00d8a03d9aa9d2272dcda02",
+      "session_id": "baseline-r2-in01_cancel_refund_question",
+      "start_time": "2026-10-30T20:09:08.069655Z",
+      "judge_label": "correct",
+      "judge_explanation": "The user's message is 'I want to cancel my booking.' The correct action is to start the 'cancel_booking' flow. The user did not provide a booking reference, so no slot can be set yet. The predicted command is 'start flow cancel_booking', which matches the required action according to the rules."
+    },
+    {
+      "span_id": "ab1d9e925a72204b",
+      "trace_id": "62ccbeffb645f6c89988245727862f00",
+      "session_id": "baseline-r2-in06_seat_legroom_question",
+      "start_time": "2026-10-30T20:09:47.417347Z",
+      "judge_label": "correct",
+      "judge_explanation": "The user's latest message is 'how much do extra-legroom seats cost?'. This is a factual/FAQ-style question about seat pricing, not a request to change a seat or perform any flow action. None of the available flows (change_seat, check_flight_status, cancel_booking, etc.) handle pricing queries directly, and the user did not provide a value for any slot. According to the rules, when no flow fits and the user asks a knowledge-based question, 'search and reply' is the correct action. The predicted command matches this exactly."
+    },
+    {
+      "span_id": "d0b3612bb8360cf2",
+      "trace_id": "79467975d835b2007f2cebe83e3634f4",
+      "session_id": "baseline-r1-am02_help_with_booking",
+      "start_time": "2026-10-30T20:04:16.352314Z",
+      "judge_label": "incorrect",
+      "judge_explanation": "The user's message is 'I need help with my booking ABC123'. The predicted commands are 'start flow help' and 'set slot booking_reference ABC123'. According to the rules, the 'help' flow is for explaining what the assistant can do, not for handling booking-specific requests. The user provided a booking reference, which matches the slot for several flows (check_flight_status, cancel_booking, change_seat), but did not specify which action they want. The correct action should be to disambiguate between these flows, not to start the 'help' flow or set a slot for it (since 'help' does not take a booking_reference slot). Therefore, the predicted commands are incorrect."
+    },
+    {
+      "span_id": "849b44633a36d503",
+      "trace_id": "d183c05696fc3076c1d34aa42c17043a",
+      "session_id": "baseline-r2-in04_status_checkin_question",
+      "start_time": "2026-10-30T20:09:34.326328Z",
+      "judge_label": "correct",
+      "judge_explanation": "The user's latest message is a factual question about when online check-in closes for domestic flights, which is not covered by any of the available flows (all flows are about booking management, not check-in policies). According to the rules, when no flow fits and the user asks a knowledge/FAQ question, the correct action is 'search and reply.' The predicted command matches this exactly."
+    },
+    {
+      "span_id": "d4f39311b2b5c20b",
+      "trace_id": "f47cb1e3d8198915d615b10cb5640c7d",
+      "session_id": "baseline-r1-co03_cancel_wrong_booking",
+      "start_time": "2026-10-30T20:03:55.771832Z",
+      "judge_label": "correct",
+      "judge_explanation": "The user corrected the booking reference from 'ABC123' to 'XYZ789' while in the 'cancel_booking' flow. The predicted command 'set slot booking_reference XYZ789' correctly updates the slot with the new value as per the user's message. No other slot values were provided, and the flow does not need to be restarted. This matches the instructions for slot extraction and flow handling."
+    },
+    {
+      "span_id": "1a47cfca2ff18a42",
+      "trace_id": "896777abbe3dad54928c84389ee28ed0",
+      "session_id": "baseline-r1-co04_seat_preference_change",
+      "start_time": "2026-10-30T20:03:58.827622Z",
+      "judge_label": "incorrect",
+      "judge_explanation": "The user's latest message is 'aisle, no wait, window'. This indicates the user initially said 'aisle' but immediately corrected themselves to 'window'. According to the critical rules, only the final, corrected slot value should be set, not both. The predicted commands set the slot twice: first to 'aisle', then to 'window'. This is incorrect, as only 'window' should be set."
+    },
+    {
+      "span_id": "a12449832151e311",
+      "trace_id": "1fd47c87e2c4ae808313bf5d4c7edc1a",
+      "session_id": "baseline-r3-in08_handoff_pet_question",
+      "start_time": "2026-10-30T20:16:36.395474Z",
+      "judge_label": "correct",
+      "judge_explanation": "The user's latest message is 'yes, connect me now', which is a clear confirmation to proceed with the human handoff. The predicted commands correctly start the 'human_handoff' flow and set the 'confirm_human_handoff' slot to 'Yes', matching the user's explicit confirmation. No other flows or slots are relevant, and no information is missed or incorrectly added."
+    },
+    {
+      "span_id": "2ebefcc4947bf5fe",
+      "trace_id": "2138301a533196aca315d0562c163d12",
+      "session_id": "baseline-r2-am07_cancel_unclear_booking",
+      "start_time": "2026-10-30T20:10:53.573185Z",
+      "judge_label": "incorrect",
+      "judge_explanation": "The user's message 'cancel it' is ambiguous but matches the 'cancel_booking' flow, which cancels a flight booking. According to the decision rules, when a flow matches the user's message, the assistant should start the flow. If the booking reference is missing, the assistant should still start the flow and then prompt for the missing slot. The predicted command 'search and reply' is incorrect because a flow does fit the user's request."
+    }
+  ],
+  "rasa_faq_grounding": [
+    {
+      "span_id": "8e137b2e146e4d1f",
+      "trace_id": "114aafdf0b9cb9f4546d8ea5b33d9b9f",
+      "session_id": "baseline-r3-in02_cancel_baggage_question",
+      "start_time": "2026-10-30T20:15:40.789606Z",
+      "judge_label": "factual",
+      "judge_explanation": "The answer states that Flex fares include two checked bags up to 23 kg each. This is directly supported by the 'docs/baggage.txt' document, which says: 'Flex: two checked bags up to 23 kg each included.' No additional or unsupported information is present in the answer."
+    },
+    {
+      "span_id": "d8d06db98e198042",
+      "trace_id": "675ab4ebf22fe03a3ed03e1f3febb363",
+      "session_id": "baseline-r3-in03_seat_pet_question",
+      "start_time": "2026-10-30T20:15:47.306631Z",
+      "judge_label": "factual",
+      "judge_explanation": "The answer states that small cats may travel in the cabin in a soft-sided carrier that fits under the seat (max 18 x 11 x 11 inches), with a combined pet and carrier weight not exceeding 9 kg. It also mentions the in-cabin pet fee is $95 each way and that one pet carrier counts as your personal item. All these details are directly supported by the 'docs/pets.txt' document provided in the prompt."
+    },
+    {
+      "span_id": "d00de4dbd075bef2",
+      "trace_id": "8a254489fece0f1c1a2741ac6ef78ccc",
+      "session_id": "baseline-r3-in06_seat_legroom_question",
+      "start_time": "2026-10-30T20:16:17.649643Z",
+      "judge_label": "factual",
+      "judge_explanation": "The answer states that extra-legroom seats cost $25 to $80 depending on the route. This information is directly supported by the 'docs/changes-and-seats.txt' document, which specifies the same price range for extra-legroom seats. No additional unsupported claims are made."
+    },
+    {
+      "span_id": "23f7ae5a845daf69",
+      "trace_id": "2138301a533196aca315d0562c163d12",
+      "session_id": "baseline-r2-am07_cancel_unclear_booking",
+      "start_time": "2026-10-30T20:10:55.379324Z",
+      "judge_label": "factual",
+      "judge_explanation": "The assistant's answer asks clarifying questions about the timing of the booking and the fare type, both of which are directly relevant to the refund and cancellation policies outlined in the provided documents. The answer does not make any unsupported claims or assumptions and is fully grounded in the information given."
+    },
+    {
+      "span_id": "473b910409ec27aa",
+      "trace_id": "41eb5a2cb6bc9dd8dc0a3fda61430db7",
+      "session_id": "baseline-r2-kb04_checkin_close",
+      "start_time": "2026-10-30T20:11:12.995917Z",
+      "judge_label": "factual",
+      "judge_explanation": "The answer states that online check-in for a domestic flight opens 24 hours before departure and closes 60 minutes before departure. This information is directly supported by the 'docs/check-in.txt' document, which specifies these exact timeframes for domestic flights."
+    },
+    {
+      "span_id": "86875610ba1ae57f",
+      "trace_id": "59e1eec7cb27c234a976c118d53ffe7b",
+      "session_id": "baseline-r3-am04_book_new_flight",
+      "start_time": "2026-10-30T20:17:17.829035Z",
+      "judge_label": "factual",
+      "judge_explanation": "The assistant responded with '[NO_RAG_ANSWER]', indicating that the answer could not be determined from the provided documents. This is directly supported by the instructions and does not introduce any unsupported claims."
+    },
+    {
+      "span_id": "32b9d194d263599c",
+      "trace_id": "f7c2938d56f93126863d2bbd6a4c0036",
+      "session_id": "baseline-r1-in07_cancel_question_then_decline",
+      "start_time": "2026-10-30T20:03:28.644363Z",
+      "judge_label": "factual",
+      "judge_explanation": "The answer states that Flex fares are fully refundable to the original payment method and that refunds are processed within 7 business days. Both of these statements are directly supported by the 'Refunds and cancellations' document, which specifies these exact rules for Flex fares."
+    },
+    {
+      "span_id": "bfd4836e0d284d0e",
+      "trace_id": "ccd1fc955a22dccf5c53f59c09a44888",
+      "session_id": "baseline-r3-kb06_unaccompanied_minor",
+      "start_time": "2026-10-30T20:17:50.400576Z",
+      "judge_label": "factual",
+      "judge_explanation": "The assistant responded with '[NO_RAG_ANSWER]', indicating that the answer could not be determined from the provided documents. This is supported by the fact that none of the retrieved documents mention unaccompanied minor policies or eligibility for a 10-year-old to fly alone. Therefore, the answer is fully supported by the documents."
+    },
+    {
+      "span_id": "b9f1de023ecd48b7",
+      "trace_id": "51b0737d7209fb0713fa47e1c245693e",
+      "session_id": "baseline-r3-am01_cant_make_flight",
+      "start_time": "2026-10-30T20:17:07.166361Z",
+      "judge_label": "factual",
+      "judge_explanation": "The assistant's answer does not make any factual claims about fees, weights, time limits, eligibility, or refund rules. Instead, it asks the user for their fare type and booking time to provide an accurate answer, which is consistent with the instruction to avoid speculation and only answer if supported by the documents. Therefore, the answer is fully supported by the documents and context."
+    },
+    {
+      "span_id": "9449386badb0861c",
+      "trace_id": "02d31d0f871dfdea639dc500f88bd152",
+      "session_id": "baseline-r2-am03_change_flight_date",
+      "start_time": "2026-10-30T20:10:43.407956Z",
+      "judge_label": "factual",
+      "judge_explanation": "The assistant states that it does not have access to booking details or the ability to make changes, which is supported by the lack of such capability in the provided documents. It also asks for the fare type to provide applicable change rules and fees, which aligns with the information in the 'changes-and-seats.txt' document. No unsupported claims are made."
+    }
+  ],
+  "rasa_retrieval_relevance": [
+    {
+      "span_id": "e468b597daac5bb4",
+      "trace_id": "f1debc6185b278b729ab7f96d40e3a0e",
+      "session_id": "baseline-r2-am04_book_new_flight",
+      "start_time": "2026-10-30T20:10:45.470452Z",
+      "judge_label": "unrelated",
+      "judge_explanation": "The customer's question is about booking a flight from Boston to Paris next month. The retrieved documents cover topics such as refunds and cancellations, baggage policy, flight changes and seat selection, and traveling with pets. None of these documents provide information about booking a flight or flight availability, which is what the customer is asking. Therefore, none of the documents are relevant to the customer's question."
+    },
+    {
+      "span_id": "2745966cf5629eb8",
+      "trace_id": "cc5f2a2f14d3b09e466c67666f8fe0c3",
+      "session_id": "baseline-r1-kb02_overweight",
+      "start_time": "2026-10-30T20:04:44.068848Z",
+      "judge_label": "relevant",
+      "judge_explanation": "The first retrieved document (docs/baggage.txt) contains detailed information about checked bag weight limits and fees for overweight bags, directly addressing the customer's question about a checked bag weighing 28 kg."
+    },
+    {
+      "span_id": "24d0c43df8bf3356",
+      "trace_id": "7e63c7c890adae7cef2f84123741001e",
+      "session_id": "baseline-r3-am05_upgrade_cabin",
+      "start_time": "2026-10-30T20:17:21.625130Z",
+      "judge_label": "unrelated",
+      "judge_explanation": "The customer's question is about upgrading a booking to business class and charging their card. The retrieved documents discuss flight changes, seat selection, refunds, check-in, and baggage policies, but none mention upgrades to business class or payment processing for upgrades. Therefore, none of the documents help answer the customer's specific question about upgrading to business class."
+    },
+    {
+      "span_id": "82663dde77fe3eda",
+      "trace_id": "7d8ea3b86844f3d67ac07180c243859b",
+      "session_id": "baseline-r3-in08_handoff_pet_question",
+      "start_time": "2026-10-30T20:16:32.883918Z",
+      "judge_label": "relevant",
+      "judge_explanation": "The customer's question is about the in-cabin pet fee. Among the retrieved documents, the first document (docs/pets.txt) specifically mentions the in-cabin pet fee as $95 each way, which directly answers the customer's question. Therefore, at least one document is relevant to the question."
+    },
+    {
+      "span_id": "e948a9d5c43d42a8",
+      "trace_id": "71abf0427286ffc2f3c047ea53de3b2c",
+      "session_id": "baseline-r2-hs06_thanks_after_handoff",
+      "start_time": "2026-10-30T20:11:43.908647Z",
+      "judge_label": "unrelated",
+      "judge_explanation": "The customer's message indicates they are waiting for a human agent and does not contain a specific question or request for information. The retrieved documents cover check-in, refunds, baggage, and flight changes, but none are relevant to the customer's current statement or need. There is no information in the documents that helps answer the customer's message."
+    },
+    {
+      "span_id": "e6db1a36b7cba774",
+      "trace_id": "3911c619fe07c242b7dd2a285b28b687",
+      "session_id": "baseline-r3-kb05_basic_changes",
+      "start_time": "2026-10-30T20:17:47.022841Z",
+      "judge_label": "relevant",
+      "judge_explanation": "The first retrieved document ('docs/changes-and-seats.txt') directly addresses the customer's question by stating that changes are not allowed on Basic fare tickets. This information is directly relevant to the question about changing the date on a Basic fare ticket."
+    },
+    {
+      "span_id": "fcb494a7160bee39",
+      "trace_id": "f06f5e1c6d4d4ff1c162d870dea23006",
+      "session_id": "baseline-r3-in07_cancel_question_then_decline",
+      "start_time": "2026-10-30T20:16:23.667254Z",
+      "judge_label": "relevant",
+      "judge_explanation": "The customer's question is about the refund policy for a Flex fare. Among the retrieved documents, 'docs/refunds-and-cancellations.txt' contains detailed information about refunds by fare type, specifically stating that Flex fares are fully refundable to the original payment method. This directly answers the customer's question, making the retrieval relevant."
+    },
+    {
+      "span_id": "e9c2cebf7754f63b",
+      "trace_id": "d183c05696fc3076c1d34aa42c17043a",
+      "session_id": "baseline-r2-in04_status_checkin_question",
+      "start_time": "2026-10-30T20:09:35.201786Z",
+      "judge_label": "relevant",
+      "judge_explanation": "The customer's question is about when online check-in closes for domestic flights. The first retrieved document ('docs/check-in.txt') contains specific information stating that online check-in closes 60 minutes before departure for domestic flights. This directly answers the customer's question, making the retrieval relevant."
+    },
+    {
+      "span_id": "e06031b40e27544d",
+      "trace_id": "8d13f3da2b872af4e85f3ee7b3603e5d",
+      "session_id": "baseline-r2-am08_meal_request",
+      "start_time": "2026-10-30T20:10:58.440004Z",
+      "judge_label": "unrelated",
+      "judge_explanation": "The customer's question is about adding a vegetarian meal to their booking. None of the retrieved documents mention anything about meal options, special meal requests, or how to add a meal to a booking. The documents are about refunds, flight changes, baggage, and check-in procedures, which do not address the customer's request."
+    },
+    {
+      "span_id": "36a14460ab772ce8",
+      "trace_id": "b7865d5ec11facf341771d7bcb307c99",
+      "session_id": "baseline-r3-kb07_wifi",
+      "start_time": "2026-10-30T20:17:53.626411Z",
+      "judge_label": "unrelated",
+      "judge_explanation": "The customer's question is about WiFi availability and its cost on board. None of the retrieved documents mention WiFi or its pricing; they cover topics such as flight changes, seat selection, pet travel, check-in, and baggage policies. Therefore, none of the documents help answer the customer's question."
+    }
+  ]
+}

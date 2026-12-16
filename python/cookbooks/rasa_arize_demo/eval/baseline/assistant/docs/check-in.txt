@@ -1,0 +1,9 @@
+# Check-in and boarding
+
+Online check-in opens 24 hours before departure and closes 60 minutes before departure for domestic flights and 90 minutes before international flights.
+
+Bag drop closes 45 minutes before departure for domestic flights and 60 minutes before international flights.
+
+Boarding begins 40 minutes before departure and the gate closes 15 minutes before departure. Passengers who arrive after the gate closes will be treated as a no-show.
+
+Acceptable ID for domestic flights is a REAL ID-compliant driver's license or a passport. International flights require a valid passport.

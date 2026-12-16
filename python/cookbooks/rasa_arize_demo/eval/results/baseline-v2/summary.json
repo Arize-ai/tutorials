@@ -1,0 +1,72 @@
+{
+  "variant": "baseline-v2",
+  "runs": 3,
+  "overall": {
+    "passed": 122,
+    "total": 144,
+    "ci95": [
+      0.7795077130731837,
+      0.8968918929916857
+    ]
+  },
+  "categories": {
+    "ambiguous_or_unsupported": {
+      "passed": 24,
+      "total": 24,
+      "ci95": [
+        0.8620194241710247,
+        1.0
+      ]
+    },
+    "correction": {
+      "passed": 18,
+      "total": 24,
+      "ci95": [
+        0.5510017468789357,
+        0.8800079652065766
+      ]
+    },
+    "handoff_and_smalltalk": {
+      "passed": 24,
+      "total": 24,
+      "ci95": [
+        0.8620194241710247,
+        1.0
+      ]
+    },
+    "happy_path": {
+      "passed": 24,
+      "total": 24,
+      "ci95": [
+        0.8620194241710247,
+        1.0
+      ]
+    },
+    "interruption": {
+      "passed": 9,
+      "total": 24,
+      "ci95": [
+        0.21159133433631458,
+        0.5729038096209293
+      ]
+    },
+    "knowledge": {
+      "passed": 23,
+      "total": 24,
+      "ci95": [
+        0.7975777375115778,
+        0.992606734645195
+      ]
+    }
+  },
+  "unstable_or_failing_cases": {
+    "co04_seat_preference_change": "0/3",
+    "co06_spaced_reference": "0/3",
+    "in01_cancel_refund_question": "0/3",
+    "in02_cancel_baggage_question": "0/3",
+    "in05_cancel_status_question": "0/3",
+    "in07_cancel_question_then_decline": "0/3",
+    "in08_handoff_pet_question": "0/3",
+    "kb08_lounge": "2/3"
+  }
+}

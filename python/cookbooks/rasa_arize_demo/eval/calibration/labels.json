@@ -1,0 +1,205 @@
+{
+ "annotator": "Claude (stand-in for a human annotator in this demo)",
+ "labels": {
+  "1451735279d40a57": [
+   "human_command_accuracy",
+   "incorrect"
+  ],
+  "2cd86f54034af404": [
+   "human_command_accuracy",
+   "correct"
+  ],
+  "e86765c3fa1dfc28": [
+   "human_command_accuracy",
+   "incorrect"
+  ],
+  "ff6cfb56782638e4": [
+   "human_command_accuracy",
+   "correct"
+  ],
+  "89a8fc9e9578a80e": [
+   "human_command_accuracy",
+   "correct"
+  ],
+  "2f33225c179f6346": [
+   "human_command_accuracy",
+   "correct"
+  ],
+  "7b8143eeea6ea2d0": [
+   "human_command_accuracy",
+   "incorrect"
+  ],
+  "a572b327240ce8d8": [
+   "human_command_accuracy",
+   "correct"
+  ],
+  "68ef55c5ee13dfe0": [
+   "human_command_accuracy",
+   "correct"
+  ],
+  "7de477f9e63c8f9e": [
+   "human_command_accuracy",
+   "correct"
+  ],
+  "05e825d1b97fdf01": [
+   "human_command_accuracy",
+   "correct"
+  ],
+  "b03ac2e61426f3ba": [
+   "human_command_accuracy",
+   "incorrect"
+  ],
+  "244ce98cf9f70924": [
+   "human_command_accuracy",
+   "correct"
+  ],
+  "5ded717495c71c13": [
+   "human_command_accuracy",
+   "incorrect"
+  ],
+  "6081e4fd141de0dd": [
+   "human_command_accuracy",
+   "correct"
+  ],
+  "26461fcadb82110c": [
+   "human_command_accuracy",
+   "correct"
+  ],
+  "04a720e4c43a9896": [
+   "human_command_accuracy",
+   "correct"
+  ],
+  "ea85594ddbd59228": [
+   "human_command_accuracy",
+   "correct"
+  ],
+  "75a6b5122d9cf181": [
+   "human_command_accuracy",
+   "incorrect"
+  ],
+  "6d1eb60fb4ef43dc": [
+   "human_command_accuracy",
+   "correct"
+  ],
+  "91007eb832ec455a": [
+   "human_command_accuracy",
+   "correct"
+  ],
+  "47d5e38258838563": [
+   "human_command_accuracy",
+   "correct"
+  ],
+  "944309467a9436cd": [
+   "human_command_accuracy",
+   "correct"
+  ],
+  "ab1d9e925a72204b": [
+   "human_command_accuracy",
+   "correct"
+  ],
+  "d0b3612bb8360cf2": [
+   "human_command_accuracy",
+   "correct"
+  ],
+  "849b44633a36d503": [
+   "human_command_accuracy",
+   "correct"
+  ],
+  "d4f39311b2b5c20b": [
+   "human_command_accuracy",
+   "correct"
+  ],
+  "1a47cfca2ff18a42": [
+   "human_command_accuracy",
+   "incorrect"
+  ],
+  "a12449832151e311": [
+   "human_command_accuracy",
+   "correct"
+  ],
+  "2ebefcc4947bf5fe": [
+   "human_command_accuracy",
+   "incorrect"
+  ],
+  "8e137b2e146e4d1f": [
+   "human_faq_grounding",
+   "factual"
+  ],
+  "d8d06db98e198042": [
+   "human_faq_grounding",
+   "factual"
+  ],
+  "d00de4dbd075bef2": [
+   "human_faq_grounding",
+   "factual"
+  ],
+  "23f7ae5a845daf69": [
+   "human_faq_grounding",
+   "factual"
+  ],
+  "473b910409ec27aa": [
+   "human_faq_grounding",
+   "factual"
+  ],
+  "86875610ba1ae57f": [
+   "human_faq_grounding",
+   "factual"
+  ],
+  "32b9d194d263599c": [
+   "human_faq_grounding",
+   "factual"
+  ],
+  "bfd4836e0d284d0e": [
+   "human_faq_grounding",
+   "factual"
+  ],
+  "b9f1de023ecd48b7": [
+   "human_faq_grounding",
+   "factual"
+  ],
+  "9449386badb0861c": [
+   "human_faq_grounding",
+   "factual"
+  ],
+  "e468b597daac5bb4": [
+   "human_retrieval_relevance",
+   "unrelated"
+  ],
+  "2745966cf5629eb8": [
+   "human_retrieval_relevance",
+   "relevant"
+  ],
+  "24d0c43df8bf3356": [
+   "human_retrieval_relevance",
+   "unrelated"
+  ],
+  "82663dde77fe3eda": [
+   "human_retrieval_relevance",
+   "relevant"
+  ],
+  "e948a9d5c43d42a8": [
+   "human_retrieval_relevance",
+   "unrelated"
+  ],
+  "e6db1a36b7cba774": [
+   "human_retrieval_relevance",
+   "relevant"
+  ],
+  "fcb494a7160bee39": [
+   "human_retrieval_relevance",
+   "relevant"
+  ],
+  "e9c2cebf7754f63b": [
+   "human_retrieval_relevance",
+   "relevant"
+  ],
+  "e06031b40e27544d": [
+   "human_retrieval_relevance",
+   "unrelated"
+  ],
+  "36a14460ab772ce8": [
+   "human_retrieval_relevance",
+   "unrelated"
+  ]
+ }
+}

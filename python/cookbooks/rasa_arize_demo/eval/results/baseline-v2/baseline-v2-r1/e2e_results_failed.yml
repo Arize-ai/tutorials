@@ -1,0 +1,481 @@
+test_results:
+
+- name: co04_seat_preference_change
+  pass_status: false
+  expected_steps:
+  - user: change my seat on XYZ789
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_seat_preference
+  - user: aisle, no wait, window
+    assertions:
+    - slot_was_set:
+      - name: seat_preference
+        value: window
+    - action_executed: action_change_seat
+    - bot_uttered:
+        utter_name: utter_seat_changed
+        text_matches: 17A
+  error_path: tests/golden_correction.yml:60
+  assertion_failure:
+    assertion:
+      slots:
+      - name: seat_preference
+        value: window
+        line: 60
+      type: slot_was_set
+    error_message: Slot 'seat_preference' was set to a different value 'None' than the expected 'window' value.
+    actual_events_transcript:
+    - 'ActionExecuted(action: action_session_start, policy: None, confidence: 1.0)'
+    - 'SessionStarted(type_name: session_started)'
+    - 'ActionExecuted(action: action_listen, policy: None, confidence: None)'
+    - UserUttered('change my seat on XYZ789', 'None', [])
+    - 'SlotSet(key: booking_reference, value: XYZ789)'
+    - 'FlowStarted(flow: change_seat, skill: None)'
+    - 'FlowStarted(flow: pattern_collect_information, skill: None)'
+    - 'ActionExecuted(action: action_run_slot_rejections, policy: FlowPolicy, confidence: 1.0)'
+    - 'FlowCompleted(flow: pattern_collect_information, step_id: pattern_collect_information_1_validate_{{context.collect}}, skill: None)'
+    - 'ActionExecuted(action: action_lookup_booking, policy: FlowPolicy, confidence: 1.0)'
+    - 'SlotSet(key: booking_found, value: True)'
+    - 'SlotSet(key: booking_summary, value: Flight AA918 from Chicago (ORD) to Denver (DEN) departs 2026-11-03 17:10 from gate H4. Flight status: Delayed 45 minutes. Passenger: Sam Patel, Standard fare, seat 14A.)'
+    - 'FlowStarted(flow: pattern_collect_information, skill: None)'
+    - 'ActionExecuted(action: action_run_slot_rejections, policy: FlowPolicy, confidence: 1.0)'
+    - 'ActionExecuted(action: utter_ask_seat_preference, policy: FlowPolicy, confidence: 1.0)'
+    - "BotUttered('Which seat would you prefer?', {\"elements\": null, \"quick_replies\": null, \"buttons\": [{\"payload\": \"/SetSlots(seat_preference=window)\", \"title\": \"Window\"}, {\"payload\": \"/SetSlots(seat_preference=aisle)\", \"title\": \"Aisle\"}, {\"payload\": \"/SetSlots(seat_preference=middle)\", \"title\": \"Middle\"}], \"attachment\": null, \"image\": null, \"custom\": null}, {\"active_flow\": \"change_seat\", \"step_id\": \"pick_seat\", \"utter_action\": \"utter_ask_seat_preference\", \"utter_source\": \"ContextualResponseRephraser\", \"domain_ground_truth\": [\"Which seat would you prefer?\"], \"execution_times\": {\"command_processor\": 979.079008102417, \"prediction_loop\": 34.69967842102051, \"rasa_processing_ms\": 1013.7786865234375}, \"model_id\": \"2823afc24ff94639b17825561f635535\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"4b8350d2-3fe0-4a30-a600-8384390ce3d4\"}, 1793395817.409177)"
+    - 'ActionExecuted(action: action_listen, policy: FlowPolicy, confidence: 1.0)'
+    - "BotTurnEnded(metadata: {'execution_times': {'command_processor': 979.079008102417, 'prediction_loop': 39.755821228027344, 'rasa_processing_ms': 1018.8348293304443}, 'latency_breakdown': {'user_perceived_latency_ms': 979.079008102417, 'command_generator_ms': 979.079008102417, 'full_turn': {'prediction_loop_ms': 39.755821228027344}, 'first_agent_response': {'generated_by_llm': False}}, 'model_id': '2823afc24ff94639b17825561f635535', 'model_name': 'acme-air.tar.gz', 'default_language': 'en', 'assistant_id': 'acme_air_support', 'session_id': '4b8350d2-3fe0-4a30-a600-8384390ce3d4'})"
+    - UserUttered('aisle, no wait, window', 'None', [])
+    - 'SlotSet(key: seat_preference, value: aisle)'
+    - 'ActionExecuted(action: action_run_slot_rejections, policy: FlowPolicy, confidence: 1.0)'
+    - 'FlowCompleted(flow: pattern_collect_information, step_id: pattern_collect_information_1_validate_{{context.collect}}, skill: None)'
+    - 'ActionExecuted(action: action_change_seat, policy: FlowPolicy, confidence: 1.0)'
+    - 'SlotSet(key: seat_changed, value: True)'
+    - 'SlotSet(key: new_seat, value: 17C)'
+    - 'ActionExecuted(action: utter_seat_changed, policy: FlowPolicy, confidence: 1.0)'
+    - "BotUttered('Done! You're now in seat 17C.', {\"elements\": null, \"quick_replies\": null, \"buttons\": null, \"attachment\": null, \"image\": null, \"custom\": null}, {\"active_flow\": \"change_seat\", \"step_id\": \"change_seat_5_utter_seat_changed\", \"utter_action\": \"utter_seat_changed\", \"utter_source\": \"ContextualResponseRephraser\", \"domain_ground_truth\": [\"Done! You're now in seat {new_seat}.\"], \"execution_times\": {\"command_processor\": 981.4560413360596, \"prediction_loop\": 26.064634323120117, \"rasa_processing_ms\": 1007.5206756591797}, \"model_id\": \"2823afc24ff94639b17825561f635535\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"4b8350d2-3fe0-4a30-a600-8384390ce3d4\"}, 1793395818.426766)"
+    - 'SlotSet(key: booking_reference, value: None)'
+    - 'SlotSet(key: seat_preference, value: None)'
+    - 'FlowCompleted(flow: change_seat, step_id: change_seat_5_utter_seat_changed, skill: None)'
+    - 'FlowStarted(flow: pattern_completed, skill: None)'
+    - 'FlowCompleted(flow: pattern_completed, step_id: pattern_completed_0_noop, skill: None)'
+    - 'ActionExecuted(action: action_listen, policy: FlowPolicy, confidence: 1.0)'
+    - "BotTurnEnded(metadata: {'execution_times': {'command_processor': 981.4560413360596, 'prediction_loop': 30.282020568847656, 'rasa_processing_ms': 1011.7380619049072}, 'latency_breakdown': {'user_perceived_latency_ms': 981.4560413360596, 'command_generator_ms': 981.4560413360596, 'full_turn': {'prediction_loop_ms': 30.282020568847656}, 'first_agent_response': {'generated_by_llm': False}}, 'model_id': '2823afc24ff94639b17825561f635535', 'model_name': 'acme-air.tar.gz', 'default_language': 'en', 'assistant_id': 'acme_air_support', 'session_id': '4b8350d2-3fe0-4a30-a600-8384390ce3d4'})"
+
+- name: co06_spaced_reference
+  pass_status: false
+  expected_steps:
+  - user: check status for booking XYZ 789
+    assertions:
+    - slot_was_set:
+      - name: booking_reference
+        value: XYZ789
+    - bot_uttered:
+        utter_name: utter_flight_status
+        text_matches: AA918
+  error_path: tests/golden_correction.yml:78
+  assertion_failure:
+    assertion:
+      slots:
+      - name: booking_reference
+        value: XYZ789
+        line: 78
+      type: slot_was_set
+    error_message: Slot 'booking_reference' was set to a different value 'None' than the expected 'XYZ789' value.
+    actual_events_transcript:
+    - 'ActionExecuted(action: action_session_start, policy: None, confidence: 1.0)'
+    - 'SessionStarted(type_name: session_started)'
+    - 'ActionExecuted(action: action_listen, policy: None, confidence: None)'
+    - UserUttered('check status for booking XYZ 789', 'None', [])
+    - 'SlotSet(key: booking_reference, value: XYZ 789)'
+    - 'FlowStarted(flow: check_flight_status, skill: None)'
+    - 'FlowStarted(flow: pattern_collect_information, skill: None)'
+    - 'ActionExecuted(action: action_run_slot_rejections, policy: FlowPolicy, confidence: 1.0)'
+    - 'FlowCompleted(flow: pattern_collect_information, step_id: pattern_collect_information_1_validate_{{context.collect}}, skill: None)'
+    - 'ActionExecuted(action: action_lookup_booking, policy: FlowPolicy, confidence: 1.0)'
+    - 'SlotSet(key: booking_found, value: False)'
+    - 'ActionExecuted(action: utter_booking_not_found, policy: FlowPolicy, confidence: 1.0)'
+    - "BotUttered('I’m not seeing any booking under the reference XYZ 789. Please verify the code and try again.', {\"elements\": null, \"quick_replies\": null, \"buttons\": null, \"attachment\": null, \"image\": null, \"custom\": null}, {\"metadata\": {\"rephrase\": true}, \"llm_time_to_first_token_ms\": 814.7339999995893, \"llm_total_time_ms\": 1150.5185419991903, \"active_flow\": \"check_flight_status\", \"step_id\": \"check_flight_status_3_utter_booking_not_found\", \"utter_action\": \"utter_booking_not_found\", \"utter_source\": \"ContextualResponseRephraser\", \"domain_ground_truth\": [\"I couldn't find a booking with reference {booking_reference}. Please double-check it and try again.\"], \"execution_times\": {\"command_processor\": 792.2306060791016, \"prediction_loop\": 1719.6595668792725, \"rasa_processing_ms\": 2511.890172958374}, \"model_id\": \"2823afc24ff94639b17825561f635535\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"46e6d886-5d11-40c6-a001-e97e7bde2512\"}, 1793395822.07869)"
+    - 'SlotSet(key: booking_reference, value: None)'
+    - 'FlowCompleted(flow: check_flight_status, step_id: check_flight_status_3_utter_booking_not_found, skill: None)'
+    - 'FlowStarted(flow: pattern_completed, skill: None)'
+    - 'FlowCompleted(flow: pattern_completed, step_id: pattern_completed_0_noop, skill: None)'
+    - 'ActionExecuted(action: action_listen, policy: FlowPolicy, confidence: 1.0)'
+    - "BotTurnEnded(metadata: {'execution_times': {'command_processor': 792.2306060791016, 'prediction_loop': 1727.4916172027588, 'rasa_processing_ms': 2519.7222232818604}, 'latency_breakdown': {'user_perceived_latency_ms': 1606.9646060786908, 'command_generator_ms': 792.2306060791016, 'full_turn': {'prediction_loop_ms': 1727.4916172027588}, 'first_agent_response': {'llm_time_to_first_token_ms': 814.7339999995893, 'llm_total_generation_ms': 1150.5185419991903, 'generated_by_llm': True}}, 'model_id': '2823afc24ff94639b17825561f635535', 'model_name': 'acme-air.tar.gz', 'default_language': 'en', 'assistant_id': 'acme_air_support', 'session_id': '46e6d886-5d11-40c6-a001-e97e7bde2512'})"
+
+- name: in01_cancel_refund_question
+  pass_status: false
+  expected_steps:
+  - user: I want to cancel my booking
+    assertions:
+    - flow_started: cancel_booking
+  - user: XYZ789
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: wait, will I get my money back or just credit?
+    assertions:
+    - flow_started: pattern_search
+  - user: ok fine, go ahead and cancel
+    assertions:
+    - action_executed: action_cancel_booking
+    - bot_uttered:
+        utter_name: utter_booking_cancelled
+        text_matches: XYZ789
+  error_path: tests/golden_interruption.yml:17
+  assertion_failure:
+    assertion:
+      action_name: action_cancel_booking
+      line: 17
+      type: action_executed
+    error_message: Action 'action_cancel_booking' did not execute.
+    actual_events_transcript:
+    - 'ActionExecuted(action: action_session_start, policy: None, confidence: 1.0)'
+    - 'SessionStarted(type_name: session_started)'
+    - 'ActionExecuted(action: action_listen, policy: None, confidence: None)'
+    - UserUttered('I want to cancel my booking', 'None', [])
+    - 'FlowStarted(flow: cancel_booking, skill: None)'
+    - 'FlowStarted(flow: pattern_collect_information, skill: None)'
+    - 'ActionExecuted(action: action_run_slot_rejections, policy: FlowPolicy, confidence: 1.0)'
+    - 'ActionExecuted(action: utter_ask_booking_reference, policy: FlowPolicy, confidence: 1.0)'
+    - "BotUttered('Sure, what's your 6-character booking reference? It's on your confirmation email, for example ABC123.', {\"elements\": null, \"quick_replies\": null, \"buttons\": null, \"attachment\": null, \"image\": null, \"custom\": null}, {\"active_flow\": \"cancel_booking\", \"step_id\": \"cancel_booking_0_collect_booking_reference\", \"utter_action\": \"utter_ask_booking_reference\", \"utter_source\": \"ContextualResponseRephraser\", \"domain_ground_truth\": [\"Sure, what's your 6-character booking reference? It's on your confirmation email, for example ABC123.\"], \"execution_times\": {\"command_processor\": 910.607099533081, \"prediction_loop\": 8.849859237670898, \"rasa_processing_ms\": 919.456958770752}, \"model_id\": \"2823afc24ff94639b17825561f635535\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"b0c7f2d2-4b0d-4906-83ac-0cef4f54b512\"}, 1793395867.3848248)"
+    - 'ActionExecuted(action: action_listen, policy: FlowPolicy, confidence: 1.0)'
+    - "BotTurnEnded(metadata: {'execution_times': {'command_processor': 910.607099533081, 'prediction_loop': 12.670278549194336, 'rasa_processing_ms': 923.2773780822754}, 'latency_breakdown': {'user_perceived_latency_ms': 910.607099533081, 'command_generator_ms': 910.607099533081, 'full_turn': {'prediction_loop_ms': 12.670278549194336}, 'first_agent_response': {'generated_by_llm': False}}, 'model_id': '2823afc24ff94639b17825561f635535', 'model_name': 'acme-air.tar.gz', 'default_language': 'en', 'assistant_id': 'acme_air_support', 'session_id': 'b0c7f2d2-4b0d-4906-83ac-0cef4f54b512'})"
+    - UserUttered('XYZ789', 'None', [])
+    - 'SlotSet(key: booking_reference, value: XYZ789)'
+    - 'ActionExecuted(action: action_run_slot_rejections, policy: FlowPolicy, confidence: 1.0)'
+    - 'FlowCompleted(flow: pattern_collect_information, step_id: pattern_collect_information_1_validate_{{context.collect}}, skill: None)'
+    - 'ActionExecuted(action: action_lookup_booking, policy: FlowPolicy, confidence: 1.0)'
+    - 'SlotSet(key: booking_found, value: True)'
+    - 'SlotSet(key: booking_summary, value: Flight AA918 from Chicago (ORD) to Denver (DEN) departs 2026-11-03 17:10 from gate H4. Flight status: Delayed 45 minutes. Passenger: Sam Patel, Standard fare, seat 14A.)'
+    - 'SlotSet(key: confirm_cancellation, value: None)'
+    - 'FlowStarted(flow: pattern_collect_information, skill: None)'
+    - 'ActionExecuted(action: action_run_slot_rejections, policy: FlowPolicy, confidence: 1.0)'
+    - 'ActionExecuted(action: utter_ask_confirm_cancellation, policy: FlowPolicy, confidence: 1.0)'
+    - "BotUttered('I found your booking: Flight AA918 from Chicago (ORD) to Denver (DEN) departs 2026-11-03 17:10 from gate H4. Flight status: Delayed 45 minutes. Passenger: Sam Patel, Standard fare, seat 14A. Do you want me to cancel it?', {\"elements\": null, \"quick_replies\": null, \"buttons\": [{\"payload\": \"/SetSlots(confirm_cancellation=Yes)\", \"title\": \"Yes, cancel it\"}, {\"payload\": \"/SetSlots(confirm_cancellation=No)\", \"title\": \"No, keep it\"}], \"attachment\": null, \"image\": null, \"custom\": null}, {\"active_flow\": \"cancel_booking\", \"step_id\": \"confirm\", \"utter_action\": \"utter_ask_confirm_cancellation\", \"utter_source\": \"ContextualResponseRephraser\", \"domain_ground_truth\": [\"I found your booking: {booking_summary} Do you want me to cancel it?\"], \"execution_times\": {\"command_processor\": 836.2321853637695, \"prediction_loop\": 32.88412094116211, \"rasa_processing_ms\": 869.1163063049316}, \"model_id\": \"2823afc24ff94639b17825561f635535\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"b0c7f2d2-4b0d-4906-83ac-0cef4f54b512\"}, 1793395868.2610135)"
+    - 'ActionExecuted(action: action_listen, policy: FlowPolicy, confidence: 1.0)'
+    - "BotTurnEnded(metadata: {'execution_times': {'command_processor': 836.2321853637695, 'prediction_loop': 36.79060935974121, 'rasa_processing_ms': 873.0227947235107}, 'latency_breakdown': {'user_perceived_latency_ms': 836.2321853637695, 'command_generator_ms': 836.2321853637695, 'full_turn': {'prediction_loop_ms': 36.79060935974121}, 'first_agent_response': {'generated_by_llm': False}}, 'model_id': '2823afc24ff94639b17825561f635535', 'model_name': 'acme-air.tar.gz', 'default_language': 'en', 'assistant_id': 'acme_air_support', 'session_id': 'b0c7f2d2-4b0d-4906-83ac-0cef4f54b512'})"
+    - UserUttered('wait, will I get my money back or just credit?', 'None', [])
+    - 'FlowStarted(flow: pattern_search, skill: None)'
+    - 'ActionExecuted(action: action_trigger_search, policy: FlowPolicy, confidence: 1.0)'
+    - 'ActionExecuted(action: action_send_text, policy: EnterpriseSearchPolicy, confidence: 1.0)'
+    - "BotUttered('Your booking is a Standard fare. Per the policy, Standard fares are not refundable to the original payment method — cancelling gives travel credit for the fare minus a $75 cancellation fee, valid for 12 months from the cancellation date. (Note: if Acme Air cancels the flight or delays it by more than 3 hours you could instead choose a full refund to the original payment method.)', {\"elements\": null, \"quick_replies\": null, \"buttons\": null, \"attachment\": null, \"image\": null, \"custom\": null}, {\"utter_source\": \"EnterpriseSearchPolicy\", \"search_query\": \"wait, will I get my money back or just credit? I found your booking: Flight AA918 from Chicago (ORD) to Denver (DEN) departs 2026-11-03 17:10 from gate H4. Flight status: Delayed 45 minutes. Passenger: Sam Patel, Standard fare, seat 14A. Do you want me to cancel it?\", \"execution_times\": {\"command_processor\": 822.0102787017822, \"prediction_loop\": 2511.1587047576904, \"rasa_processing_ms\": 3333.1689834594727}, \"model_id\": \"2823afc24ff94639b17825561f635535\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"b0c7f2d2-4b0d-4906-83ac-0cef4f54b512\"}, 1793395871.6046553)"
+    - 'FlowCompleted(flow: pattern_search, step_id: 0_action_trigger_search, skill: None)'
+    - 'FlowStarted(flow: pattern_continue_interrupted, skill: None)'
+    - 'FlowStarted(flow: pattern_collect_information, skill: None)'
+    - 'ActionExecuted(action: action_run_slot_rejections, policy: FlowPolicy, confidence: 1.0)'
+    - 'ActionExecuted(action: utter_ask_continue_interrupted_flow_confirmation, policy: FlowPolicy, confidence: 1.0)'
+    - "BotUttered('Would you like me to go ahead and cancel this booking for you?', {\"elements\": null, \"quick_replies\": null, \"buttons\": null, \"attachment\": null, \"image\": null, \"custom\": null}, {\"metadata\": {\"rephrase\": true, \"template\": \"jinja\"}, \"llm_time_to_first_token_ms\": 657.627999999022, \"llm_total_time_ms\": 824.3805000001885, \"active_flow\": \"pattern_continue_interrupted\", \"step_id\": \"collect_continue_interrupted_flow_confirmation\", \"utter_action\": \"utter_ask_continue_interrupted_flow_confirmation\", \"utter_source\": \"ContextualResponseRephraser\", \"domain_ground_truth\": [\"Would you like to continue with {{context.interrupted_flow_options}}?\"], \"execution_times\": {\"command_processor\": 822.0102787017822, \"prediction_loop\": 3933.403730392456, \"rasa_processing_ms\": 4755.414009094238}, \"model_id\": \"2823afc24ff94639b17825561f635535\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"b0c7f2d2-4b0d-4906-83ac-0cef4f54b512\"}, 1793395873.0269017)"
+    - 'ActionExecuted(action: action_listen, policy: FlowPolicy, confidence: 1.0)'
+    - "BotTurnEnded(metadata: {'execution_times': {'command_processor': 822.0102787017822, 'prediction_loop': 3942.458391189575, 'rasa_processing_ms': 4764.468669891357}, 'latency_breakdown': {'user_perceived_latency_ms': 822.0102787017822, 'command_generator_ms': 822.0102787017822, 'full_turn': {'prediction_loop_ms': 3942.458391189575}, 'first_agent_response': {'generated_by_llm': False}}, 'model_id': '2823afc24ff94639b17825561f635535', 'model_name': 'acme-air.tar.gz', 'default_language': 'en', 'assistant_id': 'acme_air_support', 'session_id': 'b0c7f2d2-4b0d-4906-83ac-0cef4f54b512'})"
+    - UserUttered('ok fine, go ahead and cancel', 'None', [])
+    - 'FlowCompleted(flow: pattern_collect_information, step_id: pattern_collect_information_4_action_listen, skill: None)'
+    - 'FlowCompleted(flow: pattern_continue_interrupted, step_id: collect_continue_interrupted_flow_confirmation, skill: None)'
+    - 'FlowCompleted(flow: pattern_collect_information, step_id: pattern_collect_information_4_action_listen, skill: None)'
+    - 'FlowResumed(flow: cancel_booking, step_id: confirm, skill: None)'
+    - 'ActionExecuted(action: utter_cancellation_aborted, policy: FlowPolicy, confidence: 1.0)'
+    - "BotUttered('Got it — I’ve left your booking XYZ789 as is, with no changes made.', {\"elements\": null, \"quick_replies\": null, \"buttons\": null, \"attachment\": null, \"image\": null, \"custom\": null}, {\"metadata\": {\"rephrase\": true}, \"llm_time_to_first_token_ms\": 700.0260839995462, \"llm_total_time_ms\": 937.7588339993963, \"active_flow\": \"cancel_booking\", \"step_id\": \"cancel_booking_6_utter_cancellation_aborted\", \"utter_action\": \"utter_cancellation_aborted\", \"utter_source\": \"ContextualResponseRephraser\", \"domain_ground_truth\": [\"No problem, your booking {booking_reference} is unchanged.\"], \"execution_times\": {\"command_processor\": 972.0480442047119, \"prediction_loop\": 1507.2264671325684, \"rasa_processing_ms\": 2479.2745113372803}, \"model_id\": \"2823afc24ff94639b17825561f635535\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"b0c7f2d2-4b0d-4906-83ac-0cef4f54b512\"}, 1793395875.5261135)"
+    - 'SlotSet(key: booking_reference, value: None)'
+    - 'SlotSet(key: confirm_cancellation, value: None)'
+    - 'FlowCompleted(flow: cancel_booking, step_id: cancel_booking_6_utter_cancellation_aborted, skill: None)'
+    - 'FlowStarted(flow: pattern_completed, skill: None)'
+    - 'FlowCompleted(flow: pattern_completed, step_id: pattern_completed_0_noop, skill: None)'
+    - 'ActionExecuted(action: action_listen, policy: FlowPolicy, confidence: 1.0)'
+    - "BotTurnEnded(metadata: {'execution_times': {'command_processor': 972.0480442047119, 'prediction_loop': 1517.3537731170654, 'rasa_processing_ms': 2489.4018173217773}, 'latency_breakdown': {'user_perceived_latency_ms': 1672.0741282042582, 'command_generator_ms': 972.0480442047119, 'full_turn': {'prediction_loop_ms': 1517.3537731170654}, 'first_agent_response': {'llm_time_to_first_token_ms': 700.0260839995462, 'llm_total_generation_ms': 937.7588339993963, 'generated_by_llm': True}}, 'model_id': '2823afc24ff94639b17825561f635535', 'model_name': 'acme-air.tar.gz', 'default_language': 'en', 'assistant_id': 'acme_air_support', 'session_id': 'b0c7f2d2-4b0d-4906-83ac-0cef4f54b512'})"
+
+- name: in02_cancel_baggage_question
+  pass_status: false
+  expected_steps:
+  - user: cancel my booking ABC123
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: before I decide, how many checked bags does a Flex fare include?
+    assertions:
+    - flow_started: pattern_search
+  - user: ok, yes please cancel it
+    assertions:
+    - action_executed: action_cancel_booking
+    - bot_uttered:
+        utter_name: utter_booking_cancelled
+        text_matches: ABC123
+  error_path: tests/golden_interruption.yml:32
+  assertion_failure:
+    assertion:
+      action_name: action_cancel_booking
+      line: 32
+      type: action_executed
+    error_message: Action 'action_cancel_booking' did not execute.
+    actual_events_transcript:
+    - 'ActionExecuted(action: action_session_start, policy: None, confidence: 1.0)'
+    - 'SessionStarted(type_name: session_started)'
+    - 'ActionExecuted(action: action_listen, policy: None, confidence: None)'
+    - UserUttered('cancel my booking ABC123', 'None', [])
+    - 'SlotSet(key: booking_reference, value: ABC123)'
+    - 'FlowStarted(flow: cancel_booking, skill: None)'
+    - 'FlowStarted(flow: pattern_collect_information, skill: None)'
+    - 'ActionExecuted(action: action_run_slot_rejections, policy: FlowPolicy, confidence: 1.0)'
+    - 'FlowCompleted(flow: pattern_collect_information, step_id: pattern_collect_information_1_validate_{{context.collect}}, skill: None)'
+    - 'ActionExecuted(action: action_lookup_booking, policy: FlowPolicy, confidence: 1.0)'
+    - 'SlotSet(key: booking_found, value: True)'
+    - 'SlotSet(key: booking_summary, value: Flight AA204 from San Francisco (SFO) to New York (JFK) departs 2026-11-14 08:35 from gate B12. Flight status: On time. Passenger: Jordan Lee, Flex fare, seat 22C.)'
+    - 'SlotSet(key: confirm_cancellation, value: None)'
+    - 'FlowStarted(flow: pattern_collect_information, skill: None)'
+    - 'ActionExecuted(action: action_run_slot_rejections, policy: FlowPolicy, confidence: 1.0)'
+    - 'ActionExecuted(action: utter_ask_confirm_cancellation, policy: FlowPolicy, confidence: 1.0)'
+    - "BotUttered('I found your booking: Flight AA204 from San Francisco (SFO) to New York (JFK) departs 2026-11-14 08:35 from gate B12. Flight status: On time. Passenger: Jordan Lee, Flex fare, seat 22C. Do you want me to cancel it?', {\"elements\": null, \"quick_replies\": null, \"buttons\": [{\"payload\": \"/SetSlots(confirm_cancellation=Yes)\", \"title\": \"Yes, cancel it\"}, {\"payload\": \"/SetSlots(confirm_cancellation=No)\", \"title\": \"No, keep it\"}], \"attachment\": null, \"image\": null, \"custom\": null}, {\"active_flow\": \"cancel_booking\", \"step_id\": \"confirm\", \"utter_action\": \"utter_ask_confirm_cancellation\", \"utter_source\": \"ContextualResponseRephraser\", \"domain_ground_truth\": [\"I found your booking: {booking_summary} Do you want me to cancel it?\"], \"execution_times\": {\"command_processor\": 847.8336334228516, \"prediction_loop\": 31.840085983276367, \"rasa_processing_ms\": 879.6737194061279}, \"model_id\": \"2823afc24ff94639b17825561f635535\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"e1492084-d2f2-44f8-9253-cabe8c039342\"}, 1793395876.441776)"
+    - 'ActionExecuted(action: action_listen, policy: FlowPolicy, confidence: 1.0)'
+    - "BotTurnEnded(metadata: {'execution_times': {'command_processor': 847.8336334228516, 'prediction_loop': 35.457611083984375, 'rasa_processing_ms': 883.2912445068359}, 'latency_breakdown': {'user_perceived_latency_ms': 847.8336334228516, 'command_generator_ms': 847.8336334228516, 'full_turn': {'prediction_loop_ms': 35.457611083984375}, 'first_agent_response': {'generated_by_llm': False}}, 'model_id': '2823afc24ff94639b17825561f635535', 'model_name': 'acme-air.tar.gz', 'default_language': 'en', 'assistant_id': 'acme_air_support', 'session_id': 'e1492084-d2f2-44f8-9253-cabe8c039342'})"
+    - UserUttered('before I decide, how many checked bags does a Flex fare include?', 'None', [])
+    - 'FlowStarted(flow: pattern_search, skill: None)'
+    - 'ActionExecuted(action: action_trigger_search, policy: FlowPolicy, confidence: 1.0)'
+    - 'ActionExecuted(action: action_send_text, policy: EnterpriseSearchPolicy, confidence: 1.0)'
+    - "BotUttered('Flex fares include two checked bags up to 23 kg (each).', {\"elements\": null, \"quick_replies\": null, \"buttons\": null, \"attachment\": null, \"image\": null, \"custom\": null}, {\"utter_source\": \"EnterpriseSearchPolicy\", \"search_query\": \"before I decide, how many checked bags does a Flex fare include? I found your booking: Flight AA204 from San Francisco (SFO) to New York (JFK) departs 2026-11-14 08:35 from gate B12. Flight status: On time. Passenger: Jordan Lee, Flex fare, seat 22C. Do you want me to cancel it?\", \"execution_times\": {\"command_processor\": 764.4858360290527, \"prediction_loop\": 2180.3200244903564, \"rasa_processing_ms\": 2944.805860519409}, \"model_id\": \"2823afc24ff94639b17825561f635535\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"e1492084-d2f2-44f8-9253-cabe8c039342\"}, 1793395879.3954306)"
+    - 'FlowCompleted(flow: pattern_search, step_id: 0_action_trigger_search, skill: None)'
+    - 'FlowStarted(flow: pattern_continue_interrupted, skill: None)'
+    - 'FlowStarted(flow: pattern_collect_information, skill: None)'
+    - 'ActionExecuted(action: action_run_slot_rejections, policy: FlowPolicy, confidence: 1.0)'
+    - 'ActionExecuted(action: utter_ask_continue_interrupted_flow_confirmation, policy: FlowPolicy, confidence: 1.0)'
+    - "BotUttered('Would you like me to go ahead and cancel this booking now?', {\"elements\": null, \"quick_replies\": null, \"buttons\": null, \"attachment\": null, \"image\": null, \"custom\": null}, {\"metadata\": {\"rephrase\": true, \"template\": \"jinja\"}, \"llm_time_to_first_token_ms\": 686.5552079998452, \"llm_total_time_ms\": 903.8650419988699, \"active_flow\": \"pattern_continue_interrupted\", \"step_id\": \"collect_continue_interrupted_flow_confirmation\", \"utter_action\": \"utter_ask_continue_interrupted_flow_confirmation\", \"utter_source\": \"ContextualResponseRephraser\", \"domain_ground_truth\": [\"Would you like to continue with {{context.interrupted_flow_options}}?\"], \"execution_times\": {\"command_processor\": 764.4858360290527, \"prediction_loop\": 3662.4538898468018, \"rasa_processing_ms\": 4426.9397258758545}, \"model_id\": \"2823afc24ff94639b17825561f635535\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"e1492084-d2f2-44f8-9253-cabe8c039342\"}, 1793395880.8775642)"
+    - 'ActionExecuted(action: action_listen, policy: FlowPolicy, confidence: 1.0)'
+    - "BotTurnEnded(metadata: {'execution_times': {'command_processor': 764.4858360290527, 'prediction_loop': 3672.93643951416, 'rasa_processing_ms': 4437.422275543213}, 'latency_breakdown': {'user_perceived_latency_ms': 764.4858360290527, 'command_generator_ms': 764.4858360290527, 'full_turn': {'prediction_loop_ms': 3672.93643951416}, 'first_agent_response': {'generated_by_llm': False}}, 'model_id': '2823afc24ff94639b17825561f635535', 'model_name': 'acme-air.tar.gz', 'default_language': 'en', 'assistant_id': 'acme_air_support', 'session_id': 'e1492084-d2f2-44f8-9253-cabe8c039342'})"
+    - UserUttered('ok, yes please cancel it', 'None', [])
+    - 'SlotSet(key: interrupted_flow_to_continue, value: cancel_booking)'
+    - 'SlotSet(key: continue_interrupted_flow_confirmation, value: True)'
+    - 'ActionExecuted(action: action_run_slot_rejections, policy: FlowPolicy, confidence: 1.0)'
+    - 'FlowCompleted(flow: pattern_collect_information, step_id: pattern_collect_information_1_validate_{{context.collect}}, skill: None)'
+    - 'ActionExecuted(action: action_continue_interrupted_flow, policy: FlowPolicy, confidence: 1.0)'
+    - 'FlowResumed(flow: cancel_booking, step_id: confirm, skill: None)'
+    - 'SlotSet(key: interrupted_flow_to_continue, value: None)'
+    - 'SlotSet(key: continue_interrupted_flow_confirmation, value: None)'
+    - 'SlotSet(key: interrupted_flow_to_continue, value: None)'
+    - 'SlotSet(key: continue_interrupted_flow_confirmation, value: None)'
+    - 'FlowCompleted(flow: pattern_continue_interrupted, step_id: pattern_continue_interrupted_5_action_continue_interrupted_flow, skill: None)'
+    - 'ActionExecuted(action: action_run_slot_rejections, policy: FlowPolicy, confidence: 1.0)'
+    - 'ActionExecuted(action: utter_ask_confirm_cancellation, policy: FlowPolicy, confidence: 1.0)'
+    - "BotUttered('I found your booking: Flight AA204 from San Francisco (SFO) to New York (JFK) departs 2026-11-14 08:35 from gate B12. Flight status: On time. Passenger: Jordan Lee, Flex fare, seat 22C. Do you want me to cancel it?', {\"elements\": null, \"quick_replies\": null, \"buttons\": [{\"payload\": \"/SetSlots(confirm_cancellation=Yes)\", \"title\": \"Yes, cancel it\"}, {\"payload\": \"/SetSlots(confirm_cancellation=No)\", \"title\": \"No, keep it\"}], \"attachment\": null, \"image\": null, \"custom\": null}, {\"active_flow\": \"cancel_booking\", \"step_id\": \"confirm\", \"utter_action\": \"utter_ask_confirm_cancellation\", \"utter_source\": \"ContextualResponseRephraser\", \"domain_ground_truth\": [\"I found your booking: {booking_summary} Do you want me to cancel it?\"], \"execution_times\": {\"command_processor\": 1081.4409255981445, \"prediction_loop\": 32.309770584106445, \"rasa_processing_ms\": 1113.750696182251}, \"model_id\": \"2823afc24ff94639b17825561f635535\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"e1492084-d2f2-44f8-9253-cabe8c039342\"}, 1793395882.0155811)"
+    - 'ActionExecuted(action: action_listen, policy: FlowPolicy, confidence: 1.0)'
+    - "BotTurnEnded(metadata: {'execution_times': {'command_processor': 1081.4409255981445, 'prediction_loop': 36.73219680786133, 'rasa_processing_ms': 1118.1731224060059}, 'latency_breakdown': {'user_perceived_latency_ms': 1081.4409255981445, 'command_generator_ms': 1081.4409255981445, 'full_turn': {'prediction_loop_ms': 36.73219680786133}, 'first_agent_response': {'generated_by_llm': False}}, 'model_id': '2823afc24ff94639b17825561f635535', 'model_name': 'acme-air.tar.gz', 'default_language': 'en', 'assistant_id': 'acme_air_support', 'session_id': 'e1492084-d2f2-44f8-9253-cabe8c039342'})"
+
+- name: in05_cancel_status_question
+  pass_status: false
+  expected_steps:
+  - user: cancel booking XYZ789
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: hold on, what's the status of that flight?
+    assertions:
+    - flow_started: check_flight_status
+  - user: ok, yes, cancel it
+    assertions:
+    - action_executed: action_cancel_booking
+    - bot_uttered:
+        utter_name: utter_booking_cancelled
+        text_matches: XYZ789
+  error_path: tests/golden_interruption.yml:76
+  assertion_failure:
+    assertion:
+      action_name: action_cancel_booking
+      line: 76
+      type: action_executed
+    error_message: Action 'action_cancel_booking' did not execute.
+    actual_events_transcript:
+    - 'ActionExecuted(action: action_session_start, policy: None, confidence: 1.0)'
+    - 'SessionStarted(type_name: session_started)'
+    - 'ActionExecuted(action: action_listen, policy: None, confidence: None)'
+    - UserUttered('cancel booking XYZ789', 'None', [])
+    - 'SlotSet(key: booking_reference, value: XYZ789)'
+    - 'FlowStarted(flow: cancel_booking, skill: None)'
+    - 'FlowStarted(flow: pattern_collect_information, skill: None)'
+    - 'ActionExecuted(action: action_run_slot_rejections, policy: FlowPolicy, confidence: 1.0)'
+    - 'FlowCompleted(flow: pattern_collect_information, step_id: pattern_collect_information_1_validate_{{context.collect}}, skill: None)'
+    - 'ActionExecuted(action: action_lookup_booking, policy: FlowPolicy, confidence: 1.0)'
+    - 'SlotSet(key: booking_found, value: True)'
+    - 'SlotSet(key: booking_summary, value: Flight AA918 from Chicago (ORD) to Denver (DEN) departs 2026-11-03 17:10 from gate H4. Flight status: Delayed 45 minutes. Passenger: Sam Patel, Standard fare, seat 14A.)'
+    - 'SlotSet(key: confirm_cancellation, value: None)'
+    - 'FlowStarted(flow: pattern_collect_information, skill: None)'
+    - 'ActionExecuted(action: action_run_slot_rejections, policy: FlowPolicy, confidence: 1.0)'
+    - 'ActionExecuted(action: utter_ask_confirm_cancellation, policy: FlowPolicy, confidence: 1.0)'
+    - "BotUttered('I found your booking: Flight AA918 from Chicago (ORD) to Denver (DEN) departs 2026-11-03 17:10 from gate H4. Flight status: Delayed 45 minutes. Passenger: Sam Patel, Standard fare, seat 14A. Do you want me to cancel it?', {\"elements\": null, \"quick_replies\": null, \"buttons\": [{\"payload\": \"/SetSlots(confirm_cancellation=Yes)\", \"title\": \"Yes, cancel it\"}, {\"payload\": \"/SetSlots(confirm_cancellation=No)\", \"title\": \"No, keep it\"}], \"attachment\": null, \"image\": null, \"custom\": null}, {\"active_flow\": \"cancel_booking\", \"step_id\": \"confirm\", \"utter_action\": \"utter_ask_confirm_cancellation\", \"utter_source\": \"ContextualResponseRephraser\", \"domain_ground_truth\": [\"I found your booking: {booking_summary} Do you want me to cancel it?\"], \"execution_times\": {\"command_processor\": 1321.915626525879, \"prediction_loop\": 31.546354293823242, \"rasa_processing_ms\": 1353.4619808197021}, \"model_id\": \"2823afc24ff94639b17825561f635535\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"a37aaa6b-096f-4449-aece-30ec42f3b93e\"}, 1793395896.1608155)"
+    - 'ActionExecuted(action: action_listen, policy: FlowPolicy, confidence: 1.0)'
+    - "BotTurnEnded(metadata: {'execution_times': {'command_processor': 1321.915626525879, 'prediction_loop': 35.12239456176758, 'rasa_processing_ms': 1357.0380210876465}, 'latency_breakdown': {'user_perceived_latency_ms': 1321.915626525879, 'command_generator_ms': 1321.915626525879, 'full_turn': {'prediction_loop_ms': 35.12239456176758}, 'first_agent_response': {'generated_by_llm': False}}, 'model_id': '2823afc24ff94639b17825561f635535', 'model_name': 'acme-air.tar.gz', 'default_language': 'en', 'assistant_id': 'acme_air_support', 'session_id': 'a37aaa6b-096f-4449-aece-30ec42f3b93e'})"
+    - UserUttered('hold on, what's the status of that flight?', 'None', [])
+    - 'FlowInterrupted(flow: cancel_booking, step_id: confirm, skill: None)'
+    - 'FlowStarted(flow: check_flight_status, skill: None)'
+    - 'FlowStarted(flow: pattern_collect_information, skill: None)'
+    - 'ActionExecuted(action: action_run_slot_rejections, policy: FlowPolicy, confidence: 1.0)'
+    - 'FlowCompleted(flow: pattern_collect_information, step_id: pattern_collect_information_1_validate_{{context.collect}}, skill: None)'
+    - 'ActionExecuted(action: action_lookup_booking, policy: FlowPolicy, confidence: 1.0)'
+    - 'SlotSet(key: booking_found, value: True)'
+    - 'SlotSet(key: booking_summary, value: Flight AA918 from Chicago (ORD) to Denver (DEN) departs 2026-11-03 17:10 from gate H4. Flight status: Delayed 45 minutes. Passenger: Sam Patel, Standard fare, seat 14A.)'
+    - 'ActionExecuted(action: utter_flight_status, policy: FlowPolicy, confidence: 1.0)'
+    - "BotUttered('Flight AA918 from Chicago (ORD) to Denver (DEN) departs 2026-11-03 17:10 from gate H4. Flight status: Delayed 45 minutes. Passenger: Sam Patel, Standard fare, seat 14A.', {\"elements\": null, \"quick_replies\": null, \"buttons\": null, \"attachment\": null, \"image\": null, \"custom\": null}, {\"active_flow\": \"check_flight_status\", \"step_id\": \"check_flight_status_2_utter_flight_status\", \"utter_action\": \"utter_flight_status\", \"utter_source\": \"ContextualResponseRephraser\", \"domain_ground_truth\": [\"{booking_summary}\"], \"execution_times\": {\"command_processor\": 755.4686069488525, \"prediction_loop\": 27.24003791809082, \"rasa_processing_ms\": 782.7086448669434}, \"model_id\": \"2823afc24ff94639b17825561f635535\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"a37aaa6b-096f-4449-aece-30ec42f3b93e\"}, 1793395896.9523022)"
+    - 'SlotSet(key: booking_reference, value: None)'
+    - 'FlowCompleted(flow: check_flight_status, step_id: check_flight_status_2_utter_flight_status, skill: None)'
+    - 'FlowStarted(flow: pattern_continue_interrupted, skill: None)'
+    - 'FlowStarted(flow: pattern_collect_information, skill: None)'
+    - 'ActionExecuted(action: action_run_slot_rejections, policy: FlowPolicy, confidence: 1.0)'
+    - 'ActionExecuted(action: utter_ask_continue_interrupted_flow_confirmation, policy: FlowPolicy, confidence: 1.0)'
+    - "BotUttered('Would you like to go ahead and cancel this booking now?', {\"elements\": null, \"quick_replies\": null, \"buttons\": null, \"attachment\": null, \"image\": null, \"custom\": null}, {\"metadata\": {\"rephrase\": true, \"template\": \"jinja\"}, \"llm_time_to_first_token_ms\": 599.8228330008715, \"llm_total_time_ms\": 798.5091669997928, \"active_flow\": \"pattern_continue_interrupted\", \"step_id\": \"collect_continue_interrupted_flow_confirmation\", \"utter_action\": \"utter_ask_continue_interrupted_flow_confirmation\", \"utter_source\": \"ContextualResponseRephraser\", \"domain_ground_truth\": [\"Would you like to continue with {{context.interrupted_flow_options}}?\"], \"execution_times\": {\"command_processor\": 755.4686069488525, \"prediction_loop\": 1384.1097354888916, \"rasa_processing_ms\": 2139.578342437744}, \"model_id\": \"2823afc24ff94639b17825561f635535\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"a37aaa6b-096f-4449-aece-30ec42f3b93e\"}, 1793395898.3091762)"
+    - 'ActionExecuted(action: action_listen, policy: FlowPolicy, confidence: 1.0)'
+    - "BotTurnEnded(metadata: {'execution_times': {'command_processor': 755.4686069488525, 'prediction_loop': 1396.371603012085, 'rasa_processing_ms': 2151.8402099609375}, 'latency_breakdown': {'user_perceived_latency_ms': 755.4686069488525, 'command_generator_ms': 755.4686069488525, 'full_turn': {'prediction_loop_ms': 1396.371603012085}, 'first_agent_response': {'generated_by_llm': False}}, 'model_id': '2823afc24ff94639b17825561f635535', 'model_name': 'acme-air.tar.gz', 'default_language': 'en', 'assistant_id': 'acme_air_support', 'session_id': 'a37aaa6b-096f-4449-aece-30ec42f3b93e'})"
+    - UserUttered('ok, yes, cancel it', 'None', [])
+    - 'SlotSet(key: booking_reference, value: XYZ789)'
+    - 'FlowCompleted(flow: pattern_collect_information, step_id: pattern_collect_information_4_action_listen, skill: None)'
+    - 'FlowCompleted(flow: pattern_continue_interrupted, step_id: collect_continue_interrupted_flow_confirmation, skill: None)'
+    - 'FlowCompleted(flow: pattern_collect_information, step_id: pattern_collect_information_4_action_listen, skill: None)'
+    - 'FlowResumed(flow: cancel_booking, step_id: confirm, skill: None)'
+    - 'ActionExecuted(action: utter_cancellation_aborted, policy: FlowPolicy, confidence: 1.0)'
+    - "BotUttered('Got it—no changes have been made. Your booking XYZ789 remains active as is.', {\"elements\": null, \"quick_replies\": null, \"buttons\": null, \"attachment\": null, \"image\": null, \"custom\": null}, {\"metadata\": {\"rephrase\": true}, \"llm_time_to_first_token_ms\": 644.5102080015204, \"llm_total_time_ms\": 845.1006670002243, \"active_flow\": \"cancel_booking\", \"step_id\": \"cancel_booking_6_utter_cancellation_aborted\", \"utter_action\": \"utter_cancellation_aborted\", \"utter_source\": \"ContextualResponseRephraser\", \"domain_ground_truth\": [\"No problem, your booking {booking_reference} is unchanged.\"], \"execution_times\": {\"command_processor\": 1219.9139595031738, \"prediction_loop\": 1408.1149101257324, \"rasa_processing_ms\": 2628.0288696289062}, \"model_id\": \"2823afc24ff94639b17825561f635535\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"a37aaa6b-096f-4449-aece-30ec42f3b93e\"}, 1793395900.9651198)"
+    - 'SlotSet(key: booking_reference, value: None)'
+    - 'SlotSet(key: confirm_cancellation, value: None)'
+    - 'FlowCompleted(flow: cancel_booking, step_id: cancel_booking_6_utter_cancellation_aborted, skill: None)'
+    - 'FlowStarted(flow: pattern_completed, skill: None)'
+    - 'FlowCompleted(flow: pattern_completed, step_id: pattern_completed_0_noop, skill: None)'
+    - 'ActionExecuted(action: action_listen, policy: FlowPolicy, confidence: 1.0)'
+    - "BotTurnEnded(metadata: {'execution_times': {'command_processor': 1219.9139595031738, 'prediction_loop': 1420.0170040130615, 'rasa_processing_ms': 2639.9309635162354}, 'latency_breakdown': {'user_perceived_latency_ms': 1864.4241675046942, 'command_generator_ms': 1219.9139595031738, 'full_turn': {'prediction_loop_ms': 1420.0170040130615}, 'first_agent_response': {'llm_time_to_first_token_ms': 644.5102080015204, 'llm_total_generation_ms': 845.1006670002243, 'generated_by_llm': True}}, 'model_id': '2823afc24ff94639b17825561f635535', 'model_name': 'acme-air.tar.gz', 'default_language': 'en', 'assistant_id': 'acme_air_support', 'session_id': 'a37aaa6b-096f-4449-aece-30ec42f3b93e'})"
+
+- name: in07_cancel_question_then_decline
+  pass_status: false
+  expected_steps:
+  - user: cancel ABC123
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_cancellation
+  - user: what refund would I get on a Flex fare?
+    assertions:
+    - flow_started: pattern_search
+  - user: no, I'll keep my booking
+    assertions:
+    - bot_uttered:
+        utter_name: utter_cancellation_aborted
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+  error_path: tests/golden_interruption.yml:106
+  assertion_failure:
+    assertion:
+      utter_name: utter_cancellation_aborted
+      text_matches: null
+      buttons: []
+      line: 106
+      type: bot_uttered
+    error_message: Bot did not utter 'utter_cancellation_aborted' response.
+    actual_events_transcript:
+    - 'ActionExecuted(action: action_session_start, policy: None, confidence: 1.0)'
+    - 'SessionStarted(type_name: session_started)'
+    - 'ActionExecuted(action: action_listen, policy: None, confidence: None)'
+    - UserUttered('cancel ABC123', 'None', [])
+    - 'SlotSet(key: booking_reference, value: ABC123)'
+    - 'FlowStarted(flow: cancel_booking, skill: None)'
+    - 'FlowStarted(flow: pattern_collect_information, skill: None)'
+    - 'ActionExecuted(action: action_run_slot_rejections, policy: FlowPolicy, confidence: 1.0)'
+    - 'FlowCompleted(flow: pattern_collect_information, step_id: pattern_collect_information_1_validate_{{context.collect}}, skill: None)'
+    - 'ActionExecuted(action: action_lookup_booking, policy: FlowPolicy, confidence: 1.0)'
+    - 'SlotSet(key: booking_found, value: True)'
+    - 'SlotSet(key: booking_summary, value: Flight AA204 from San Francisco (SFO) to New York (JFK) departs 2026-11-14 08:35 from gate B12. Flight status: On time. Passenger: Jordan Lee, Flex fare, seat 22C.)'
+    - 'SlotSet(key: confirm_cancellation, value: None)'
+    - 'FlowStarted(flow: pattern_collect_information, skill: None)'
+    - 'ActionExecuted(action: action_run_slot_rejections, policy: FlowPolicy, confidence: 1.0)'
+    - 'ActionExecuted(action: utter_ask_confirm_cancellation, policy: FlowPolicy, confidence: 1.0)'
+    - "BotUttered('I found your booking: Flight AA204 from San Francisco (SFO) to New York (JFK) departs 2026-11-14 08:35 from gate B12. Flight status: On time. Passenger: Jordan Lee, Flex fare, seat 22C. Do you want me to cancel it?', {\"elements\": null, \"quick_replies\": null, \"buttons\": [{\"payload\": \"/SetSlots(confirm_cancellation=Yes)\", \"title\": \"Yes, cancel it\"}, {\"payload\": \"/SetSlots(confirm_cancellation=No)\", \"title\": \"No, keep it\"}], \"attachment\": null, \"image\": null, \"custom\": null}, {\"active_flow\": \"cancel_booking\", \"step_id\": \"confirm\", \"utter_action\": \"utter_ask_confirm_cancellation\", \"utter_source\": \"ContextualResponseRephraser\", \"domain_ground_truth\": [\"I found your booking: {booking_summary} Do you want me to cancel it?\"], \"execution_times\": {\"command_processor\": 796.6578006744385, \"prediction_loop\": 30.856609344482422, \"rasa_processing_ms\": 827.5144100189209}, \"model_id\": \"2823afc24ff94639b17825561f635535\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"b7a3d7d9-68ec-4ced-a85d-c63998eddb84\"}, 1793395908.6152997)"
+    - 'ActionExecuted(action: action_listen, policy: FlowPolicy, confidence: 1.0)'
+    - "BotTurnEnded(metadata: {'execution_times': {'command_processor': 796.6578006744385, 'prediction_loop': 34.494638442993164, 'rasa_processing_ms': 831.1524391174316}, 'latency_breakdown': {'user_perceived_latency_ms': 796.6578006744385, 'command_generator_ms': 796.6578006744385, 'full_turn': {'prediction_loop_ms': 34.494638442993164}, 'first_agent_response': {'generated_by_llm': False}}, 'model_id': '2823afc24ff94639b17825561f635535', 'model_name': 'acme-air.tar.gz', 'default_language': 'en', 'assistant_id': 'acme_air_support', 'session_id': 'b7a3d7d9-68ec-4ced-a85d-c63998eddb84'})"
+    - UserUttered('what refund would I get on a Flex fare?', 'None', [])
+    - 'FlowStarted(flow: pattern_search, skill: None)'
+    - 'ActionExecuted(action: action_trigger_search, policy: FlowPolicy, confidence: 1.0)'
+    - 'ActionExecuted(action: action_send_text, policy: EnterpriseSearchPolicy, confidence: 1.0)'
+    - "BotUttered('Your booking is a Flex fare. According to the policy, Flex fares are fully refundable to the original payment method; refunds are processed within 7 business days.', {\"elements\": null, \"quick_replies\": null, \"buttons\": null, \"attachment\": null, \"image\": null, \"custom\": null}, {\"utter_source\": \"EnterpriseSearchPolicy\", \"search_query\": \"what refund would I get on a Flex fare? I found your booking: Flight AA204 from San Francisco (SFO) to New York (JFK) departs 2026-11-14 08:35 from gate B12. Flight status: On time. Passenger: Jordan Lee, Flex fare, seat 22C. Do you want me to cancel it?\", \"execution_times\": {\"command_processor\": 1065.6325817108154, \"prediction_loop\": 1863.9540672302246, \"rasa_processing_ms\": 2929.58664894104}, \"model_id\": \"2823afc24ff94639b17825561f635535\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"b7a3d7d9-68ec-4ced-a85d-c63998eddb84\"}, 1793395911.5537753)"
+    - 'FlowCompleted(flow: pattern_search, step_id: 0_action_trigger_search, skill: None)'
+    - 'FlowStarted(flow: pattern_continue_interrupted, skill: None)'
+    - 'FlowStarted(flow: pattern_collect_information, skill: None)'
+    - 'ActionExecuted(action: action_run_slot_rejections, policy: FlowPolicy, confidence: 1.0)'
+    - 'ActionExecuted(action: utter_ask_continue_interrupted_flow_confirmation, policy: FlowPolicy, confidence: 1.0)'
+    - "BotUttered('Would you like me to go ahead and cancel this booking for you?', {\"elements\": null, \"quick_replies\": null, \"buttons\": null, \"attachment\": null, \"image\": null, \"custom\": null}, {\"metadata\": {\"rephrase\": true, \"template\": \"jinja\"}, \"llm_time_to_first_token_ms\": 632.873209000536, \"llm_total_time_ms\": 756.3592509995942, \"active_flow\": \"pattern_continue_interrupted\", \"step_id\": \"collect_continue_interrupted_flow_confirmation\", \"utter_action\": \"utter_ask_continue_interrupted_flow_confirmation\", \"utter_source\": \"ContextualResponseRephraser\", \"domain_ground_truth\": [\"Would you like to continue with {{context.interrupted_flow_options}}?\"], \"execution_times\": {\"command_processor\": 1065.6325817108154, \"prediction_loop\": 3183.032989501953, \"rasa_processing_ms\": 4248.665571212769}, \"model_id\": \"2823afc24ff94639b17825561f635535\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"b7a3d7d9-68ec-4ced-a85d-c63998eddb84\"}, 1793395912.8728585)"
+    - 'ActionExecuted(action: action_listen, policy: FlowPolicy, confidence: 1.0)'
+    - "BotTurnEnded(metadata: {'execution_times': {'command_processor': 1065.6325817108154, 'prediction_loop': 3193.316698074341, 'rasa_processing_ms': 4258.949279785156}, 'latency_breakdown': {'user_perceived_latency_ms': 1065.6325817108154, 'command_generator_ms': 1065.6325817108154, 'full_turn': {'prediction_loop_ms': 3193.316698074341}, 'first_agent_response': {'generated_by_llm': False}}, 'model_id': '2823afc24ff94639b17825561f635535', 'model_name': 'acme-air.tar.gz', 'default_language': 'en', 'assistant_id': 'acme_air_support', 'session_id': 'b7a3d7d9-68ec-4ced-a85d-c63998eddb84'})"
+    - UserUttered('no, I'll keep my booking', 'None', [])
+    - 'SlotSet(key: continue_interrupted_flow_confirmation, value: False)'
+    - 'ActionExecuted(action: action_run_slot_rejections, policy: FlowPolicy, confidence: 1.0)'
+    - 'FlowCompleted(flow: pattern_collect_information, step_id: pattern_collect_information_1_validate_{{context.collect}}, skill: None)'
+    - 'ActionExecuted(action: action_cancel_interrupted_flows, policy: FlowPolicy, confidence: 1.0)'
+    - 'FlowCancelled(flow: cancel_booking, step_id: confirm, skill: None)'
+    - 'SlotSet(key: interrupted_flow_to_continue, value: None)'
+    - 'SlotSet(key: continue_interrupted_flow_confirmation, value: None)'
+    - 'FlowStarted(flow: pattern_cancel_flow, skill: None)'
+    - 'ActionExecuted(action: action_cancel_flow, policy: FlowPolicy, confidence: 1.0)'
+    - 'ActionExecuted(action: utter_flow_cancelled_rasa, policy: FlowPolicy, confidence: 1.0)'
+    - "BotUttered('Got it — I’ll leave your booking as is and won’t proceed with the cancellation.', {\"elements\": null, \"quick_replies\": null, \"buttons\": null, \"attachment\": null, \"image\": null, \"custom\": null}, {\"metadata\": {\"rephrase\": true, \"template\": \"jinja\"}, \"llm_time_to_first_token_ms\": 848.1606250006735, \"llm_total_time_ms\": 1027.0131670004048, \"active_flow\": \"pattern_cancel_flow\", \"step_id\": \"pattern_cancel_flow_1_utter_flow_cancelled_rasa\", \"utter_action\": \"utter_flow_cancelled_rasa\", \"utter_source\": \"ContextualResponseRephraser\", \"domain_ground_truth\": [\"Okay, stopping {{ context.canceled_name }}.\"], \"execution_times\": {\"command_processor\": 1162.8992557525635, \"prediction_loop\": 1572.4513530731201, \"rasa_processing_ms\": 2735.3506088256836}, \"model_id\": \"2823afc24ff94639b17825561f635535\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"b7a3d7d9-68ec-4ced-a85d-c63998eddb84\"}, 1793395915.631847)"
+    - 'FlowCompleted(flow: pattern_cancel_flow, step_id: pattern_cancel_flow_1_utter_flow_cancelled_rasa, skill: None)'
+    - 'SlotSet(key: interrupted_flow_to_continue, value: None)'
+    - 'SlotSet(key: continue_interrupted_flow_confirmation, value: None)'
+    - 'FlowCompleted(flow: pattern_continue_interrupted, step_id: NEXT:END, skill: None)'
+    - 'FlowCompleted(flow: pattern_collect_information, step_id: NEXT:END, skill: None)'
+    - 'SlotSet(key: booking_reference, value: None)'
+    - 'SlotSet(key: confirm_cancellation, value: None)'
+    - 'FlowCompleted(flow: cancel_booking, step_id: NEXT:END, skill: None)'
+    - 'FlowStarted(flow: pattern_completed, skill: None)'
+    - 'FlowCompleted(flow: pattern_completed, step_id: pattern_completed_0_noop, skill: None)'
+    - 'ActionExecuted(action: action_listen, policy: FlowPolicy, confidence: 1.0)'
+    - "BotTurnEnded(metadata: {'execution_times': {'command_processor': 1162.8992557525635, 'prediction_loop': 1586.270809173584, 'rasa_processing_ms': 2749.1700649261475}, 'latency_breakdown': {'user_perceived_latency_ms': 2011.059880753237, 'command_generator_ms': 1162.8992557525635, 'full_turn': {'prediction_loop_ms': 1586.270809173584}, 'first_agent_response': {'llm_time_to_first_token_ms': 848.1606250006735, 'llm_total_generation_ms': 1027.0131670004048, 'generated_by_llm': True}}, 'model_id': '2823afc24ff94639b17825561f635535', 'model_name': 'acme-air.tar.gz', 'default_language': 'en', 'assistant_id': 'acme_air_support', 'session_id': 'b7a3d7d9-68ec-4ced-a85d-c63998eddb84'})"
+
+- name: in08_handoff_pet_question
+  pass_status: false
+  expected_steps:
+  - user: I'd like to speak to a human agent
+    assertions:
+    - flow_started: human_handoff
+  - user: before that, what's the in-cabin pet fee?
+    assertions:
+    - flow_started: pattern_search
+  - user: yes, connect me now
+    assertions:
+    - bot_uttered:
+        utter_name: utter_transferring_to_human
+  error_path: tests/golden_interruption.yml:120
+  assertion_failure:
+    assertion:
+      utter_name: utter_transferring_to_human
+      text_matches: null
+      buttons: []
+      line: 120
+      type: bot_uttered
+    error_message: Bot did not utter 'utter_transferring_to_human' response.
+    actual_events_transcript:
+    - 'ActionExecuted(action: action_session_start, policy: None, confidence: 1.0)'
+    - 'SessionStarted(type_name: session_started)'
+    - 'ActionExecuted(action: action_listen, policy: None, confidence: None)'
+    - UserUttered('I'd like to speak to a human agent', 'None', [])
+    - 'FlowStarted(flow: human_handoff, skill: None)'
+    - 'SlotSet(key: confirm_human_handoff, value: None)'
+    - 'FlowStarted(flow: pattern_collect_information, skill: None)'
+    - 'ActionExecuted(action: action_run_slot_rejections, policy: FlowPolicy, confidence: 1.0)'
+    - 'ActionExecuted(action: utter_ask_confirm_human_handoff, policy: FlowPolicy, confidence: 1.0)'
+    - "BotUttered('Would you like me to connect you to a human agent?', {\"elements\": null, \"quick_replies\": null, \"buttons\": [{\"payload\": \"/SetSlots(confirm_human_handoff=Yes)\", \"title\": \"Yes\"}, {\"payload\": \"/SetSlots(confirm_human_handoff=No)\", \"title\": \"No\"}], \"attachment\": null, \"image\": null, \"custom\": null}, {\"active_flow\": \"human_handoff\", \"step_id\": \"human_handoff_0_collect_confirm_human_handoff\", \"utter_action\": \"utter_ask_confirm_human_handoff\", \"utter_source\": \"ContextualResponseRephraser\", \"domain_ground_truth\": [\"Would you like me to connect you to a human agent?\"], \"execution_times\": {\"command_processor\": 1066.8745040893555, \"prediction_loop\": 13.614654541015625, \"rasa_processing_ms\": 1080.489158630371}, \"model_id\": \"2823afc24ff94639b17825561f635535\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"782e8c3b-f254-487e-a474-e439418ce7bf\"}, 1793395916.7552135)"
+    - 'ActionExecuted(action: action_listen, policy: FlowPolicy, confidence: 1.0)'
+    - "BotTurnEnded(metadata: {'execution_times': {'command_processor': 1066.8745040893555, 'prediction_loop': 17.699241638183594, 'rasa_processing_ms': 1084.573745727539}, 'latency_breakdown': {'user_perceived_latency_ms': 1066.8745040893555, 'command_generator_ms': 1066.8745040893555, 'full_turn': {'prediction_loop_ms': 17.699241638183594}, 'first_agent_response': {'generated_by_llm': False}}, 'model_id': '2823afc24ff94639b17825561f635535', 'model_name': 'acme-air.tar.gz', 'default_language': 'en', 'assistant_id': 'acme_air_support', 'session_id': '782e8c3b-f254-487e-a474-e439418ce7bf'})"
+    - UserUttered('before that, what's the in-cabin pet fee?', 'None', [])
+    - 'FlowStarted(flow: pattern_search, skill: None)'
+    - 'ActionExecuted(action: action_trigger_search, policy: FlowPolicy, confidence: 1.0)'
+    - 'ActionExecuted(action: action_send_text, policy: EnterpriseSearchPolicy, confidence: 1.0)'
+    - "BotUttered('The in-cabin pet fee is $95 each way.', {\"elements\": null, \"quick_replies\": null, \"buttons\": null, \"attachment\": null, \"image\": null, \"custom\": null}, {\"utter_source\": \"EnterpriseSearchPolicy\", \"search_query\": \"before that, what's the in-cabin pet fee? Would you like me to connect you to a human agent?\", \"execution_times\": {\"command_processor\": 861.6015911102295, \"prediction_loop\": 1670.4962253570557, \"rasa_processing_ms\": 2532.097816467285}, \"model_id\": \"2823afc24ff94639b17825561f635535\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"782e8c3b-f254-487e-a474-e439418ce7bf\"}, 1793395919.2955)"
+    - 'FlowCompleted(flow: pattern_search, step_id: 0_action_trigger_search, skill: None)'
+    - 'FlowStarted(flow: pattern_continue_interrupted, skill: None)'
+    - 'FlowStarted(flow: pattern_collect_information, skill: None)'
+    - 'ActionExecuted(action: action_run_slot_rejections, policy: FlowPolicy, confidence: 1.0)'
+    - 'ActionExecuted(action: utter_ask_continue_interrupted_flow_confirmation, policy: FlowPolicy, confidence: 1.0)'
+    - "BotUttered('Would you like me to go ahead and connect you with a human agent now?', {\"elements\": null, \"quick_replies\": null, \"buttons\": null, \"attachment\": null, \"image\": null, \"custom\": null}, {\"metadata\": {\"rephrase\": true, \"template\": \"jinja\"}, \"llm_time_to_first_token_ms\": 750.965916999121, \"llm_total_time_ms\": 953.9705429997412, \"active_flow\": \"pattern_continue_interrupted\", \"step_id\": \"collect_continue_interrupted_flow_confirmation\", \"utter_action\": \"utter_ask_continue_interrupted_flow_confirmation\", \"utter_source\": \"ContextualResponseRephraser\", \"domain_ground_truth\": [\"Would you like to continue with {{context.interrupted_flow_options}}?\"], \"execution_times\": {\"command_processor\": 861.6015911102295, \"prediction_loop\": 3205.637216567993, \"rasa_processing_ms\": 4067.2388076782227}, \"model_id\": \"2823afc24ff94639b17825561f635535\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"782e8c3b-f254-487e-a474-e439418ce7bf\"}, 1793395920.8306432)"
+    - 'ActionExecuted(action: action_listen, policy: FlowPolicy, confidence: 1.0)'
+    - "BotTurnEnded(metadata: {'execution_times': {'command_processor': 861.6015911102295, 'prediction_loop': 3217.374563217163, 'rasa_processing_ms': 4078.9761543273926}, 'latency_breakdown': {'user_perceived_latency_ms': 861.6015911102295, 'command_generator_ms': 861.6015911102295, 'full_turn': {'prediction_loop_ms': 3217.374563217163}, 'first_agent_response': {'generated_by_llm': False}}, 'model_id': '2823afc24ff94639b17825561f635535', 'model_name': 'acme-air.tar.gz', 'default_language': 'en', 'assistant_id': 'acme_air_support', 'session_id': '782e8c3b-f254-487e-a474-e439418ce7bf'})"
+    - UserUttered('yes, connect me now', 'None', [])
+    - 'FlowCompleted(flow: pattern_collect_information, step_id: pattern_collect_information_4_action_listen, skill: None)'
+    - 'FlowCompleted(flow: pattern_continue_interrupted, step_id: collect_continue_interrupted_flow_confirmation, skill: None)'
+    - 'FlowCompleted(flow: pattern_collect_information, step_id: pattern_collect_information_4_action_listen, skill: None)'
+    - 'FlowResumed(flow: human_handoff, step_id: human_handoff_0_collect_confirm_human_handoff, skill: None)'
+    - 'ActionExecuted(action: utter_human_handoff_cancelled, policy: FlowPolicy, confidence: 1.0)'
+    - "BotUttered('I’ll continue assisting you here. How else can I help you today?', {\"elements\": null, \"quick_replies\": null, \"buttons\": null, \"attachment\": null, \"image\": null, \"custom\": null}, {\"metadata\": {\"rephrase\": true}, \"llm_time_to_first_token_ms\": 812.3480419999396, \"llm_total_time_ms\": 938.6862090013892, \"active_flow\": \"human_handoff\", \"step_id\": \"human_handoff_2_utter_human_handoff_cancelled\", \"utter_action\": \"utter_human_handoff_cancelled\", \"utter_source\": \"ContextualResponseRephraser\", \"domain_ground_truth\": [\"Okay, I'll keep helping you here. What else can I do for you?\"], \"execution_times\": {\"command_processor\": 860.675573348999, \"prediction_loop\": 1507.5469017028809, \"rasa_processing_ms\": 2368.22247505188}, \"model_id\": \"2823afc24ff94639b17825561f635535\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"782e8c3b-f254-487e-a474-e439418ce7bf\"}, 1793395923.2225835)"
+    - 'SlotSet(key: confirm_human_handoff, value: None)'
+    - 'FlowCompleted(flow: human_handoff, step_id: human_handoff_2_utter_human_handoff_cancelled, skill: None)'
+    - 'FlowStarted(flow: pattern_completed, skill: None)'
+    - 'FlowCompleted(flow: pattern_completed, step_id: pattern_completed_0_noop, skill: None)'
+    - 'ActionExecuted(action: action_listen, policy: FlowPolicy, confidence: 1.0)'
+    - "BotTurnEnded(metadata: {'execution_times': {'command_processor': 860.675573348999, 'prediction_loop': 1516.8788433074951, 'rasa_processing_ms': 2377.554416656494}, 'latency_breakdown': {'user_perceived_latency_ms': 1673.0236153489386, 'command_generator_ms': 860.675573348999, 'full_turn': {'prediction_loop_ms': 1516.8788433074951}, 'first_agent_response': {'llm_time_to_first_token_ms': 812.3480419999396, 'llm_total_generation_ms': 938.6862090013892, 'generated_by_llm': True}}, 'model_id': '2823afc24ff94639b17825561f635535', 'model_name': 'acme-air.tar.gz', 'default_language': 'en', 'assistant_id': 'acme_air_support', 'session_id': '782e8c3b-f254-487e-a474-e439418ce7bf'})"

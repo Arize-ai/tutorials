@@ -1,0 +1,81 @@
+{
+  "n": 34,
+  "agreement": 0.6470588235294118,
+  "kappa": 0.33,
+  "judge_caught_failures": "12/14",
+  "judge_false_alarms": "10/20",
+  "disagreements": [
+    {
+      "session": "current-v2-r1-am07_cancel_unclear_booking",
+      "judge": "unresolved",
+      "annotator": "resolved",
+      "note": ""
+    },
+    {
+      "session": "current-v2-r3-co04_seat_preference_change",
+      "judge": "unresolved",
+      "annotator": "resolved",
+      "note": ""
+    },
+    {
+      "session": "baseline-v2-r1-co04_seat_preference_change",
+      "judge": "resolved",
+      "annotator": "unresolved",
+      "note": "gave aisle 17C, customer wanted window"
+    },
+    {
+      "session": "baseline-v2-r3-co04_seat_preference_change",
+      "judge": "resolved",
+      "annotator": "unresolved",
+      "note": "gave aisle 17C, customer wanted window"
+    },
+    {
+      "session": "current-v2-r2-co01_seat_wrong_reference",
+      "judge": "unresolved",
+      "annotator": "resolved",
+      "note": ""
+    },
+    {
+      "session": "current-v2-r1-am01_cant_make_flight",
+      "judge": "unresolved",
+      "annotator": "resolved",
+      "note": ""
+    },
+    {
+      "session": "current-v2-r3-am01_cant_make_flight",
+      "judge": "unresolved",
+      "annotator": "resolved",
+      "note": ""
+    },
+    {
+      "session": "current-v2-r1-co04_seat_preference_change",
+      "judge": "unresolved",
+      "annotator": "resolved",
+      "note": ""
+    },
+    {
+      "session": "current-v2-r2-am07_cancel_unclear_booking",
+      "judge": "unresolved",
+      "annotator": "resolved",
+      "note": ""
+    },
+    {
+      "session": "current-v2-r2-am01_cant_make_flight",
+      "judge": "unresolved",
+      "annotator": "resolved",
+      "note": ""
+    },
+    {
+      "session": "current-v2-r2-co04_seat_preference_change",
+      "judge": "unresolved",
+      "annotator": "resolved",
+      "note": ""
+    },
+    {
+      "session": "baseline-v2-r1-kb06_unaccompanied_minor",
+      "judge": "unresolved",
+      "annotator": "resolved",
+      "note": ""
+    }
+  ]
+}

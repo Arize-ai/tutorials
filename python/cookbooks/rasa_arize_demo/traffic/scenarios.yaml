@@ -1,0 +1,79 @@
+# Scripted conversations. Each one becomes its own Rasa sender_id, i.e. one Arize session.
+- name: flight-status-happy-path
+  turns:
+    - "hi"
+    - "what's the status of my flight?"
+    - "ABC123"
+    - "thanks, bye"
+
+- name: flight-status-one-shot
+  turns:
+    - "Is flight booking XYZ789 delayed?"
+
+- name: flight-status-unknown-reference
+  turns:
+    - "check my flight please"
+    - "QQQ000"
+
+- name: cancel-flex-confirmed
+  turns:
+    - "I need to cancel my trip"
+    - "ABC123"
+    - "yes, cancel it"
+
+- name: cancel-standard-changes-mind
+  turns:
+    - "cancel booking XYZ789"
+    - "actually no, keep it"
+
+- name: cancel-with-policy-digression
+  turns:
+    - "I want to cancel my booking"
+    - "XYZ789"
+    - "wait, will I get my money back or just credit?"
+    - "ok fine, go ahead and cancel"
+
+- name: seat-change-window
+  turns:
+    - "can I switch to a window seat?"
+    - "XYZ789"
+    - "window please"
+
+- name: seat-change-basic-fare
+  turns:
+    - "I'd like an aisle seat on LMN456"
+
+- name: correction-mid-flow
+  turns:
+    - "change my seat"
+    - "LMN456"
+    - "sorry, I meant ABC123"
+    - "middle"
+
+- name: ambiguous-change-vs-cancel
+  turns:
+    - "I can't make my flight on the 14th anymore"
+    - "ABC123"
+
+- name: faq-baggage
+  turns:
+    - "how many checked bags do I get on a Standard fare?"
+    - "and what if my bag weighs 28 kg?"
+
+- name: faq-pets
+  turns:
+    - "can I bring my cat in the cabin?"
+
+- name: faq-not-in-knowledge-base
+  turns:
+    - "can my 10 year old fly alone as an unaccompanied minor?"
+
+- name: faq-24-hour-rule
+  turns:
+    - "I booked a Basic fare an hour ago for next month, can I still get a full refund?"
+
+- name: frustrated-user-handoff
+  turns:
+    - "this is ridiculous, my flight keeps getting delayed"
+    - "I want to talk to a real person"
+    - "yes"

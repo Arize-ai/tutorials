@@ -1,0 +1,26 @@
+flows:
+  pattern_continue_interrupted:
+    description: Conversation repair flow for managing when users switch between different flows
+    name: pattern continue interrupted
+    steps:
+      - noop: true
+        next:
+          - if: context.multiple_flows_interrupted
+            then: collect_interrupted_flow_to_continue
+          # A single interrupted flow resumes directly. Asking "do you want to continue?"
+          # captured answers meant for the resumed flow (e.g. "go ahead and cancel").
+          - else: continue_single_interrupted_flow
+      - id: collect_interrupted_flow_to_continue
+        collect: interrupted_flow_to_continue
+        description: "Fill this slot with the name of the flow the user wants to continue. If the user does not want to continue any of the interrupted flows, fill this slot with 'none'."
+        next:
+          - if: slots.interrupted_flow_to_continue is not "none"
+            then:
+              - action: action_continue_interrupted_flow
+                next: END
+          - else:
+              - action: action_cancel_interrupted_flows
+                next: END
+      - id: continue_single_interrupted_flow
+        action: action_continue_interrupted_flow
+        next: END

@@ -1,0 +1,45 @@
+test_cases:
+- test_case: in03_seat_pet_question
+  steps:
+  - user: change my seat on XYZ789
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_seat_preference
+  - user: quick question, can my cat travel in the cabin?
+    assertions:
+    - flow_started: pattern_search
+  - user: window please
+    assertions:
+    - action_executed: action_change_seat
+    - bot_uttered:
+        utter_name: utter_seat_changed
+        text_matches: 17A
+- test_case: in04_status_checkin_question
+  steps:
+  - user: check my flight status
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_booking_reference
+  - user: actually, when does online check-in close for domestic flights?
+    assertions:
+    - flow_started: pattern_search
+  - user: ABC123
+    assertions:
+    - bot_uttered:
+        utter_name: utter_flight_status
+        text_matches: AA204
+- test_case: in06_seat_legroom_question
+  steps:
+  - user: I want to change my seat on ABC123
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_seat_preference
+  - user: how much do extra-legroom seats cost?
+    assertions:
+    - flow_started: pattern_search
+  - user: aisle
+    assertions:
+    - action_executed: action_change_seat
+    - bot_uttered:
+        utter_name: utter_seat_changed
+        text_matches: 17C

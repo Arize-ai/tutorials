@@ -1,0 +1,26 @@
+# Overrides Rasa's default pattern_cannot_handle (same branches, see
+# rasa/dialogue_understanding/patterns/default_flows_for_patterns.yml). The only change:
+# when Enterprise Search finds no relevant answer, offer a human agent, because a person can
+# usually answer what the knowledge base can't.
+flows:
+  pattern_cannot_handle:
+    description: Conversation repair flow for addressing failed command generation scenarios
+    name: pattern_cannot_handle
+    steps:
+      - noop: true
+        next:
+          - if: context.reason is "cannot_handle_chitchat"
+            then:
+              - action: utter_cannot_handle
+                next: END
+          - if: context.reason is "cannot_handle_not_supported"
+            then:
+              - action: utter_cannot_handle
+                next: END
+          - if: context.reason is "cannot_handle_no_relevant_answer"
+            then:
+              - action: utter_no_relevant_answer_found
+              - link: human_handoff
+          - else:
+              - action: utter_ask_rephrase
+                next: END

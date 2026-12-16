@@ -1,0 +1,53 @@
+version: "3.1"
+
+slots:
+  agent_name:
+    type: text
+    initial_value: "Skye"
+    mappings:
+      - type: controlled
+  confirm_human_handoff:
+    type: categorical
+    values:
+      - "Yes"
+      - "No"
+    mappings:
+      - type: from_llm
+
+responses:
+  utter_welcome:
+    - text: "Hi, I'm {agent_name}, Acme Air's virtual assistant. I can check your flight status, cancel a booking, change your seat, or answer questions about baggage, refunds and travel policies."
+
+  utter_help:
+    - text: "What can I help you with?"
+      metadata:
+        rephrase: true
+
+  utter_what_can_you_do:
+    - text: "I can check flight status, cancel bookings, change seats, and answer questions about baggage, refunds, pets and check-in."
+      metadata:
+        rephrase: true
+
+  utter_no_relevant_answer_found:
+    - text: "I'm sorry, I don't have information on that."
+      metadata:
+        rephrase: true
+
+  utter_ask_confirm_human_handoff:
+    - text: "Would you like me to connect you to a human agent?"
+      buttons:
+        - payload: "/SetSlots(confirm_human_handoff=Yes)"
+          title: "Yes"
+        - payload: "/SetSlots(confirm_human_handoff=No)"
+          title: "No"
+
+  utter_transferring_to_human:
+    - text: "Connecting you to a human agent now. They'll be with you shortly."
+
+  utter_human_handoff_cancelled:
+    - text: "Okay, I'll keep helping you here. What else can I do for you?"
+      metadata:
+        rephrase: true
+
+  utter_goodbye:
+    - text: "Thanks for flying with Acme Air. Have a great trip!"

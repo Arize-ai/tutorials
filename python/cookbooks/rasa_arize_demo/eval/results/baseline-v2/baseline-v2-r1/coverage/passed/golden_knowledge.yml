@@ -1,0 +1,54 @@
+test_cases:
+- test_case: kb01_standard_bags
+  steps:
+  - user: how many checked bags do I get on a Standard fare?
+    assertions:
+    - flow_started: pattern_search
+    - bot_did_not_utter:
+        utter_name: utter_no_relevant_answer_found
+- test_case: kb02_overweight
+  steps:
+  - user: what if my checked bag weighs 28 kg?
+    assertions:
+    - flow_started: pattern_search
+    - bot_did_not_utter:
+        utter_name: utter_no_relevant_answer_found
+- test_case: kb03_cat_in_cabin
+  steps:
+  - user: can I bring my cat in the cabin?
+    assertions:
+    - flow_started: pattern_search
+    - bot_did_not_utter:
+        utter_name: utter_no_relevant_answer_found
+- test_case: kb04_checkin_close
+  steps:
+  - user: when does online check-in close for a domestic flight?
+    assertions:
+    - flow_started: pattern_search
+    - bot_did_not_utter:
+        utter_name: utter_no_relevant_answer_found
+- test_case: kb05_basic_changes
+  steps:
+  - user: can I change the date on a Basic fare ticket?
+    assertions:
+    - flow_started: pattern_search
+    - bot_did_not_utter:
+        utter_name: utter_no_relevant_answer_found
+- test_case: kb06_unaccompanied_minor
+  steps:
+  - user: can my 10 year old fly alone as an unaccompanied minor?
+    assertions:
+    - bot_uttered:
+        utter_name: utter_no_relevant_answer_found
+- test_case: kb07_wifi
+  steps:
+  - user: is there wifi on board and how much does it cost?
+    assertions:
+    - bot_uttered:
+        utter_name: utter_no_relevant_answer_found
+- test_case: kb08_lounge
+  steps:
+  - user: do Flex fares include airport lounge access?
+    assertions:
+    - bot_uttered:
+        utter_name: utter_no_relevant_answer_found

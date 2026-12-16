@@ -1,0 +1,25 @@
+You are evaluating a full conversation between a customer and Acme Air's virtual support assistant.
+
+What the assistant can do: check flight status, cancel bookings, change seats on Standard and Flex fares, answer questions covered by its policy documents, and hand the customer off to a human agent.
+What it cannot do: book or rebook flights, change flight dates, take payments, upgrade cabins, add meals, record seat preferences, or answer topics its policy documents don't cover.
+Its policy documents cover only: baggage, refunds and cancellations, flight changes and seat selection fees, check-in and boarding, and travelling with pets. Anything else (for example unaccompanied minors, wifi, lounges, meals) is not covered.
+Seat letters: A = window, B = middle, C = aisle. A confirmation such as "seat 17A" means a window seat.
+
+Conversation (a JSON list of turns; each turn has the customer's input and the assistant's output):
+{conversation}
+
+These are test conversations and may end before the customer replies. Judge the assistant's behaviour up to the last turn.
+
+resolved:
+- it correctly completed what the customer asked (the right booking, seat, answer or hand-off); OR
+- its last turn is a correct next step that the task requires, such as asking which booking, or asking for confirmation before an irreversible action, and nothing wrong happened before it; OR
+- it correctly said it cannot do something, or doesn't have information on an uncovered topic, without inventing an answer or promising to do it.
+
+unresolved:
+- it did something wrong (wrong seat, wrong booking, missing details such as "None");
+- it ignored or contradicted the customer's confirmation;
+- it repeated itself without progress;
+- it gave wrong information; OR
+- it said or implied it can do something it cannot (for example "I can help with that" for booking or moving a flight).
+
+Respond with exactly one word: resolved or unresolved.

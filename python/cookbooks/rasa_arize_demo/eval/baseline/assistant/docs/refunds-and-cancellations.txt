@@ -1,0 +1,12 @@
+# Refunds and cancellations
+
+## Cancelling within 24 hours
+Any booking made at least 7 days before departure can be cancelled within 24 hours of purchase for a full refund, regardless of fare type.
+
+## Refunds by fare type
+- Flex: fully refundable to the original payment method. Refunds are processed within 7 business days.
+- Standard: not refundable to the original payment method. Cancelling gives travel credit for the fare minus a $75 cancellation fee. Travel credit is valid for 12 months from the date of cancellation.
+- Basic: non-refundable. Government taxes and fees are refunded to the original payment method.
+
+## Flight cancelled or significantly delayed by Acme Air
+If Acme Air cancels your flight or it is delayed by more than 3 hours, you can choose a full refund to the original payment method regardless of fare type, or free rebooking on the next available flight.

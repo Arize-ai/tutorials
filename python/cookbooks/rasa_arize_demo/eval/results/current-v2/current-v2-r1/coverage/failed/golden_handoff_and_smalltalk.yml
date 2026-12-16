@@ -1,0 +1,12 @@
+test_cases:
+- test_case: hs01_handoff_yes
+  steps:
+  - user: I want to talk to a real person
+    assertions:
+    - flow_started: human_handoff
+    - bot_uttered:
+        utter_name: utter_ask_confirm_human_handoff
+  - user: 'yes'
+    assertions:
+    - bot_uttered:
+        utter_name: utter_transferring_to_human

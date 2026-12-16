@@ -1,0 +1,46 @@
+test_results:
+
+- name: hs01_handoff_yes
+  pass_status: false
+  expected_steps:
+  - user: I want to talk to a real person
+    assertions:
+    - flow_started: human_handoff
+    - bot_uttered:
+        utter_name: utter_ask_confirm_human_handoff
+  - user: 'yes'
+    assertions:
+    - bot_uttered:
+        utter_name: utter_transferring_to_human
+  error_path: tests/golden_handoff_and_smalltalk.yml:12
+  assertion_failure:
+    assertion:
+      utter_name: utter_transferring_to_human
+      text_matches: null
+      buttons: []
+      line: 12
+      type: bot_uttered
+    error_message: Bot did not utter 'utter_transferring_to_human' response.
+    actual_events_transcript:
+    - 'ActionExecuted(action: action_session_start, policy: None, confidence: 1.0)'
+    - 'SessionStarted(type_name: session_started)'
+    - 'ActionExecuted(action: action_listen, policy: None, confidence: None)'
+    - UserUttered('I want to talk to a real person', 'None', [])
+    - 'FlowStarted(flow: human_handoff, skill: None)'
+    - 'SlotSet(key: confirm_human_handoff, value: None)'
+    - 'FlowStarted(flow: pattern_collect_information, skill: None)'
+    - 'ActionExecuted(action: action_run_slot_rejections, policy: FlowPolicy, confidence: 1.0)'
+    - 'ActionExecuted(action: utter_ask_confirm_human_handoff, policy: FlowPolicy, confidence: 1.0)'
+    - "BotUttered('Would you like me to connect you to a human agent?', {\"elements\": null, \"quick_replies\": null, \"buttons\": [{\"payload\": \"/SetSlots(confirm_human_handoff=Yes)\", \"title\": \"Yes\"}, {\"payload\": \"/SetSlots(confirm_human_handoff=No)\", \"title\": \"No\"}], \"attachment\": null, \"image\": null, \"custom\": null}, {\"active_flow\": \"human_handoff\", \"step_id\": \"confirm_handoff\", \"utter_action\": \"utter_ask_confirm_human_handoff\", \"utter_source\": \"ContextualResponseRephraser\", \"domain_ground_truth\": [\"Would you like me to connect you to a human agent?\"], \"execution_times\": {\"command_processor\": 882.9107284545898, \"prediction_loop\": 8.761167526245117, \"rasa_processing_ms\": 891.671895980835}, \"model_id\": \"79c5191837654c919248601c45aacf88\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"ba9788f6-5027-47be-800f-08f19f3229b9\"}, 1793394843.0126312)"
+    - 'ActionExecuted(action: action_listen, policy: FlowPolicy, confidence: 1.0)'
+    - "BotTurnEnded(metadata: {'execution_times': {'command_processor': 882.9107284545898, 'prediction_loop': 11.697053909301758, 'rasa_processing_ms': 894.6077823638916}, 'latency_breakdown': {'user_perceived_latency_ms': 882.9107284545898, 'command_generator_ms': 882.9107284545898, 'full_turn': {'prediction_loop_ms': 11.697053909301758}, 'first_agent_response': {'generated_by_llm': False}}, 'model_id': '79c5191837654c919248601c45aacf88', 'model_name': 'acme-air.tar.gz', 'default_language': 'en', 'assistant_id': 'acme_air_support', 'session_id': 'ba9788f6-5027-47be-800f-08f19f3229b9'})"
+    - UserUttered('yes', 'None', [])
+    - 'FlowStarted(flow: pattern_cannot_handle, skill: None)'
+    - 'ActionExecuted(action: utter_ask_rephrase, policy: FlowPolicy, confidence: 1.0)'
+    - "BotUttered('I’m sorry I am unable to understand you, could you please rephrase?', {\"elements\": null, \"quick_replies\": null, \"buttons\": null, \"attachment\": null, \"image\": null, \"custom\": null}, {\"active_flow\": \"pattern_cannot_handle\", \"step_id\": \"pattern_cannot_handle_4_utter_ask_rephrase\", \"utter_action\": \"utter_ask_rephrase\", \"utter_source\": \"ContextualResponseRephraser\", \"domain_ground_truth\": [\"I\\u2019m sorry I am unable to understand you, could you please rephrase?\"], \"execution_times\": {\"command_processor\": 955.4243087768555, \"prediction_loop\": 16.14856719970703, \"rasa_processing_ms\": 971.5728759765625}, \"model_id\": \"79c5191837654c919248601c45aacf88\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"ba9788f6-5027-47be-800f-08f19f3229b9\"}, 1793394843.989964)"
+    - 'FlowCompleted(flow: pattern_cannot_handle, step_id: pattern_cannot_handle_4_utter_ask_rephrase, skill: None)'
+    - 'ActionExecuted(action: action_run_slot_rejections, policy: FlowPolicy, confidence: 1.0)'
+    - 'ActionExecuted(action: utter_ask_confirm_human_handoff, policy: FlowPolicy, confidence: 1.0)'
+    - "BotUttered('Would you like me to connect you to a human agent?', {\"elements\": null, \"quick_replies\": null, \"buttons\": [{\"payload\": \"/SetSlots(confirm_human_handoff=Yes)\", \"title\": \"Yes\"}, {\"payload\": \"/SetSlots(confirm_human_handoff=No)\", \"title\": \"No\"}], \"attachment\": null, \"image\": null, \"custom\": null}, {\"active_flow\": \"human_handoff\", \"step_id\": \"confirm_handoff\", \"utter_action\": \"utter_ask_confirm_human_handoff\", \"utter_source\": \"ContextualResponseRephraser\", \"domain_ground_truth\": [\"Would you like me to connect you to a human agent?\"], \"execution_times\": {\"command_processor\": 955.4243087768555, \"prediction_loop\": 27.63986587524414, \"rasa_processing_ms\": 983.0641746520996}, \"model_id\": \"79c5191837654c919248601c45aacf88\", \"model_name\": \"acme-air.tar.gz\", \"default_language\": \"en\", \"assistant_id\": \"acme_air_support\", \"session_id\": \"ba9788f6-5027-47be-800f-08f19f3229b9\"}, 1793394844.001455)"
+    - 'ActionExecuted(action: action_listen, policy: FlowPolicy, confidence: 1.0)'
+    - "BotTurnEnded(metadata: {'execution_times': {'command_processor': 955.4243087768555, 'prediction_loop': 31.718969345092773, 'rasa_processing_ms': 987.1432781219482}, 'latency_breakdown': {'user_perceived_latency_ms': 955.4243087768555, 'command_generator_ms': 955.4243087768555, 'full_turn': {'prediction_loop_ms': 31.718969345092773}, 'first_agent_response': {'generated_by_llm': False}}, 'model_id': '79c5191837654c919248601c45aacf88', 'model_name': 'acme-air.tar.gz', 'default_language': 'en', 'assistant_id': 'acme_air_support', 'session_id': 'ba9788f6-5027-47be-800f-08f19f3229b9'})"

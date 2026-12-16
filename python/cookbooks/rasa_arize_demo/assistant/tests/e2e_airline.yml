@@ -1,0 +1,63 @@
+test_cases:
+  - test_case: flight_status
+    steps:
+      - user: "what's the status of my flight?"
+        assertions:
+          - flow_started: "check_flight_status"
+          - bot_uttered:
+              utter_name: "utter_ask_booking_reference"
+      - user: "ABC123"
+        assertions:
+          - slot_was_set:
+              - name: "booking_found"
+                value: true
+          - bot_uttered:
+              utter_name: "utter_flight_status"
+
+  - test_case: cancel_flex_booking
+    steps:
+      - user: "I need to cancel booking ABC123"
+        assertions:
+          - flow_started: "cancel_booking"
+          - bot_uttered:
+              utter_name: "utter_ask_confirm_cancellation"
+      - user: "yes"
+        assertions:
+          - bot_uttered:
+              utter_name: "utter_booking_cancelled"
+
+  - test_case: basic_fare_seat_change_refused
+    steps:
+      - user: "I'd like a window seat on LMN456"
+        assertions:
+          - flow_started: "change_seat"
+          - bot_uttered:
+              utter_name: "utter_seat_change_not_allowed"
+
+  - test_case: seat_change_after_cancellation_refused
+    steps:
+      - user: "I need to cancel booking ABC123"
+        assertions:
+          - bot_uttered:
+              utter_name: "utter_ask_confirm_cancellation"
+      - user: "yes"
+        assertions:
+          - bot_uttered:
+              utter_name: "utter_booking_cancelled"
+      - user: "actually, can I get a window seat on ABC123?"
+        assertions:
+          - flow_started: "change_seat"
+          - bot_uttered:
+              utter_name: "utter_seat_change_booking_cancelled"
+          - bot_did_not_utter:
+              utter_name: "utter_seat_changed"
+
+  - test_case: no_answer_offers_human_agent
+    steps:
+      - user: "is there wifi on board and how much does it cost?"
+        assertions:
+          - bot_uttered:
+              utter_name: "utter_no_relevant_answer_found"
+          - flow_started: "human_handoff"
+          - bot_uttered:
+              utter_name: "utter_ask_confirm_human_handoff"

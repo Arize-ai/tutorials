@@ -1,0 +1,50 @@
+# Secrets: only the empty template is published
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.python-version
+
+# Rasa build output
+assistant/models/
+assistant/.rasa/
+assistant/.cache/
+
+# Eval scratch output (published results live in eval/results/<run>/)
+eval/.variants/
+eval/results/raw/
+
+# Arize resource IDs from your own space (annotation configs, queues, evaluators, tasks), local only
+eval/calibration/*_id.txt
+eval/calibration/*_ids.txt
+eval/calibration/*queue*.txt
+eval/evaluators/code/*_ids.txt
+
+# Editors, OS and AI-assistant local files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+.claude/
+CLAUDE.local.md
+
+# Local-only notes, drafts and backups
+*.internal.md
+*.bundle
+blog/
+
+# Runtime files Rasa writes into the mounted assistant dir (telemetry ID, matplotlib cache)
+assistant/.config/

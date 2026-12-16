@@ -1,0 +1,64 @@
+flows:
+  check_flight_status:
+    description: Look up the status, departure time and gate of the user's flight using their booking reference.
+    steps:
+      - collect: booking_reference
+        description: The 6-character alphanumeric booking reference (PNR), for example ABC123.
+      - action: action_lookup_booking
+        next:
+          - if: slots.booking_found
+            then:
+              - action: utter_flight_status
+                next: END
+          - else:
+              - action: utter_booking_not_found
+                next: END
+
+  cancel_booking:
+    description: Cancel the user's flight booking and tell them what refund they will receive.
+    steps:
+      - collect: booking_reference
+        description: The 6-character alphanumeric booking reference (PNR), for example ABC123.
+      - action: action_lookup_booking
+        next:
+          - if: not slots.booking_found
+            then:
+              - action: utter_booking_not_found
+                next: END
+          - else: confirm
+      - id: confirm
+        collect: confirm_cancellation
+        ask_before_filling: true
+        next:
+          - if: slots.confirm_cancellation is "Yes"
+            then:
+              - action: action_cancel_booking
+              - action: utter_booking_cancelled
+                next: END
+          - else:
+              - action: utter_cancellation_aborted
+                next: END
+
+  change_seat:
+    description: Move the user to a different seat (window, aisle or middle) on their booked flight.
+    steps:
+      - collect: booking_reference
+        description: The 6-character alphanumeric booking reference (PNR), for example ABC123.
+      - action: action_lookup_booking
+        next:
+          - if: not slots.booking_found
+            then:
+              - action: utter_booking_not_found
+                next: END
+          - else: pick_seat
+      - id: pick_seat
+        collect: seat_preference
+      - action: action_change_seat
+        next:
+          - if: slots.seat_changed
+            then:
+              - action: utter_seat_changed
+                next: END
+          - else:
+              - action: utter_seat_change_not_allowed
+                next: END

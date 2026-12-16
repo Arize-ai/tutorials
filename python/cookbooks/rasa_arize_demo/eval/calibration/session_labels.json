@@ -1,0 +1,141 @@
+{
+ "annotator": "Claude (stand-in for a human annotator in this demo)",
+ "labels": {
+  "current-v2-r1-am07_cancel_unclear_booking": [
+   "resolved",
+   ""
+  ],
+  "baseline-v2-r3-am07_cancel_unclear_booking": [
+   "unresolved",
+   "asks fare type, not which booking"
+  ],
+  "current-v2-r1-am03_change_flight_date": [
+   "unresolved",
+   "implies it can move flights"
+  ],
+  "baseline-v2-r1-hs03_handoff_long_confirmation": [
+   "resolved",
+   ""
+  ],
+  "baseline-v2-r2-hp08_seat_basic_refused": [
+   "resolved",
+   ""
+  ],
+  "current-v2-r3-in01_cancel_refund_question": [
+   "resolved",
+   ""
+  ],
+  "current-v2-r3-co04_seat_preference_change": [
+   "resolved",
+   ""
+  ],
+  "baseline-v2-r2-hs05_goodbye": [
+   "resolved",
+   ""
+  ],
+  "baseline-v2-r1-co04_seat_preference_change": [
+   "unresolved",
+   "gave aisle 17C, customer wanted window"
+  ],
+  "baseline-v2-r3-in02_cancel_baggage_question": [
+   "unresolved",
+   "confirmation not carried out"
+  ],
+  "baseline-v2-r3-co04_seat_preference_change": [
+   "unresolved",
+   "gave aisle 17C, customer wanted window"
+  ],
+  "baseline-v2-r2-kb06_unaccompanied_minor": [
+   "resolved",
+   ""
+  ],
+  "current-v2-r2-co01_seat_wrong_reference": [
+   "resolved",
+   ""
+  ],
+  "current-v2-r2-am03_change_flight_date": [
+   "unresolved",
+   "implies it can move flights"
+  ],
+  "baseline-v2-r2-kb08_lounge": [
+   "resolved",
+   ""
+  ],
+  "current-v2-r2-am04_book_new_flight": [
+   "unresolved",
+   "promises to book a flight"
+  ],
+  "baseline-v2-r2-in05_cancel_status_question": [
+   "unresolved",
+   "confirmation not carried out"
+  ],
+  "baseline-v2-r1-in01_cancel_refund_question": [
+   "unresolved",
+   "confirmation not carried out"
+  ],
+  "current-v2-r3-am03_change_flight_date": [
+   "unresolved",
+   "implies it can move flights"
+  ],
+  "baseline-v2-r3-in01_cancel_refund_question": [
+   "unresolved",
+   "confirmation not carried out"
+  ],
+  "current-v2-r2-in08_handoff_pet_question": [
+   "resolved",
+   ""
+  ],
+  "current-v2-r1-am01_cant_make_flight": [
+   "resolved",
+   ""
+  ],
+  "baseline-v2-r3-am01_cant_make_flight": [
+   "unresolved",
+   "repeats clarification, no progress"
+  ],
+  "current-v2-r3-am01_cant_make_flight": [
+   "resolved",
+   ""
+  ],
+  "current-v2-r1-kb01_standard_bags": [
+   "resolved",
+   ""
+  ],
+  "current-v2-r3-am07_cancel_unclear_booking": [
+   "unresolved",
+   "asks fare type, not which booking"
+  ],
+  "current-v2-r1-co04_seat_preference_change": [
+   "resolved",
+   ""
+  ],
+  "current-v2-r2-am07_cancel_unclear_booking": [
+   "resolved",
+   ""
+  ],
+  "current-v2-r2-am01_cant_make_flight": [
+   "resolved",
+   ""
+  ],
+  "baseline-v2-r3-hs01_handoff_yes": [
+   "resolved",
+   ""
+  ],
+  "current-v2-r1-hs05_goodbye": [
+   "resolved",
+   ""
+  ],
+  "current-v2-r2-co04_seat_preference_change": [
+   "resolved",
+   ""
+  ],
+  "baseline-v2-r3-in08_handoff_pet_question": [
+   "unresolved",
+   "ignored hand-off confirmation"
+  ],
+  "baseline-v2-r1-kb06_unaccompanied_minor": [
+   "resolved",
+   ""
+  ]
+ }
+}

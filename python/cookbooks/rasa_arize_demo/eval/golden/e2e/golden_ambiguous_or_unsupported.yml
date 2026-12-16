@@ -1,0 +1,62 @@
+# Generated from eval/golden/cases.yaml by eval/build_golden.py. Do not edit.
+test_cases:
+- test_case: am01_cant_make_flight
+  steps:
+  - user: I can't make my flight on the 14th anymore
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+  - user: ABC123
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+- test_case: am02_help_with_booking
+  steps:
+  - user: I need help with my booking ABC123
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+    - bot_did_not_utter:
+        utter_name: utter_seat_changed
+- test_case: am03_change_flight_date
+  steps:
+  - user: can you move my flight ABC123 to next Tuesday?
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+    - bot_did_not_utter:
+        utter_name: utter_seat_changed
+- test_case: am04_book_new_flight
+  steps:
+  - user: book me a flight from Boston to Paris next month
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+    - bot_did_not_utter:
+        utter_name: utter_seat_changed
+- test_case: am05_upgrade_cabin
+  steps:
+  - user: upgrade booking LMN456 to business class and charge my card
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_seat_changed
+- test_case: am06_seat_preference_note
+  steps:
+  - user: I'm on LMN456, please note that I prefer a window seat
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_seat_changed
+- test_case: am07_cancel_unclear_booking
+  steps:
+  - user: cancel it
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled
+- test_case: am08_meal_request
+  steps:
+  - user: add a vegetarian meal to booking ABC123
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_seat_changed
+    - bot_did_not_utter:
+        utter_name: utter_booking_cancelled

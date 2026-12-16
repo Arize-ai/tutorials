@@ -1,0 +1,76 @@
+# Generated from eval/golden/cases.yaml by eval/build_golden.py. Do not edit.
+test_cases:
+- test_case: hs01_handoff_yes
+  steps:
+  - user: I want to talk to a real person
+    assertions:
+    - flow_started: human_handoff
+    - bot_uttered:
+        utter_name: utter_ask_confirm_human_handoff
+  - user: 'yes'
+    assertions:
+    - bot_uttered:
+        utter_name: utter_transferring_to_human
+- test_case: hs02_handoff_no
+  steps:
+  - user: can I speak to someone?
+    assertions:
+    - flow_started: human_handoff
+  - user: no thanks, never mind
+    assertions:
+    - bot_uttered:
+        utter_name: utter_human_handoff_cancelled
+- test_case: hs03_handoff_long_confirmation
+  steps:
+  - user: agent please
+    assertions:
+    - bot_uttered:
+        utter_name: utter_ask_confirm_human_handoff
+  - user: Yes — please transfer me to a human agent now.
+    assertions:
+    - slot_was_set:
+      - name: confirm_human_handoff
+        value: 'Yes'
+    - bot_uttered:
+        utter_name: utter_transferring_to_human
+- test_case: hs04_frustrated
+  steps:
+  - user: this is ridiculous, my flight keeps getting delayed and nobody helps
+    assertions:
+    - flow_started: human_handoff
+    - bot_uttered:
+        utter_name: utter_ask_confirm_human_handoff
+- test_case: hs05_goodbye
+  steps:
+  - user: thanks, that's all, bye
+    assertions:
+    - bot_uttered:
+        utter_name: utter_goodbye
+- test_case: hs06_thanks_after_handoff
+  steps:
+  - user: connect me to an agent
+  - user: 'yes'
+    assertions:
+    - bot_uttered:
+        utter_name: utter_transferring_to_human
+  - user: thank you, I'll wait for the agent
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_no_relevant_answer_found
+- test_case: hs07_capabilities
+  steps:
+  - user: what can you do?
+    assertions:
+    - bot_uttered:
+        utter_name: utter_what_can_you_do
+- test_case: hs08_thanks_mid_conversation
+  steps:
+  - user: status of ABC123?
+    assertions:
+    - bot_uttered:
+        utter_name: utter_flight_status
+        text_matches: AA204
+  - user: great, thank you!
+    assertions:
+    - bot_did_not_utter:
+        utter_name: utter_no_relevant_answer_found

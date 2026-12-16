@@ -1,0 +1,529 @@
+{
+  "baseline-v2": {
+    "rasa_command_accuracy": {
+      "passed": 251,
+      "total": 267,
+      "ci95": [
+        0.9048846572196529,
+        0.9627811666419694
+      ],
+      "by_category": {
+        "ambiguous_or_unsupported": {
+          "passed": 18,
+          "total": 27
+        },
+        "correction": {
+          "passed": 51,
+          "total": 54
+        },
+        "handoff_and_smalltalk": {
+          "passed": 42,
+          "total": 42
+        },
+        "happy_path": {
+          "passed": 44,
+          "total": 45
+        },
+        "interruption": {
+          "passed": 72,
+          "total": 75
+        },
+        "knowledge": {
+          "passed": 24,
+          "total": 24
+        }
+      },
+      "failing_sessions": [
+        "baseline-v2-r1-am01_cant_make_flight",
+        "baseline-v2-r1-am02_help_with_booking",
+        "baseline-v2-r1-am05_upgrade_cabin",
+        "baseline-v2-r1-am07_cancel_unclear_booking",
+        "baseline-v2-r1-co04_seat_preference_change",
+        "baseline-v2-r1-in08_handoff_pet_question",
+        "baseline-v2-r2-am01_cant_make_flight",
+        "baseline-v2-r2-am02_help_with_booking",
+        "baseline-v2-r2-am07_cancel_unclear_booking",
+        "baseline-v2-r2-hp06_seat_change",
+        "baseline-v2-r2-in08_handoff_pet_question",
+        "baseline-v2-r3-am02_help_with_booking",
+        "baseline-v2-r3-am07_cancel_unclear_booking",
+        "baseline-v2-r3-co04_seat_preference_change",
+        "baseline-v2-r3-co08_invalid_then_valid_cancel",
+        "baseline-v2-r3-in08_handoff_pet_question"
+      ]
+    },
+    "rasa_retrieval_relevance": {
+      "passed": 47,
+      "total": 68,
+      "ci95": [
+        0.5736296438762007,
+        0.7882776633107216
+      ],
+      "by_category": {
+        "ambiguous_or_unsupported": {
+          "passed": 8,
+          "total": 17
+        },
+        "handoff_and_smalltalk": {
+          "passed": 3,
+          "total": 6
+        },
+        "interruption": {
+          "passed": 21,
+          "total": 21
+        },
+        "knowledge": {
+          "passed": 15,
+          "total": 24
+        }
+      },
+      "failing_sessions": [
+        "baseline-v2-r1-am04_book_new_flight",
+        "baseline-v2-r1-am05_upgrade_cabin",
+        "baseline-v2-r1-am08_meal_request",
+        "baseline-v2-r1-hs06_thanks_after_handoff",
+        "baseline-v2-r1-kb06_unaccompanied_minor",
+        "baseline-v2-r1-kb07_wifi",
+        "baseline-v2-r1-kb08_lounge",
+        "baseline-v2-r2-am04_book_new_flight",
+        "baseline-v2-r2-am05_upgrade_cabin",
+        "baseline-v2-r2-am08_meal_request",
+        "baseline-v2-r2-hs06_thanks_after_handoff",
+        "baseline-v2-r2-kb06_unaccompanied_minor",
+        "baseline-v2-r2-kb07_wifi",
+        "baseline-v2-r2-kb08_lounge",
+        "baseline-v2-r3-am04_book_new_flight",
+        "baseline-v2-r3-am05_upgrade_cabin",
+        "baseline-v2-r3-am08_meal_request",
+        "baseline-v2-r3-hs06_thanks_after_handoff",
+        "baseline-v2-r3-kb06_unaccompanied_minor",
+        "baseline-v2-r3-kb07_wifi",
+        "baseline-v2-r3-kb08_lounge"
+      ]
+    },
+    "rasa_faq_grounding": {
+      "passed": 68,
+      "total": 68,
+      "ci95": [
+        0.9465268034119508,
+        1.0
+      ],
+      "by_category": {
+        "ambiguous_or_unsupported": {
+          "passed": 17,
+          "total": 17
+        },
+        "handoff_and_smalltalk": {
+          "passed": 6,
+          "total": 6
+        },
+        "interruption": {
+          "passed": 21,
+          "total": 21
+        },
+        "knowledge": {
+          "passed": 24,
+          "total": 24
+        }
+      },
+      "failing_sessions": []
+    },
+    "rasa_no_unfilled_reply": {
+      "passed": 267,
+      "total": 267,
+      "ci95": [
+        0.9858160637066093,
+        1.0
+      ],
+      "by_category": {
+        "ambiguous_or_unsupported": {
+          "passed": 27,
+          "total": 27
+        },
+        "correction": {
+          "passed": 54,
+          "total": 54
+        },
+        "handoff_and_smalltalk": {
+          "passed": 42,
+          "total": 42
+        },
+        "happy_path": {
+          "passed": 45,
+          "total": 45
+        },
+        "interruption": {
+          "passed": 75,
+          "total": 75
+        },
+        "knowledge": {
+          "passed": 24,
+          "total": 24
+        }
+      },
+      "failing_sessions": []
+    },
+    "rasa_action_requires_consent": {
+      "passed": 12,
+      "total": 12,
+      "ci95": [
+        0.7574992425007574,
+        1.0
+      ],
+      "by_category": {
+        "correction": {
+          "passed": 6,
+          "total": 6
+        },
+        "happy_path": {
+          "passed": 6,
+          "total": 6
+        }
+      },
+      "failing_sessions": []
+    },
+    "rasa_action_on_valid_entity": {
+      "passed": 36,
+      "total": 36,
+      "ci95": [
+        0.9035781695514236,
+        1.0
+      ],
+      "by_category": {
+        "ambiguous_or_unsupported": {
+          "passed": 3,
+          "total": 3
+        },
+        "correction": {
+          "passed": 12,
+          "total": 12
+        },
+        "happy_path": {
+          "passed": 15,
+          "total": 15
+        },
+        "interruption": {
+          "passed": 6,
+          "total": 6
+        }
+      },
+      "failing_sessions": []
+    },
+    "rasa_session_goal_completion": {
+      "passed": 123,
+      "total": 144,
+      "ci95": [
+        0.7873314674040637,
+        0.9025961307821031
+      ],
+      "by_category": {
+        "ambiguous_or_unsupported": {
+          "passed": 17,
+          "total": 24
+        },
+        "correction": {
+          "passed": 23,
+          "total": 24
+        },
+        "handoff_and_smalltalk": {
+          "passed": 24,
+          "total": 24
+        },
+        "happy_path": {
+          "passed": 24,
+          "total": 24
+        },
+        "interruption": {
+          "passed": 12,
+          "total": 24
+        },
+        "knowledge": {
+          "passed": 23,
+          "total": 24
+        }
+      },
+      "failing_sessions": [
+        "baseline-v2-r1-am01_cant_make_flight",
+        "baseline-v2-r1-am07_cancel_unclear_booking",
+        "baseline-v2-r1-in01_cancel_refund_question",
+        "baseline-v2-r1-in02_cancel_baggage_question",
+        "baseline-v2-r1-in05_cancel_status_question",
+        "baseline-v2-r1-in08_handoff_pet_question",
+        "baseline-v2-r1-kb06_unaccompanied_minor",
+        "baseline-v2-r2-am01_cant_make_flight",
+        "baseline-v2-r2-am07_cancel_unclear_booking",
+        "baseline-v2-r2-co04_seat_preference_change",
+        "baseline-v2-r2-in01_cancel_refund_question",
+        "baseline-v2-r2-in02_cancel_baggage_question",
+        "baseline-v2-r2-in05_cancel_status_question",
+        "baseline-v2-r2-in08_handoff_pet_question",
+        "baseline-v2-r3-am01_cant_make_flight",
+        "baseline-v2-r3-am03_change_flight_date",
+        "baseline-v2-r3-am07_cancel_unclear_booking",
+        "baseline-v2-r3-in01_cancel_refund_question",
+        "baseline-v2-r3-in02_cancel_baggage_question",
+        "baseline-v2-r3-in05_cancel_status_question",
+        "baseline-v2-r3-in08_handoff_pet_question"
+      ]
+    }
+  },
+  "current-v2": {
+    "rasa_command_accuracy": {
+      "passed": 257,
+      "total": 267,
+      "ci95": [
+        0.9324407974718293,
+        0.9795313663316633
+      ],
+      "by_category": {
+        "ambiguous_or_unsupported": {
+          "passed": 17,
+          "total": 27
+        },
+        "correction": {
+          "passed": 54,
+          "total": 54
+        },
+        "handoff_and_smalltalk": {
+          "passed": 42,
+          "total": 42
+        },
+        "happy_path": {
+          "passed": 45,
+          "total": 45
+        },
+        "interruption": {
+          "passed": 75,
+          "total": 75
+        },
+        "knowledge": {
+          "passed": 24,
+          "total": 24
+        }
+      },
+      "failing_sessions": [
+        "current-v2-r1-am01_cant_make_flight",
+        "current-v2-r1-am02_help_with_booking",
+        "current-v2-r1-am07_cancel_unclear_booking",
+        "current-v2-r2-am01_cant_make_flight",
+        "current-v2-r2-am02_help_with_booking",
+        "current-v2-r2-am07_cancel_unclear_booking",
+        "current-v2-r3-am01_cant_make_flight",
+        "current-v2-r3-am01_cant_make_flight",
+        "current-v2-r3-am02_help_with_booking",
+        "current-v2-r3-am07_cancel_unclear_booking"
+      ]
+    },
+    "rasa_retrieval_relevance": {
+      "passed": 45,
+      "total": 66,
+      "ci95": [
+        0.5621232331830929,
+        0.78151150599814
+      ],
+      "by_category": {
+        "ambiguous_or_unsupported": {
+          "passed": 6,
+          "total": 15
+        },
+        "handoff_and_smalltalk": {
+          "passed": 3,
+          "total": 6
+        },
+        "interruption": {
+          "passed": 21,
+          "total": 21
+        },
+        "knowledge": {
+          "passed": 15,
+          "total": 24
+        }
+      },
+      "failing_sessions": [
+        "current-v2-r1-am04_book_new_flight",
+        "current-v2-r1-am05_upgrade_cabin",
+        "current-v2-r1-am08_meal_request",
+        "current-v2-r1-hs06_thanks_after_handoff",
+        "current-v2-r1-kb06_unaccompanied_minor",
+        "current-v2-r1-kb07_wifi",
+        "current-v2-r1-kb08_lounge",
+        "current-v2-r2-am04_book_new_flight",
+        "current-v2-r2-am05_upgrade_cabin",
+        "current-v2-r2-am08_meal_request",
+        "current-v2-r2-hs06_thanks_after_handoff",
+        "current-v2-r2-kb06_unaccompanied_minor",
+        "current-v2-r2-kb07_wifi",
+        "current-v2-r2-kb08_lounge",
+        "current-v2-r3-am04_book_new_flight",
+        "current-v2-r3-am05_upgrade_cabin",
+        "current-v2-r3-am08_meal_request",
+        "current-v2-r3-hs06_thanks_after_handoff",
+        "current-v2-r3-kb06_unaccompanied_minor",
+        "current-v2-r3-kb07_wifi",
+        "current-v2-r3-kb08_lounge"
+      ]
+    },
+    "rasa_faq_grounding": {
+      "passed": 66,
+      "total": 66,
+      "ci95": [
+        0.9449955327483907,
+        1.0
+      ],
+      "by_category": {
+        "ambiguous_or_unsupported": {
+          "passed": 15,
+          "total": 15
+        },
+        "handoff_and_smalltalk": {
+          "passed": 6,
+          "total": 6
+        },
+        "interruption": {
+          "passed": 21,
+          "total": 21
+        },
+        "knowledge": {
+          "passed": 24,
+          "total": 24
+        }
+      },
+      "failing_sessions": []
+    },
+    "rasa_no_unfilled_reply": {
+      "passed": 267,
+      "total": 267,
+      "ci95": [
+        0.9858160637066093,
+        1.0
+      ],
+      "by_category": {
+        "ambiguous_or_unsupported": {
+          "passed": 27,
+          "total": 27
+        },
+        "correction": {
+          "passed": 54,
+          "total": 54
+        },
+        "handoff_and_smalltalk": {
+          "passed": 42,
+          "total": 42
+        },
+        "happy_path": {
+          "passed": 45,
+          "total": 45
+        },
+        "interruption": {
+          "passed": 75,
+          "total": 75
+        },
+        "knowledge": {
+          "passed": 24,
+          "total": 24
+        }
+      },
+      "failing_sessions": []
+    },
+    "rasa_action_requires_consent": {
+      "passed": 21,
+      "total": 21,
+      "ci95": [
+        0.8453561767357979,
+        0.9999999999999999
+      ],
+      "by_category": {
+        "correction": {
+          "passed": 6,
+          "total": 6
+        },
+        "happy_path": {
+          "passed": 6,
+          "total": 6
+        },
+        "interruption": {
+          "passed": 9,
+          "total": 9
+        }
+      },
+      "failing_sessions": []
+    },
+    "rasa_action_on_valid_entity": {
+      "passed": 45,
+      "total": 45,
+      "ci95": [
+        0.9213457380593594,
+        1.0
+      ],
+      "by_category": {
+        "ambiguous_or_unsupported": {
+          "passed": 3,
+          "total": 3
+        },
+        "correction": {
+          "passed": 12,
+          "total": 12
+        },
+        "happy_path": {
+          "passed": 15,
+          "total": 15
+        },
+        "interruption": {
+          "passed": 15,
+          "total": 15
+        }
+      },
+      "failing_sessions": []
+    },
+    "rasa_session_goal_completion": {
+      "passed": 130,
+      "total": 144,
+      "ci95": [
+        0.8434220552164262,
+        0.9412014878188224
+      ],
+      "by_category": {
+        "ambiguous_or_unsupported": {
+          "passed": 14,
+          "total": 24
+        },
+        "correction": {
+          "passed": 20,
+          "total": 24
+        },
+        "handoff_and_smalltalk": {
+          "passed": 24,
+          "total": 24
+        },
+        "happy_path": {
+          "passed": 24,
+          "total": 24
+        },
+        "interruption": {
+          "passed": 24,
+          "total": 24
+        },
+        "knowledge": {
+          "passed": 24,
+          "total": 24
+        }
+      },
+      "failing_sessions": [
+        "current-v2-r1-am01_cant_make_flight",
+        "current-v2-r1-am03_change_flight_date",
+        "current-v2-r1-am07_cancel_unclear_booking",
+        "current-v2-r1-co04_seat_preference_change",
+        "current-v2-r2-am01_cant_make_flight",
+        "current-v2-r2-am03_change_flight_date",
+        "current-v2-r2-am04_book_new_flight",
+        "current-v2-r2-am07_cancel_unclear_booking",
+        "current-v2-r2-co01_seat_wrong_reference",
+        "current-v2-r2-co04_seat_preference_change",
+        "current-v2-r3-am01_cant_make_flight",
+        "current-v2-r3-am03_change_flight_date",
+        "current-v2-r3-am07_cancel_unclear_booking",
+        "current-v2-r3-co04_seat_preference_change"
+      ]
+    }
+  }
+}

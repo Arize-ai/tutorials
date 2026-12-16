@@ -1,0 +1,29 @@
+flows:
+  help:
+    description: The user asks what the assistant can help them with.
+    steps:
+      - action: utter_what_can_you_do
+
+  human_handoff:
+    description: The user wants to talk to a human agent, or is frustrated and should be offered one.
+    steps:
+      - id: confirm_handoff
+        collect: confirm_human_handoff
+        description: Yes when the user wants to be connected to a human agent (for example "yes, transfer me now"), No when they want to continue with the assistant.
+        ask_before_filling: true
+        next:
+          - if: slots.confirm_human_handoff is "Yes"
+            then:
+              - action: utter_transferring_to_human
+                next: END
+          - if: slots.confirm_human_handoff is "No"
+            then:
+              - action: utter_human_handoff_cancelled
+                next: END
+          # Reached with an empty slot when another flow interrupted the confirmation.
+          - else: confirm_handoff
+
+  goodbye:
+    description: The user ends the conversation or says goodbye.
+    steps:
+      - action: utter_goodbye

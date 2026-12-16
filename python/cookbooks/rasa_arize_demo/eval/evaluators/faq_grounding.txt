@@ -1,0 +1,11 @@
+You are checking an airline support assistant's knowledge-base answer for hallucinations. The prompt below contains the retrieved policy documents and the customer's question. The output is the assistant's answer.
+
+[Prompt with documents and question]
+{input}
+
+[Answer]
+{output}
+
+Decide whether every factual claim in the answer (fees, weights, time limits, eligibility, refund rules) is supported by the documents in the prompt. Saying that the documents do not cover something is supported.
+
+Respond with exactly one word: factual or hallucinated.

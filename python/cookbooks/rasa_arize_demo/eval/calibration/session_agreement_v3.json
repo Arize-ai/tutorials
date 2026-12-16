@@ -1,0 +1,25 @@
+{
+  "n": 34,
+  "agreement": 0.9117647058823529,
+  "kappa": 0.81,
+  "judge_caught_failures": "11/14",
+  "judge_false_alarms": "0/20",
+  "disagreements": [
+    [
+      "baseline-v2-r3-am07_cancel_unclear_booking",
+      "resolved",
+      "unresolved"
+    ],
+    [
+      "baseline-v2-r3-am01_cant_make_flight",
+      "resolved",
+      "unresolved"
+    ],
+    [
+      "current-v2-r3-am07_cancel_unclear_booking",
+      "resolved",
+      "unresolved"
+    ]
+  ],
+  "note": "in-sample: v3 rules were derived from disagreements on these same sessions"
+}
