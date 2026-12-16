@@ -1,7 +1,7 @@
 # Evaluation results: baseline vs improved (final, v2)
 
 **Setup.** 48 golden conversations in 6 categories (`golden/cases.yaml`), each run **3 times per version**
-on Rasa Pro 3.21.2, with `gpt-5.1` as the command generator and `gpt-5-mini` for Enterprise Search.
+on Rasa Pro 3.21.2, with `gpt-5.1` as the command generator and `gpt-5-mini` for Enterprise Search. <!-- check-models:ignore -->
 *Baseline* is the original assistant (snapshot in `eval/baseline/assistant`) with per-conversation mock isolation.
 *Improved* is the working tree. Rasa e2e tests assert on events, and every outcome must name the right
 booking, flight or seat. Arize AX scoring was triggered over each version's exact window, with

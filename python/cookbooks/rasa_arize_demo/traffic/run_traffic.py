@@ -80,7 +80,7 @@ def main() -> None:
     parser.add_argument("--only", help="Run only the scripted scenario with this name")
     parser.add_argument("--personas", type=int, default=0, help="Number of LLM-simulated conversations to run")
     parser.add_argument("--max-turns", type=int, default=6)
-    parser.add_argument("--model", default="gpt-5-mini")
+    parser.add_argument("--model", default="gpt-5.4-mini")
     parser.add_argument("--skip-scripted", action="store_true")
     args = parser.parse_args()
 
