@@ -26,6 +26,10 @@ slots:
     type: bool
     mappings:
       - type: controlled
+  booking_is_cancelled:
+    type: bool
+    mappings:
+      - type: controlled
   refund_summary:
     type: text
     mappings:
@@ -103,3 +107,6 @@ responses:
 
   utter_seat_change_not_allowed:
     - text: "Seat selection isn't included in Basic fares, so I can't change the seat on booking {booking_reference}. You'll be assigned a seat at check-in."
+
+  utter_seat_change_booking_cancelled:
+    - text: "Booking {booking_reference} has been cancelled, so I can't change its seat."

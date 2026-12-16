@@ -32,7 +32,8 @@ The wire format is the [OpenTelemetry GenAI semantic conventions](https://opente
 Other details:
 - **Conversation and user id on every span.** A span processor in `sitecustomize.py` stamps `gen_ai.conversation.id` and `user.id` on every span started during a turn. The user id is Rasa's own `metadata.user_id`, sent by the channel (the traffic scripts set it). The Collector covers action-server spans by copying `sender_id`.
 - **Noise filter.** The Collector drops Rasa engine leaf spans that carry no conversational meaning, about 24% of spans.
-- **Content capture.** It follows the standard `OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT` setting: `SPAN_ONLY` (the default here) or `NO_CONTENT`. Compose also sets the pre-rename `…_CAPTURE_MESSAGE_CONTENT`, which LiteLLM still reads.
+- **Content capture.** It follows the standard `OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT` setting: `SPAN_ONLY` (the default here) or `NO_CONTENT`. Compose also sets the pre-rename `…_CAPTURE_MESSAGE_CONTENT`, which LiteLLM still reads. With `NO_CONTENT`, the Collector processor `transform/redact_content` also removes the content that Rasa's own spans carry (the search `query`, `llm_answer`, prediction `metadata`, and slot values inside `commands`), so only structure reaches Arize. Content-based LLM judges then have nothing to judge; the code checks keep working.
+- **Local only.** The Rasa REST API has no authentication in this demo, so Compose publishes it on `127.0.0.1:5005` only. Add authentication before exposing it on other interfaces.
 - **Credentials.** Rasa never sees Arize credentials; it sends plain OTLP to the Collector.
 
 **Known gaps:**
@@ -91,6 +92,46 @@ The noise filter and `rasa.*` rules in `collector/config.yaml` match span names 
 
 `rasa.component` (set by `sitecustomize.py` on every LLM span) is what lets an eval target one Rasa component, because the command generator and the rephraser call the same model. Put the filter on the task (`--query-filter`).
 
+**Arize AX code checks** (`eval/evaluators/code/`) are deterministic, cost nothing per run, and read content-free attributes that `sitecustomize.py` sets on action spans, so they keep working with `NO_CONTENT`:
+
+| Evaluator | Level | Task filter | Fails when |
+|---|---|---|---|
+| `rasa_no_unfilled_reply` | span | `attributes.gen_ai.operation.name = 'invoke_agent'` | A reply contains `None`, `null` or `{slot}` |
+| `rasa_action_requires_consent` | span | `attributes.gen_ai.tool.name = 'action_cancel_booking'` | A cancellation ran without an explicit confirmation |
+| `rasa_action_on_valid_entity` | span | `attributes.gen_ai.tool.name IN ('action_cancel_booking','action_change_seat')` | An action ran without a booking reference |
+
+#### Creating the evaluators and tasks
+
+Traffic alone produces no scores: each evaluator above needs to exist in your space and run as a continuous task on the project. `eval/judge_compare.py` looks the scores up by these evaluator names, so keep them. Create them in the Arize AX UI (Evals & Tasks) or with the `ax` CLI, using these settings:
+
+| Evaluator | Type | Source | Labels (score) | Column mapping |
+|---|---|---|---|---|
+| `rasa_session_goal_completion` | template, session | `eval/evaluators/session_goal_v3.txt` | `resolved` (1), `unresolved` (0) | none: `{conversation}` is filled by Arize at session level |
+| `rasa_command_accuracy` | template, span | `eval/evaluators/command_accuracy.txt` | `correct` (1), `incorrect` (0) | `input` → `attributes.llm.input_messages`, `output` → `attributes.llm.output_messages` |
+| `rasa_faq_grounding` | template, span | `eval/evaluators/faq_grounding.txt` | `factual` (1), `hallucinated` (0) | `input` → `attributes.llm.input_messages`, `output` → `attributes.llm.output_messages` |
+| `rasa_retrieval_relevance` | template, span | `eval/evaluators/retrieval_relevance.txt` | `relevant` (1), `unrelated` (0) | `input` → `attributes.input.value`, `documents` → `attributes.retrieval.documents` |
+| `rasa_no_unfilled_reply` | code, span | `eval/evaluators/code/no_unfilled_reply.py` | `pass` (1), `fail` (0) | `output` → `attributes.output.value` |
+| `rasa_action_requires_consent` | code, span | `eval/evaluators/code/action_requires_consent.py` | `pass` (1), `fail` (0) | `consent_confirmed` → `attributes.rasa.consent.confirmed` |
+| `rasa_action_on_valid_entity` | code, span | `eval/evaluators/code/action_on_valid_entity.py` | `pass` (1), `fail` (0) | `entity_present` → `attributes.rasa.entity.present` |
+
+Map the LLM judges' variables explicitly as shown. On LLM spans Arize leaves `input.value` unset and puts response metadata, not the reply, in `output.value` (`GAPS.md` A2), so the default `{input}`/`{output}` would judge the wrong text. Use `gpt-4.1` at temperature 0 with explanations on, through your space's OpenAI integration, and give each task the filter from the tables above. For example, with the CLI:
+
+```bash
+ax evaluators create-evaluator template --space "$ARIZE_SPACE_ID" \
+  --name rasa_faq_grounding --template-name rasa_faq_grounding --commit-message v1 \
+  --template "$(cat eval/evaluators/faq_grounding.txt)" \
+  --ai-integration-id <id from `ax ai-integrations list`> --model-name gpt-4.1 \
+  --invocation-params '{"temperature": 0}' --include-explanations \
+  --classification-choices '{"factual": 1, "hallucinated": 0}' --direction MAXIMIZE --data-granularity span
+
+ax tasks create-evaluation --space "$ARIZE_SPACE_ID" --project "$ARIZE_PROJECT_NAME" \
+  --name "rasa-demo faq grounding" --task-type TEMPLATE_EVALUATION --is-continuous \
+  --query-filter "attributes.rasa.component = 'EnterpriseSearchPolicy._invoke_llm'" \
+  --evaluators '[{"evaluator_id": "<id from `ax evaluators list`>", "column_mappings": {"input": "attributes.llm.input_messages", "output": "attributes.llm.output_messages"}}]'
+```
+
+Code evaluators use `ax evaluators create-evaluator code --code-type custom --code @<file> --variables '["<variable>"]'`, then a `CODE_EVALUATION` task with the same column mapping.
+
 **Rasa e2e tests** guard against regressions in CI. A failure found in Arize becomes a test case. `assistant/tests/e2e_regressions.yml` reproduces a production failure: confirming a cancellation after an interrupting refund question silently aborted it. The fix is in the `cancel_booking` flow (an empty confirmation re-asks instead of meaning "No") and in `data/patterns/pattern_continue_interrupted.yml` (a single interrupted flow resumes directly).
 
 ```bash
@@ -105,7 +146,7 @@ docker compose exec rasa rasa test e2e tests/ --endpoints endpoints.yml
 python eval/build_golden.py                 # golden/cases.yaml -> Rasa e2e tests + Arize dataset
 eval/run_all.sh 3 v2 current baseline       # each version 3x: e2e suite + golden sessions into Arize
 python eval/summarize.py baseline-v2 current-v2      # e2e pass rates with Wilson 95% intervals
-python eval/judge_compare.py baseline-v2 current-v2  # Arize judge pass rates (needs the ax CLI and ARIZE_PROJECT_ID)
+python eval/judge_compare.py baseline-v2 current-v2  # Arize judge pass rates (needs the ax CLI, the evaluators above, and ARIZE_PROJECT_ID in .env)
 ```
 
 Judge calibration against labelled samples is in `eval/calibration/`.

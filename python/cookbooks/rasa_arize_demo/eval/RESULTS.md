@@ -77,7 +77,7 @@ produced by Claude standing in for a human annotator.
 | "aisle, no wait, window" kept aisle | The `collect` description says to use the last value stated (describe the value) |
 | "XYZ 789" stored with a space | Format in the description, plus a domain-level `validation.rejections` (cheapest validation layer) |
 | "Booking None is cancelled" | `persisted_slots: [booking_reference]`; confirm only when `booking_cancelled` is true (prevent in the flow) |
-| No answer in the knowledge base | Offer a human agent (`link: human_handoff` in the cannot-handle flow) |
+| No answer in the knowledge base | Offer a human agent (`link: human_handoff` in `pattern_cannot_handle`). In the measured runs this link sat in a flow named `cannot_handle`, which Rasa never runs, so these results do not include it; the override is now registered under the pattern's real id. |
 | (general) | Flow descriptions rewritten as user goals |
 
 ## Next

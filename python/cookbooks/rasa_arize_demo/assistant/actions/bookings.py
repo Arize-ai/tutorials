@@ -87,9 +87,14 @@ class ActionLookupBooking(Action):
             f"from gate {booking['gate']}. Flight status: {booking['status']}. "
             f"Passenger: {booking['passenger']}, {booking['fare']} fare, seat {booking['seat']}."
         )
-        if booking.get("cancelled"):
+        cancelled = bool(booking.get("cancelled"))
+        if cancelled:
             summary += " This booking has already been cancelled by the passenger."
-        return [SlotSet("booking_found", True), SlotSet("booking_summary", summary)]
+        return [
+            SlotSet("booking_found", True),
+            SlotSet("booking_summary", summary),
+            SlotSet("booking_is_cancelled", cancelled),
+        ]
 
 
 class ActionCancelBooking(Action):
@@ -120,7 +125,9 @@ class ActionChangeSeat(Action):
         self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: DomainDict
     ) -> List[Dict[Text, Any]]:
         booking = _find_booking(tracker)
-        if booking is None or booking["fare"] == "Basic":
+        # The change_seat flow stops before this for cancelled bookings; this guard keeps the
+        # action from ever moving a seat on one.
+        if booking is None or booking.get("cancelled") or booking["fare"] == "Basic":
             return [SlotSet("seat_changed", False)]
 
         seat = SEATS_BY_PREFERENCE.get(tracker.get_slot("seat_preference") or "", "17C")

@@ -17,6 +17,23 @@ processors:
         - IsMatch(name, "^MessageProcessor\\.(get_tracker|save_tracker)$")
         - name == "ActionExecutor._create_api_response"
 
+  # With OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT=NO_CONTENT, sitecustomize.py and LiteLLM
+  # skip the GenAI content attributes, but some of Rasa's own span attributes still carry
+  # user or LLM text. This removes them before anything is exported (and before
+  # transform/rasa_to_genai copies `commands`). Rasa already drops `set slot` values.
+  transform/redact_content:
+    error_mode: ignore
+    trace_statements:
+      - delete_key(span.attributes, "query") where "${env:CAPTURE_CONTENT}" == "NO_CONTENT"
+      - delete_key(span.attributes, "llm_answer") where "${env:CAPTURE_CONTENT}" == "NO_CONTENT"
+      - delete_key(span.attributes, "metadata") where "${env:CAPTURE_CONTENT}" == "NO_CONTENT"
+      - delete_key(span.attributes, "agent_input_user_message") where "${env:CAPTURE_CONTENT}" == "NO_CONTENT"
+      - delete_key(span.attributes, "agent_output_response_message") where "${env:CAPTURE_CONTENT}" == "NO_CONTENT"
+      - delete_key(span.attributes, "tool_arguments") where "${env:CAPTURE_CONTENT}" == "NO_CONTENT"
+      - delete_key(span.attributes, "tool_output_slots") where "${env:CAPTURE_CONTENT}" == "NO_CONTENT"
+      # Commands keep their structure; slot values (for example in `correct slot`) are blanked.
+      - replace_pattern(span.attributes["commands"], "(['\"]value['\"]:\\s*)('[^']*'|\"[^\"]*\"|[^,}\\]]+)", "$${1}'<redacted>'") where "${env:CAPTURE_CONTENT}" == "NO_CONTENT" and span.attributes["commands"] != nil
+
   # OTel GenAI semantic conventions are the wire format; Arize AX maps gen_ai.* to its
   # span model at ingestion. Rasa-specific dialogue state has no GenAI equivalent, so it
   # is exposed under a rasa.* namespace.
@@ -68,5 +85,5 @@ service:
   pipelines:
     traces:
       receivers: [otlp]
-      processors: [filter/rasa_engine_noise, transform/rasa_to_genai, transform/arize_agent_io_bridge, resource/arize_project, batch]
+      processors: [filter/rasa_engine_noise, transform/redact_content, transform/rasa_to_genai, transform/arize_agent_io_bridge, resource/arize_project, batch]
       exporters: [otlp_grpc/arize, debug]

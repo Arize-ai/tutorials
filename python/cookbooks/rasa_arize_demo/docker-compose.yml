@@ -27,6 +27,8 @@ services:
       ARIZE_PROJECT_NAME: ${ARIZE_PROJECT_NAME:-rasa-acme-air-demo}
       ARIZE_OTLP_ENDPOINT: ${ARIZE_OTLP_ENDPOINT:-otlp.arize.com:443}
       COLLECTOR_DEBUG_VERBOSITY: ${COLLECTOR_DEBUG_VERBOSITY:-basic}
+      # transform/redact_content strips Rasa's native content attributes when this is NO_CONTENT.
+      CAPTURE_CONTENT: ${OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT:-SPAN_ONLY}
 
   action-server:
     <<: *rasa-image
@@ -49,8 +51,9 @@ services:
       - >-
         rasa train --fixed-model-name acme-air &&
         rasa run --enable-api --cors "*" --endpoints endpoints.yml --credentials credentials.yml
+    # The Rasa API has no authentication here, so it listens on this machine only.
     ports:
-      - "5005:5005"
+      - "127.0.0.1:5005:5005"
     volumes:
       - ${ASSISTANT_DIR:-./assistant}:/app
     environment:

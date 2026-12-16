@@ -16,9 +16,13 @@ from collections import defaultdict
 from pathlib import Path
 
 import yaml
+from dotenv import load_dotenv
 
 HERE = Path(__file__).resolve().parent
+load_dotenv(HERE.parent / ".env")
 PROJECT = os.environ["ARIZE_PROJECT_ID"]  # from the project URL in Arize AX
+# `ax spans export` returns at most this many spans per call.
+EXPORT_LIMIT = 500
 JUDGES = {
     "rasa_command_accuracy": "correct",
     "rasa_retrieval_relevance": "relevant",
@@ -41,17 +45,36 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
     return max(0.0, c - h), min(1.0, c + h)
 
 
+def run_windows(variant: str) -> list[tuple[str, str, str]]:
+    """(label, start, end) for every run that measure.sh recorded for this variant."""
+    windows = []
+    for start_file in sorted((HERE / "results" / variant).glob(f"{variant}-r*.start")):
+        end_file = start_file.with_suffix(".end")
+        if not end_file.exists():
+            sys.exit(f"{end_file} is missing; the run {start_file.stem} did not finish.")
+        windows.append((start_file.stem, start_file.read_text().strip(), end_file.read_text().strip()))
+    if not windows:
+        sys.exit(f"No runs found in {HERE / 'results' / variant}; run eval/measure.sh first.")
+    return windows
+
+
 def export(variant: str, judge: str) -> list[dict]:
-    start = (HERE / "results" / variant / f"{variant}-r1.start").read_text().strip()
-    end = (HERE / "results" / variant / f"{variant}-r3.end").read_text().strip()
-    cmd = [
-        "ax", "spans", "export", PROJECT, "--space", os.environ["ARIZE_SPACE_ID"],
-        "--start-time", start, "--end-time", end, "--stdout", "-l", "500",
-        "--filter", f"{'session_eval' if judge in SESSION_JUDGES else 'eval'}.{judge}.label IS NOT NULL AND attributes.session.id LIKE '{variant}-r%'"
-        + (" AND attributes.gen_ai.operation.name = 'invoke_agent'" if judge in SESSION_JUDGES else ""),
-    ]
-    out = subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
-    return json.loads(out[out.index("["):]) if "[" in out else []
+    # One export per run keeps each call under the export limit.
+    level = "session_eval" if judge in SESSION_JUDGES else "eval"
+    spans = []
+    for label, start, end in run_windows(variant):
+        cmd = [
+            "ax", "spans", "export", PROJECT, "--space", os.environ["ARIZE_SPACE_ID"],
+            "--start-time", start, "--end-time", end, "--stdout", "-l", str(EXPORT_LIMIT),
+            "--filter", f"{level}.{judge}.label IS NOT NULL AND attributes.session.id LIKE '{label}-%'"
+            + (" AND attributes.gen_ai.operation.name = 'invoke_agent'" if judge in SESSION_JUDGES else ""),
+        ]
+        out = subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
+        batch = json.loads(out[out.index("["):]) if "[" in out else []
+        if len(batch) >= EXPORT_LIMIT:
+            sys.exit(f"{judge} on {label} returned {len(batch)} spans, the export limit; results would be incomplete.")
+        spans.extend(batch)
+    return spans
 
 
 def main() -> None:

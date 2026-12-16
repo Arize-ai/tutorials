@@ -64,6 +64,10 @@ flows:
             then:
               - action: utter_booking_not_found
                 next: END
+          - if: slots.booking_is_cancelled
+            then:
+              - action: utter_seat_change_booking_cancelled
+                next: END
           - else: pick_seat
       - id: pick_seat
         collect: seat_preference

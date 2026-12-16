@@ -33,3 +33,21 @@ test_cases:
           - flow_started: "change_seat"
           - bot_uttered:
               utter_name: "utter_seat_change_not_allowed"
+
+  - test_case: seat_change_after_cancellation_refused
+    steps:
+      - user: "I need to cancel booking ABC123"
+        assertions:
+          - bot_uttered:
+              utter_name: "utter_ask_confirm_cancellation"
+      - user: "yes"
+        assertions:
+          - bot_uttered:
+              utter_name: "utter_booking_cancelled"
+      - user: "actually, can I get a window seat on ABC123?"
+        assertions:
+          - flow_started: "change_seat"
+          - bot_uttered:
+              utter_name: "utter_seat_change_booking_cancelled"
+          - bot_did_not_utter:
+              utter_name: "utter_seat_changed"
